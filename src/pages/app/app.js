@@ -1,7 +1,4 @@
 const $ = (s) => document.querySelector(s);
-let words = {};
-let queue = [], current = null, revealed = false, total = 0, done = 0;
-
 /* ---------- small helpers ---------- */
 function el(tag, cls, text) {
   const e = document.createElement(tag);

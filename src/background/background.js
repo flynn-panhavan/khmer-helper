@@ -1,5 +1,5 @@
 /* Khmer Helper - background service worker
-   Looks up words (dictionary + Khmer translation) and saves vocabulary. */
+   Looks up words (glossary, dictionary and Khmer translation) for the side panel and the on-page card. */
 importScripts('../core/shared.js', '../data/glossary.js');
 
 /* ---------- speed: caches that survive the service worker sleeping ----------
@@ -27,13 +27,6 @@ function remember(map, k, v) {
   map.set(k, v);
   if (map.size > CACHE_MAX) map.delete(map.keys().next().value);   // drop the oldest
   persistSoon();
-}
-
-const queue0 = { p: Promise.resolve() };
-function locked(fn) {
-  const run = queue0.p.then(fn, fn);
-  queue0.p = run.catch(() => {});
-  return run;
 }
 
 async function fetchJson(url, ms) {
@@ -123,16 +116,8 @@ let glReady = LH.refreshGlossary();
 chrome.storage.onChanged.addListener((ch, area) => {
   if (area !== 'local') return;
   if (ch.glossaryUser || ch.glossaryHidden) glReady = LH.refreshGlossary();
-  if (ch.words) wordsCache = null;
 });
 function glossaryFind(key) { return LH.findTerm(key); }   // { key, entry, form } | null (also finds full / short forms)
-
-/* saved words, kept in memory so a lookup does not have to read the whole list from disk */
-let wordsCache = null;
-async function savedWords() {
-  if (!wordsCache) wordsCache = await LH.getWords();
-  return wordsCache;
-}
 
 /* ---------- English dictionary ---------- */
 async function dictFetch(w) {
@@ -194,7 +179,6 @@ async function lookup(rawText) {
   const meanings = ((dict && dict.meanings) || []).map((m) => ({ ...m, km: peekKm(m.def) }));
   const glKm = gl ? peekKm(gl.en) : '';
   const pending = meanings.some((m) => !m.km) || !!(gl && gl.en && !glKm);
-  const words = await savedWords();
   return {
     text,
     isWord,
@@ -203,8 +187,7 @@ async function lookup(rawText) {
     example: (dict && dict.example) || '',
     khmer: gl ? gl.km : km,
     glossary: gl ? { en: gl.en, km: glKm, cat: gl.cat || 'Tech', form: found.form } : null,
-    pending,
-    saved: !!words[key]
+    pending
   };
 }
 
@@ -222,18 +205,6 @@ async function details(rawText) {
     ...((dict && dict.meanings) || []).map((m) => translate(m.def))
   ]);
   return { glKm, meaningsKm: kms };
-}
-
-function saveWord(entry) {
-  return locked(async () => {
-    const words = await LH.getWords();
-    wordsCache = null;
-    const key = LH.norm(entry.text);
-    const old = words[key] || {};
-    words[key] = { box: 0, due: Date.now(), reviews: 0, lapses: 0, added: Date.now(), ...old, ...entry };
-    await LH.setWords(words);
-    return { count: Object.keys(words).length };
-  });
 }
 
 /* ---------- fast path for the side panel: just the Khmer translation ---------- */
@@ -275,7 +246,6 @@ chrome.runtime.onMessage.addListener((msg, sender, send) => {
       if (msg.type === 'lookup') send({ ok: true, data: await lookup(msg.text) });
       else if (msg.type === 'details') send({ ok: true, ...(await details(msg.text)) });
       else if (msg.type === 'quick') send({ ok: true, khmer: await quickKhmer(msg.text) });
-      else if (msg.type === 'save') send({ ok: true, ...(await saveWord(msg.entry)) });
       else send({ ok: false });
     } catch (e) {
       send({ ok: false, error: String(e) });
@@ -310,6 +280,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 });
 
 function init() {
+  chrome.storage.local.remove('words').catch(() => {});   // the saved-words / flashcard list no longer exists
   chrome.action.setBadgeText({ text: '' });
   makeMenu();
   // clicking the toolbar icon opens the side panel

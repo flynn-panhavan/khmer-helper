@@ -8,14 +8,13 @@
 
   /* Ember Glass tokens + components come from ember-glass-shadow.js (a shadow root does not inherit
      class styles). Only the layout of this card and the Font Awesome glyphs are defined here. */
-  const FA_FONT = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-solid-900.woff2';
   const LOCAL = `
   :host{all:initial;--font:"Plus Jakarta Sans","Kantumruy Pro","Noto Sans Khmer","Khmer UI","Leelawadee UI","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   .bubble,.card{font-family:var(--font)}
   .fa-solid{font-family:"Font Awesome 7 Free";font-weight:900;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
   .fa-fw{width:1.25em;text-align:center}
-  .fa-volume-high::before{content:"\\f028"}.fa-xmark::before{content:"\\f00d"}.fa-plus::before{content:"\\2b"}
-  .fa-check::before{content:"\\f00c"}.fa-circle-exclamation::before{content:"\\f06a"}
+  .fa-volume-high::before{content:"\\f028"}.fa-xmark::before{content:"\\f00d"}
+  .fa-circle-exclamation::before{content:"\\f06a"}
   .bubble{position:fixed;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:var(--radius-xs);
     background:var(--logo-gradient);color:var(--on-accent);font:800 13px var(--font);cursor:pointer;user-select:none;
     box-shadow:var(--shadow-lg);animation:sg-enter var(--t-enter) var(--ease);transition:transform .15s}
@@ -26,21 +25,20 @@
   .word{flex:1;font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.25;word-break:break-word}
   .ph{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
   .err{margin-top:10px;display:flex;gap:6px;align-items:center;color:var(--danger)}
-  .load{margin-top:12px;color:var(--muted)}
-  .save{margin-top:12px;width:100%}`;
+  .load{margin-top:12px;color:var(--muted)}`;
   const CSS = (window.__EMBER_GLASS_CSS || '') + LOCAL + KHR.css;
 
-  /* Font Awesome and the UI fonts must be declared in the page itself, not in the shadow root */
+  /* The UI fonts and icons are bundled in src/fonts. The @font-face rules must be declared in the page
+     itself (not in the shadow root), so a stylesheet from the extension is linked into the page once. */
   function loadFonts() {
     if (document.getElementById('khmer-helper-fonts')) return;
-    const st = document.createElement('style');
-    st.id = 'khmer-helper-fonts';
-    st.textContent = '@font-face{font-family:"Font Awesome 7 Free";font-weight:900;font-style:normal;font-display:swap;src:url("' + FA_FONT + '") format("woff2")}';
-    (document.head || document.documentElement).append(st);
-    const l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap';
-    (document.head || document.documentElement).append(l);
+    try {
+      const l = document.createElement('link');
+      l.id = 'khmer-helper-fonts';
+      l.rel = 'stylesheet';
+      l.href = chrome.runtime.getURL('src/fonts/fonts.css');
+      (document.head || document.documentElement).append(l);
+    } catch (e) {}
   }
 
   let rate = 0.85, lang = 'both', showExample = true, showCtx = true, look = {};
@@ -252,12 +250,6 @@
     return e;
   }
 
-  function labeled(label, text) {
-    const w = el('div');
-    w.append(el('div', 'lbl', label), el('div', 'ex', text));
-    return w;
-  }
-
   function renderCard(d) {
     card.replaceChildren(headRow(d.text));
     if (d.phonetic) card.append(el('div', 'ph', d.phonetic));
@@ -271,30 +263,6 @@
       card.append(errRow('No result. Check your internet connection, then select the text again.'));
       return;
     }
-    const setSave = (ic, label) => save.replaceChildren(icon(ic, 'fa-fw'), document.createTextNode(label));
-    const save = button([icon(d.saved ? 'check' : 'plus', 'fa-fw'), document.createTextNode(d.saved ? 'Saved' : 'Save word')], 'save sg-btn primary', async () => {
-      if (save.disabled) return;
-      save.disabled = true;
-      save.textContent = 'Saving…';
-      const meaning = d.glossary
-        ? (d.glossary.form ? d.glossary.form.label + ': ' + d.glossary.form.text + '. ' : '') + d.glossary.en
-        : d.meanings.slice(0, 2).map((m) => (m.pos ? m.pos + ': ' : '') + m.def).join('  •  ');
-      const meaningKm = d.glossary
-        ? d.glossary.km || ''
-        : d.meanings.slice(0, 2).map((m) => m.km).filter(Boolean).join('  •  ');
-      const r = await send({
-        type: 'save',
-        entry: {
-          text: d.text, khmer: d.khmer, meaning, meaningKm, cat: d.glossary ? d.glossary.cat : '', example: d.example,
-          context: state.ctx, phonetic: d.phonetic,
-          course: pageTitle(), url: location.href
-        }
-      });
-      if (r && r.ok) setSave('check', 'Saved'); else save.textContent = 'Could not save. Try again.';
-      save.disabled = !!(r && r.ok);
-    });
-    if (d.saved) save.disabled = true;
-    card.append(save);
   }
 
   /* ---------- listen for selections ---------- */

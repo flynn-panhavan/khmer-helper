@@ -1,61 +1,7 @@
-/* Shared helpers: storage + spaced repetition (Leitner boxes).
-   Used by background.js (importScripts), app.js and popup.js. */
+/* Shared helpers: glossary storage and lookup.
+   Used by background.js (importScripts), the side panel and the app page. */
 const LH = {
-  DAY: 86400000,
-  INTERVALS: [0, 1, 2, 4, 8, 16, 32, 64], // days for box 0..7
-
-  norm: (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim(),
-
-  async getWords() {
-    const r = await chrome.storage.local.get('words');
-    return r.words || {};
-  },
-  async setWords(w) {
-    await chrome.storage.local.set({ words: w });
-  },
-  /* read -> change -> write in one go (keeps other tabs' changes) */
-  async updateWord(key, fn) {
-    const words = await LH.getWords();
-    const next = fn(words[key]);
-    if (next === null) delete words[key];
-    else words[key] = next;
-    await LH.setWords(words);
-    return words;
-  },
-
-  dueList(words, now = Date.now()) {
-    return Object.values(words).filter((c) => c.due <= now).sort((a, b) => a.due - b.due);
-  },
-
-  /* g: 0 = Again, 1 = Good, 2 = Easy */
-  grade(card, g, now = Date.now()) {
-    const c = { ...card, reviews: (card.reviews || 0) + 1 };
-    if (g === 0) {
-      c.box = 0;
-      c.lapses = (card.lapses || 0) + 1;
-      c.due = now + 10 * 60 * 1000;
-    } else {
-      c.box = Math.min((card.box || 0) + (g === 2 ? 2 : 1), LH.INTERVALS.length - 1);
-      c.due = now + LH.INTERVALS[c.box] * LH.DAY;
-    }
-    return c;
-  },
-  nextLabel(card, g) {
-    if (g === 0) return '10 min';
-    const box = Math.min((card.box || 0) + (g === 2 ? 2 : 1), LH.INTERVALS.length - 1);
-    const d = LH.INTERVALS[box];
-    return d === 1 ? '1 day' : d + ' days';
-  },
-  dueText(card, now = Date.now()) {
-    const diff = card.due - now;
-    if (diff <= 0) return 'Due now';
-    const mins = Math.round(diff / 60000);
-    if (mins < 60) return 'in ' + mins + ' min';
-    const hrs = Math.round(mins / 60);
-    if (hrs < 24) return 'in ' + hrs + ' h';
-    const days = Math.round(hrs / 24);
-    return 'in ' + days + (days === 1 ? ' day' : ' days');
-  }
+  norm: (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim()
 };
 
 /* ---------- Glossary: built-in terms (glossary.js) + your changes (chrome.storage.local) ----------

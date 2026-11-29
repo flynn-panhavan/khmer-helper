@@ -27,7 +27,6 @@ main{padding:8px 14px 12px;flex:1}
 .rcard{animation:sg-rise .45s var(--ease) backwards}
 .word{font-size:21px}
 .save{transition:background .3s var(--ease),border-color .3s,color .3s,transform .15s}
-.sg-btn.primary.save.is-saved,.sg-btn.primary.save.is-saved:hover{background:var(--ok-soft);border-color:var(--ok-border);color:var(--ok);box-shadow:none;opacity:1;cursor:default}
 .save.just{animation:sg-ping .7s var(--ease)}
 .save.just i{animation:sg-pop .55s var(--ease)}
 .gempty{margin-top:12px;padding:36px 20px}

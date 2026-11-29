@@ -101,12 +101,7 @@ body.has-bulk .gtoast{bottom:86px}
 @keyframes g-dialog-out{to{opacity:0;transform:translateY(6px) scale(.98)}}
 
 
-/* ---- words list + review additions ---- */
-.gmean{font-size:14px;line-height:1.75;margin-top:1px}
-.gmeta{color:var(--muted);font-size:12px;margin-top:3px}
-.kkey{display:inline-block;min-width:20px;padding:2px 6px;border-radius:6px;border:1px solid var(--border-strong);border-bottom-width:2px;background:var(--surface-2);color:var(--muted);font:600 10.5px/1.2 var(--mono);text-align:center}
-.sg-btn .kkey{background:transparent;color:inherit;opacity:.8;border-color:currentColor}
-.ksw{animation:sg-swap .45s var(--ease) backwards}
+.sg-btn .ksw{animation:sg-swap .45s var(--ease) backwards}
 @media (max-width:560px){ .grow{gap:10px} }
 
 /* glossary rows that look up in the side panel when clicked */

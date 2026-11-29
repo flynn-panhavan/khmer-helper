@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Khmer Helper",
-  "version": "1.8.0",
-  "description": "Select any English word on a course page and see the Khmer translation, meaning and tech glossary instantly in a side panel. Save words and review them with flashcards.",
+  "version": "1.8.1",
+  "description": "Select any English word on a course page and see the Khmer translation, meaning and tech glossary instantly in a side panel.",
   "permissions": [
     "storage",
-    "alarms",
     "contextMenus",
     "sidePanel"
   ],
@@ -49,5 +48,17 @@
   "minimum_chrome_version": "114",
   "side_panel": {
     "default_path": "src/pages/panel/panel.html"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/fonts/fonts.css",
+        "src/fonts/*.woff2"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
 }

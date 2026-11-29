@@ -53,7 +53,7 @@ function show(sel) {
   cur = {
     text, ctx: cleanCtx(sel.ctx), course: sel.course || '', url: sel.url || '',
     gl, form: hit ? hit.form : null, khmer: gl ? gl.km : '', glKm: '', data: null,
-    khmerDone: !!gl, loaded: false, saved: false, fresh: true, kmShown: false
+    khmerDone: !!gl, loaded: false, fresh: true, kmShown: false
   };
   render();      // glossary words are on screen right now
   pushRecent(text);
@@ -70,7 +70,6 @@ function show(sel) {
     if (my !== reqId) return;
     if (r && r.ok) {
       cur.data = r.data;
-      cur.saved = !!r.data.saved;
       if (r.data.khmer && !cur.khmer) cur.khmer = r.data.khmer;
       if (r.data.glossary) cur.glKm = r.data.glossary.km || '';
     }

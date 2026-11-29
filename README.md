@@ -6,7 +6,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 
 | | |
 |---|---|
-| **Version** | 1.7.0 |
+| **Version** | 1.8.1 |
 | **Platform** | Chrome / Edge 114 or newer (Manifest V3, Side Panel API) |
 | **Accounts / API keys** | None needed |
 | **Price** | Free, no ads, no tracking |
@@ -34,8 +34,8 @@ Select an English word or short sentence on any page and a side panel shows the 
 
 - **Instant lookup**: select text on any page; the side panel opens by itself.
 - **Khmer translation** for words and sentences (up to 300 characters).
-- **Tech glossary** with 529 terms in 20 categories, shown instead of machine translation.
-- **Abbreviations**: look up `DNS` or `Domain Name System` and see both forms. 246 terms have a full and/or short form.
+- **Tech glossary** with 2,724 terms in 20 categories, shown instead of machine translation.
+- **Abbreviations**: look up `DNS` or `Domain Name System` and see both forms. 608 terms have a full and/or short form.
 - **Dictionary data**: pronunciation text, part of speech, English meanings, and an example, each with a Khmer version of the meaning.
 - **Listen**: text-to-speech with adjustable speed.
 - **Glossary manager**: search, filter by category, add, edit, delete with undo, restore, select many, import / export as JSON, and **Save to glossary.js** to write your changes into the project file.
@@ -137,9 +137,10 @@ Khmer Helper has **no server, no account, no analytics and no ads**. Everything 
 | The **text you select** | `translate.googleapis.com` (Google), and `api.mymemory.translated.net` if Google fails | Only when the text is **not** found in the glossary |
 | A **single selected word** | `api.dictionaryapi.dev` | Only for single English words |
 | English dictionary definitions | Google / MyMemory (to produce the Khmer meaning) | After a dictionary lookup |
-| Font and icon files (Google Fonts, Font Awesome on cdnjs) | `fonts.googleapis.com`, `cdnjs.cloudflare.com` | When the panel or card loads; these providers can see your IP address |
 
-**What is not sent:** the surrounding sentence, page title, page URL, your glossary, your settings and your saved words. These stay on your device.
+**What is not sent:** the surrounding sentence, page title, page URL, your glossary and your settings. These stay on your device.
+
+Fonts and icons are bundled inside the extension, so loading them makes **no network request** and no font provider sees which pages you visit.
 
 **Please do not select private or confidential text** (passwords, personal data, internal documents). Terms found in the built-in glossary are answered locally without any network request, but anything else is sent to the services above.
 
@@ -158,9 +159,8 @@ Data is stored with the Chrome storage API, only on your device. Removing the ex
 | `glossaryUser` | Terms you added or edited |
 | `glossaryHidden` | Built-in terms you deleted |
 | `glossarySavedSig` | Fingerprint of the changes last saved to glossary.js (to show what is still unsaved) |
-| `words` | Words saved from the on-page card, with review data |
 | `khCache` | Cached translations and dictionary entries (makes repeat lookups instant) |
-| `mode`, `autoOpen`, `lang`, `showExample`, `showCtx` | Behaviour settings |
+| `mode`, `onPage`, `autoOpen`, `lang`, `showExample`, `showCtx` | Behaviour settings |
 | `theme`, `accent`, `rate` | Appearance and speech settings |
 
 **`chrome.storage.session`** (cleared when the browser closes)
@@ -180,11 +180,11 @@ To back up your glossary, use **Export** in the Glossary page.
 | `storage` | Save your glossary, settings and the current selection |
 | `sidePanel` | Show results in the browser side panel |
 | `contextMenus` | Right-click **Translate "…"** menu |
-| `alarms` | Declared in the manifest but not used by the current code; it can be removed |
 | Host: `translate.googleapis.com` | Khmer translation |
 | Host: `api.mymemory.translated.net` | Fallback translation |
 | Host: `api.dictionaryapi.dev` | English dictionary data |
 | Content script on `<all_urls>` | Detect text you select on any page and in any frame |
+| Web accessible resources (`src/fonts/`) | Lets the on-page card load the bundled fonts and icons. Uses `use_dynamic_url`, so a website cannot easily detect that the extension is installed |
 
 ## Project structure
 
@@ -209,6 +209,7 @@ khmer-helper/
     │   ├── glossary-ui.js       Glossary page (add / edit / delete / import)
     │   ├── render.js            result rendering (panel + on-page card)
     │   └── khmer.css            Khmer font fallback
+    ├── fonts/                 Bundled fonts + icon font (fonts.css, fa.css, .woff2)
     ├── design-system/         Ember Glass (do not edit by hand)
     │   ├── ember-glass.css / .js
     │   └── ember-glass-shadow.js   generated from the CSS for the on-page card
@@ -230,13 +231,13 @@ No build step or dependencies. Edit the files, then click reload on `chrome://ex
 - **Change the accent colour set or theme:** use `data-accent="terracotta|blue|lavender|teal"` on `<html>`, defined in `src/design-system/ember-glass.css`.
 - **After editing `ember-glass.css`:** regenerate `ember-glass-shadow.js` (copy the CSS, replace `:root` with `:host`, remove `@property` rules). The on-page card uses that copy.
 - **Debugging:** inspect the service worker from the extension card on `chrome://extensions`. Right-click inside the side panel and choose **Inspect** for the panel.
-- **Fonts:** Plus Jakarta Sans (English), Kantumruy Pro (Khmer), JetBrains Mono (numbers), Noto Sans Khmer (offline Khmer fallback), and Font Awesome 7.3.1 icons. They load from Google Fonts and cdnjs. For fully offline use, bundle them into the extension and update the references.
+- **Fonts:** bundled in `src/fonts/`, so the extension works offline and makes no font requests. Plus Jakarta Sans (English), Kantumruy Pro (Khmer), JetBrains Mono (numbers) and Noto Sans Khmer (Khmer fallback) come from the `@fontsource` packages (SIL Open Font License). Icons are a subset of Font Awesome Free 7.3.1 (icons CC BY 4.0, font SIL OFL) containing only the icons the code uses. `fonts.css` declares the fonts for every page; `fa.css` declares the icon classes for the side panel and app page (the on-page card defines its own few glyphs in `content.js`). **If you use a new icon**, add its class to `fa.css` and its glyph to the font subset (regenerate `fa-solid-subset.woff2` with `pyftsubset` from `fa-solid-900.woff2`, keeping the codepoints you need).
 
 ## Limitations
 
 - Machine-translated Khmer (translations outside the glossary and the Khmer version of dictionary meanings) can sound unnatural. Always double-check important terms.
 - Google's translate endpoint is unofficial and may stop working; MyMemory is the fallback and limits text to 450 characters.
-- Needs an internet connection for translations outside the glossary, and for fonts and icons.
+- Needs an internet connection for translations outside the glossary. Glossary terms, fonts and icons work offline.
 - Selections longer than 300 characters are ignored.
 - Cannot read text inside closed shadow roots, PDFs shown in the browser viewer, or images.
 - Chromium browsers only (requires the Side Panel API, Chrome 114+).
@@ -248,7 +249,7 @@ No build step or dependencies. Edit the files, then click reload on `chrome://ex
 | Nothing happens when I select text | Reload the page once after installing. Check Settings → *Open panel automatically*. |
 | Panel does not open by itself | Click the toolbar icon once, or use right-click → **Translate "…"**. |
 | No Khmer translation appears | Check your connection. The free translation services may be busy; try again. |
-| Icons look like empty boxes | The icon font needs an internet connection (labels still show). |
-| Khmer text looks broken | Install a Khmer font, or check that Google Fonts is not blocked. |
+| Icons look like empty boxes | Reload the extension. If you added a new icon, add it to `src/fonts/fa.css` and the font subset (see Development guide). |
+| Khmer text looks broken | Reload the extension and the page. If the on-page card still shows system fonts, the website may block extension fonts; the side panel is not affected. |
 | Cannot see the Save button in a dialog | Update to this version; dialogs now scroll and keep their buttons visible. |
 | My edits disappeared | Edits are stored per browser profile. Use **Export** regularly as a backup. |

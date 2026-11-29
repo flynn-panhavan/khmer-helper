@@ -96,7 +96,7 @@ const KUI = (() => {
     start();
   }
 
-  /* open (or reuse) the Khmer Helper tab on a view: review | words | glossary */
+  /* open (or reuse) the Khmer Helper tab on a view: glossary | settings */
   async function openApp(hash) {
     const base = chrome.runtime.getURL('src/pages/app/app.html');
     try {

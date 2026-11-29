@@ -75,35 +75,10 @@ a.sg-btn{color:var(--text)}
 main > section.view-in{animation:g-view .32s var(--ease)}
 @keyframes g-view{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
-/* words page */
-#wField .sg-field-btn{top:5px;right:5px}
-#wField:focus-within .gkbd,#wField.has-q .gkbd{opacity:0}
+/* glossary search */
 #search::-webkit-search-cancel-button{display:none}
 #search,#export{height:42px}
 #search{border-radius:var(--radius-btn)}
-.gcount{font-size:12px;color:var(--muted)}
-.gcount b{font-weight:700;color:var(--text)}
-.chip-due{color:var(--warn-text);background:var(--warn-soft)}
-
-/* review */
-.rv{max-width:620px;margin:0 auto}
-.fc{position:relative;padding:30px 26px 26px;text-align:center;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .2s var(--ease),transform .25s var(--ease)}
-.fc.fc-in{animation:sg-rise .5s var(--ease) backwards}
-.fc.fc-out{opacity:0;transform:translateX(-32px) scale(.98)}
-.fc.fc-out.again{transform:translateX(32px) scale(.98)}
-.fc .ans{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding-top:14px;margin-top:6px;border-top:1px solid var(--border)}
-.fc .ans > *{animation:sg-swap .45s var(--ease) backwards}
-.fc .ans > :nth-child(2){animation-delay:.05s}.fc .ans > :nth-child(3){animation-delay:.1s}.fc .ans > :nth-child(4){animation-delay:.15s}.fc .ans > :nth-child(5){animation-delay:.2s}
-.fc .km{margin:0}
-.row .sg-btn{min-width:108px;flex-direction:row;gap:8px}
-.row .sg-btn small{margin-left:2px}
-.sg-btn.easy{border-color:var(--ok-border);color:var(--ok)}
-.sg-btn.easy:hover{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
-.rv-done .sg-icon-chip i{animation:sg-pop .6s var(--ease) backwards}
-.rv-stats{display:flex;gap:18px;justify-content:center;margin-top:10px;color:var(--muted);font-size:12px}
-.rv-stats b{display:block;font:500 22px/1.3 var(--mono);color:var(--accent-text)}
-@media (max-width:560px){.row .sg-btn{min-width:0;flex:1}}
-.fc .sg-badge{text-transform:none;letter-spacing:0;font-size:11px;font-weight:600}
 
 /* settings page: same type scale and sizes as the Glossary page */
 nav.sg-seg.none::before{opacity:0}
