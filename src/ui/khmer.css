@@ -1,0 +1,6 @@
+/* Khmer font: Plus Jakarta Sans has no Khmer glyphs, so Chrome falls back per character.
+   Kantumruy Pro goes second in the stack, so Latin stays Plus Jakarta Sans and Khmer is always Kantumruy Pro.
+   Noto Sans Khmer and system fonts are the offline fallbacks. Overrides --font from ember-glass.css. */
+:root {
+  --font: "Plus Jakarta Sans", "Kantumruy Pro", "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

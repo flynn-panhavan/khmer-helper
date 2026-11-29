@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-accent="terracotta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khmer Helper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Kantumruy+Pro:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+<link rel="stylesheet" href="../../design-system/ember-glass.css">
+<link rel="stylesheet" href="../../ui/khmer.css">
+<link rel="stylesheet" href="../../ui/kh-ui.css">
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<header class="sg-glass sg-bar">
+  <span class="sg-logo" aria-hidden="true">Kh</span>
+  <h1 class="sg-h2 title" style="flex:1">Khmer Helper</h1>
+  <nav class="sg-seg" aria-label="Views">
+    <a href="#glossary" id="tab-glossary"><i class="fa-solid fa-spell-check" aria-hidden="true"></i> Glossary <span class="sg-mono cnt" id="glCount">0</span></a>
+    <a href="#settings" id="tab-settings"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a>
+  </nav>
+</header>
+<main>
+  <section id="view-glossary" hidden>
+    <div class="bar">
+      <label class="sg-field" id="gField" style="flex:1">
+        <span class="sr">Search glossary</span>
+        <i class="sg-field-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input class="sg-input" id="gSearch" type="search" placeholder="Search term, Khmer or meaning" autocomplete="off" spellcheck="false">
+        <kbd class="gkbd" aria-hidden="true">/</kbd>
+        <button id="gClear" class="sg-icon-btn sg-field-btn" type="button" aria-label="Clear search" hidden><i class="fa-solid fa-xmark fa-fw" aria-hidden="true"></i></button>
+      </label>
+      <button id="gAdd" class="sg-btn primary" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add term</button>
+    </div>
+    <div class="gfilters">
+      <div class="sg-glide" id="gStatus" role="group" aria-label="Show">
+        <button type="button" data-v="all">All<span class="sg-mono gn" data-n="all"></span></button><button type="button" data-v="abbr">Abbreviations<span class="sg-mono gn" data-n="abbr"></span></button><button type="button" data-v="builtin">Built-in<span class="sg-mono gn" data-n="builtin"></span></button><button type="button" data-v="mine">Mine<span class="sg-mono gn" data-n="mine"></span></button><button type="button" data-v="deleted">Deleted<span class="sg-mono gn" data-n="deleted"></span></button>
+      </div>
+      <div class="gcats" id="gCats" role="group" aria-label="Category"></div>
+    </div>
+    <div class="gtools">
+      <label class="gsel">
+        <span class="gcheck"><input type="checkbox" id="gAll" aria-label="Select all shown"><i class="fa-solid fa-check ck" aria-hidden="true"></i><i class="fa-solid fa-minus mn" aria-hidden="true"></i></span>
+        <span class="sg-mono" id="gCountText"></span>
+      </label>
+      <span style="flex:1"></span>
+      <button id="gSave" class="sg-btn sm" type="button" aria-label="Save your changes into glossary.js" title="Write your added, edited and deleted terms into src/data/glossary.js"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="lbl">Save to glossary.js</span><span class="sg-mono" id="gSaveN"></span></button>
+      <button id="gPick" class="sg-icon-btn" type="button" aria-label="Choose the glossary.js file" title="Choose the glossary.js file"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i></button>
+      <button id="gExport" class="sg-btn ghost sm" type="button" aria-label="Export glossary changes"><i class="fa-solid fa-download" aria-hidden="true"></i><span class="lbl">Export</span></button>
+      <button id="gImport" class="sg-btn ghost sm" type="button" aria-label="Import glossary changes"><i class="fa-solid fa-upload" aria-hidden="true"></i><span class="lbl">Import</span></button>
+      <button id="gReset" class="sg-btn ghost sm" type="button" aria-label="Reset glossary"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span class="lbl">Reset</span></button>
+      <input type="file" id="gFile" accept="application/json,.json" hidden>
+    </div>
+    <div id="gList" aria-live="polite">
+      <div class="sg-card gskel" aria-hidden="true">
+        <div><i class="sg-skel loading"></i><i class="sg-skel loading"></i><i class="sg-skel loading"></i></div>
+        <div><i class="sg-skel loading"></i><i class="sg-skel loading"></i><i class="sg-skel loading"></i></div>
+        <div><i class="sg-skel loading"></i><i class="sg-skel loading"></i><i class="sg-skel loading"></i></div>
+      </div>
+    </div>
+  </section>
+  <section id="view-settings" hidden>
+    <div class="set-head">
+      <div><h2 class="sg-h2 set-title">Settings</h2><p class="sg-desc">Control how Khmer Helper looks up and shows translations. Changes are saved automatically in this browser.</p></div>
+      <button id="setReset" class="sg-btn ghost sm" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Reset to defaults</button>
+    </div>
+    
+    <div class="set-layout">
+      <div class="set-page">
+      <section class="set-group" aria-labelledby="sg-general">
+        <div class="set-gh"><h3 id="sg-general">General</h3><p>How translations are opened and where they appear.</p></div>
+        <div class="sg-group">
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-window-maximize"></i></span>
+          <div class="set-text"><div class="sg-label">Open panel automatically</div><div class="sg-desc">Open the side panel as soon as you select text on a page.</div></div>
+          <label class="set-ctl"><span class="set-state" data-for="autoOpen">On</span><span class="sg-switch"><input type="checkbox" id="autoOpen" aria-label="Open panel automatically"><i></i></span></label>
+        </div>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-table-columns"></i></span>
+          <div class="set-text"><div class="sg-label">Show translations</div><div class="sg-desc">Choose where the result appears.</div></div>
+          <div class="sg-glide set-ctl" id="mode" role="group" aria-label="mode"><button type="button" data-v="panel">Side panel</button><button type="button" data-v="card">On page</button></div>
+        </div>
+        <div class="sg-row set-row" id="onPageRow" hidden>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-arrow-pointer"></i></span>
+          <div class="set-text"><div class="sg-label">When I select a word or phrase</div><div class="sg-desc" id="onPageDesc">Show a small Kh button next to the selection. Click it to open the translation.</div></div>
+          <div class="sg-glide set-ctl" id="onPage" role="group" aria-label="When I select a word or phrase"><button type="button" data-v="icon">Show icon</button><button type="button" data-v="popup">Pop-up</button><button type="button" data-v="off">Do nothing</button></div>
+        </div>
+        </div>
+      </section>
+      <section class="set-group" aria-labelledby="sg-result">
+        <div class="set-gh"><h3 id="sg-result">Result content</h3><p>Choose what each translation result includes.</p></div>
+        <div class="sg-group">
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-language"></i></span>
+          <div class="set-text"><div class="sg-label">Meaning language</div><div class="sg-desc">Show Khmer, English or both under each meaning.</div></div>
+          <div class="sg-glide set-ctl" id="lang" role="group" aria-label="lang"><button type="button" data-v="both">Khmer + English</button><button type="button" data-v="km">Khmer</button><button type="button" data-v="en">English</button></div>
+        </div>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+          <div class="set-text"><div class="sg-label">Example</div><div class="sg-desc">Show an example sentence for the word, when one is available.</div></div>
+          <label class="set-ctl"><span class="set-state" data-for="showExample">On</span><span class="sg-switch"><input type="checkbox" id="showExample" aria-label="Show example"><i></i></span></label>
+        </div>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+          <div class="set-text"><div class="sg-label">On this page</div><div class="sg-desc">Show the sentence the word was selected from.</div></div>
+          <label class="set-ctl"><span class="set-state" data-for="showCtx">On</span><span class="sg-switch"><input type="checkbox" id="showCtx" aria-label="Show On this page"><i></i></span></label>
+        </div>
+        </div>
+      </section>
+      <section class="set-group" aria-labelledby="sg-appearance">
+        <div class="set-gh"><h3 id="sg-appearance">Appearance</h3><p>Theme and colours used on every Khmer Helper screen.</p></div>
+        <div class="sg-group">
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke"></i></span>
+          <div class="set-text"><div class="sg-label">Theme</div><div class="sg-desc">Follow your system or pick one.</div></div>
+          <div class="set-choice tiles" id="theme" role="radiogroup" aria-label="Theme">
+            <button type="button" class="tile" role="radio" data-v="auto"><span class="mock m-auto"><span class="lt"><i></i><i></i></span><span class="dk"><i></i><i></i></span></span><span class="tl">Auto</span></button>
+            <button type="button" class="tile" role="radio" data-v="light"><span class="mock m-light"><i></i><i></i></span><span class="tl">Light</span></button>
+            <button type="button" class="tile" role="radio" data-v="dark"><span class="mock m-dark"><i></i><i></i></span><span class="tl">Dark</span></button>
+          </div>
+        </div>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-droplet"></i></span>
+          <div class="set-text"><div class="sg-label">Accent colour</div><div class="sg-desc">Used for buttons, focus and highlights.</div></div>
+          <div class="set-choice swatches" id="accent" role="radiogroup" aria-label="Accent colour">
+            <button type="button" class="swatch" role="radio" data-v="terracotta" title="Terracotta"><span class="dot" style="--c:#d97757"><i class="fa-solid fa-check"></i></span><span class="tl">Terracotta</span></button>
+            <button type="button" class="swatch" role="radio" data-v="blue" title="Blue"><span class="dot" style="--c:#4a7fd4"><i class="fa-solid fa-check"></i></span><span class="tl">Blue</span></button>
+            <button type="button" class="swatch" role="radio" data-v="lavender" title="Lavender"><span class="dot" style="--c:#7b6fd0"><i class="fa-solid fa-check"></i></span><span class="tl">Lavender</span></button>
+            <button type="button" class="swatch" role="radio" data-v="teal" title="Teal"><span class="dot" style="--c:#278f86"><i class="fa-solid fa-check"></i></span><span class="tl">Teal</span></button>
+          </div>
+        </div>
+        </div>
+      </section>
+      <section class="set-group" aria-labelledby="sg-pronunciation">
+        <div class="set-gh"><h3 id="sg-pronunciation">Pronunciation</h3><p>Text-to-speech for English words.</p></div>
+        <div class="sg-group">
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
+          <div class="set-text"><div class="sg-label">Speech speed</div><div class="sg-desc">How fast English words are read aloud.</div></div>
+          <div class="set-ctl rate-ctl">
+            <button type="button" class="sg-btn sm" id="rateTest" aria-label="Hear a sample at this speed"><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Hear sample</button>
+            <div class="sg-glide" id="rate" role="group" aria-label="Speech speed"><button type="button" data-v="0.7">Slow<small>0.7×</small></button><button type="button" data-v="0.85">Normal<small>0.85×</small></button><button type="button" data-v="1">Fast<small>1×</small></button></div>
+          </div>
+        </div>
+        </div>
+      </section>
+      </div>
+      <aside class="set-preview" aria-label="Side panel preview">
+        <div class="set-gh"><h3>Side panel preview</h3><p>This is how results look in the side panel. It updates as you change options.</p></div>
+        <div id="previewBox"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div class="gbulk sg-glass" id="gBulkBar" role="region" aria-label="Selected terms" inert>
+  <span class="gbulk-n"><b class="sg-mono" id="gBulkN">0</b> selected</span>
+  <button id="gBulk" class="sg-btn sm" type="button"></button>
+  <button id="gBulkClear" class="sg-btn ghost sm" type="button">Clear</button>
+</div>
+<div id="overlay"></div>
+<script src="../../design-system/ember-glass.js"></script>
+<script src="../../ui/kh-ui.js"></script>
+<script src="../../core/shared.js"></script>
+<script src="../../core/settings.js"></script>
+<script src="../../core/glossary-file.js"></script>
+<script src="../../data/glossary.js"></script>
+<script src="../../ui/render.js"></script>
+<script src="../../ui/glossary-ui.js"></script>
+<script src="app.js"></script>
+</body></html>

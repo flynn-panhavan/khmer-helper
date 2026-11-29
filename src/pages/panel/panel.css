@@ -1,0 +1,37 @@
+/* Khmer Helper side panel: layout only. Colours, type, shadows come from ember-glass.css tokens. */
+body{min-height:100vh;display:flex;flex-direction:column;font-size:14px;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchbar{display:flex;gap:8px;padding:12px 14px 4px}
+main{padding:8px 14px 12px;flex:1}
+.cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+.empty{margin-top:12px;text-align:center}
+.empty b{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em;margin-bottom:4px}
+.empty p{margin:0;color:var(--muted)}
+.head{display:flex;align-items:center;gap:6px}
+.word{flex:1;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.25;word-break:break-word}
+.ph{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
+.load{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.load .sg-skel{height:14px;width:100%}.load .sg-skel + .sg-skel{width:68%}
+.skel{height:28px;margin-top:10px}
+.save{margin-top:14px;width:100%;height:42px;font-size:13px}
+.sg-card + .sg-card{margin-top:10px}
+#recentWrap{padding:0 14px 10px}
+#recent{display:flex;flex-wrap:wrap;gap:6px}
+#recent .sg-chip{border:0;font:inherit;font-size:11px;cursor:pointer;transition:background .15s,color .15s}
+#recent .sg-chip:hover{background:var(--accent-soft);color:var(--accent-text)}
+
+.gl-act{margin-top:10px}
+
+/* motion + polish (shared pieces in kh-ui.css) */
+.rcard{animation:sg-rise .45s var(--ease) backwards}
+.word{font-size:21px}
+.save{transition:background .3s var(--ease),border-color .3s,color .3s,transform .15s}
+.sg-btn.primary.save.is-saved,.sg-btn.primary.save.is-saved:hover{background:var(--ok-soft);border-color:var(--ok-border);color:var(--ok);box-shadow:none;opacity:1;cursor:default}
+.save.just{animation:sg-ping .7s var(--ease)}
+.save.just i{animation:sg-pop .55s var(--ease)}
+.gempty{margin-top:12px;padding:36px 20px}
+.gempty h2{font-size:15px}
+#recent .sg-chip{padding:4px 11px}
+#recent .sg-chip:active{transform:scale(.97)}
+.sg-icon-btn.is-playing{color:var(--accent-text)}
