@@ -6,7 +6,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 
 | | |
 |---|---|
-| **Version** | 1.9.4 |
+| **Version** | 1.10.0 |
 | **Platform** | Chrome / Edge 114 or newer (Manifest V3, Side Panel API) |
 | **Accounts / API keys** | None needed |
 | **Price** | Free, no ads, no tracking |
@@ -42,7 +42,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 - **Glossary manager**: search, filter by category, add, edit, delete with undo, restore, select many, import / export as JSON, and **Save to glossary.js** to write your changes into the project file.
 - **Right-click translation** as a backup when the selection button does not appear.
 - **Works inside iframes** and open shadow roots, where many course platforms place their content.
-- **Ember Glass design**: light / dark / auto theme and four accent colours.
+- **Soft Glass design, two styles**: **Ember** (warm paper under frosted glass) and **Stitch** (cool grey canvas, pill shapes, flat ink buttons), each in light, dark or auto mode with four accent colours. Stitch adds a background pattern (8 choices, size and strength) and a cursor spotlight. The side panel, the full page and the on-page card all follow your choice.
 
 ## Install
 
@@ -123,8 +123,15 @@ All settings save automatically.
 | Meaning language | Khmer + English, Khmer only, English only |
 | Show example sentence | On / Off |
 | Show the sentence you selected | On / Off |
-| Theme | Auto (follows system), Light, Dark |
-| Accent colour | Terracotta, Blue, Lavender, Teal |
+| Style | Ember (default), Stitch |
+| Accent colour | Terracotta, Blue, Lavender, Teal (Terracotta is called **Ink** in Stitch) |
+| Mode | Auto (follows system), Light, Dark |
+| Background pattern *(Stitch only)* | Dots, Grid, Rectangles, Cubes, Hexagons, Crosses, Diagonal, None |
+| Pattern size *(Stitch only)* | 12 to 64 px |
+| Pattern strength *(Stitch only)* | Soft, Normal, Bold |
+| Cursor spotlight *(Stitch only)* | On / Off |
+
+**Reset appearance** (Settings → Appearance) restores only the look; **Reset to defaults** restores every setting.
 | Speech speed | Slow 0.7×, Normal 0.85×, Fast 1× |
 
 ## Privacy
@@ -162,7 +169,7 @@ Data is stored with the Chrome storage API, only on your device. Removing the ex
 | `glossarySavedSig` | Fingerprint of the changes last saved to glossary.js (to show what is still unsaved) |
 | `khCache` | Cached translations and dictionary entries (makes repeat lookups instant) |
 | `mode`, `onPage`, `autoOpen`, `lang`, `showExample`, `showCtx` | Behaviour settings |
-| `theme`, `accent`, `rate` | Appearance and speech settings |
+| `skin`, `accent`, `theme`, `bg`, `bgSize`, `bgStrength`, `bgSpot`, `rate` | Appearance and speech settings |
 
 **`chrome.storage.session`** (cleared when the browser closes)
 
@@ -194,6 +201,8 @@ khmer-helper/
 ├── manifest.json              Extension config (entry points)
 ├── README.md
 ├── icons/                     Toolbar / store icons (16, 48, 128)
+├── tools/
+│   └── build-shadow.js        rebuilds ember-glass-shadow.js (add --check to verify)
 └── src/
     ├── background/            Service worker
     │   └── background.js        lookup, translation, side panel, context menu
@@ -211,9 +220,13 @@ khmer-helper/
     │   ├── render.js            result rendering (panel + on-page card)
     │   └── khmer.css            Khmer font fallback
     ├── fonts/                 Bundled fonts + icon font (fonts.css, fa.css, .woff2)
-    ├── design-system/         Ember Glass (do not edit by hand)
-    │   ├── ember-glass.css / .js
-    │   └── ember-glass-shadow.js   generated from the CSS for the on-page card
+    ├── design-system/         Soft Glass (Ember + Stitch skins)
+    │   ├── ember-glass.css / .js   base: tokens, Ember skin, components, motion
+    │   ├── skin-stitch.css         the Stitch skin (load after ember-glass.css)
+    │   ├── appearance.js           saved settings -> <html> attributes (pages and on-page card)
+    │   ├── early.js                applies the saved look before first paint (pages only)
+    │   ├── spotlight.js            cursor spotlight for the Stitch pattern
+    │   └── ember-glass-shadow.js   GENERATED for the on-page card: run tools/build-shadow.js
     └── pages/
         ├── app/                 full-page app (Glossary, Settings)
         └── panel/               side panel
@@ -229,10 +242,19 @@ No build step or dependencies. Edit the files, then click reload on `chrome://ex
   `"term": { km: "Khmer", en: "Simple English meaning", cat: "Category", full: "Full form", short: "Short form", kmDef: "Khmer of the meaning", ex: "Example sentence", exKm: "Khmer of the example", say: "Khmer reading" }`
   (`full`, `short`, `kmDef`, `ex`, `exKm`, `say` are optional; anything left empty is machine-translated or generated, except `say`). Abbreviations get a letter reading made automatically (D-N-S); acronyms said as words (NAT, RAM, LAN...) are listed in `LH.SAID_AS_WORD` in `src/core/shared.js`. Please have a Khmer speaker check the generated letter names.
 - **Change the translation services:** edit the `TRANSLATORS` list in `src/background/background.js`. They are tried in order.
-- **Change the accent colour set or theme:** use `data-accent="terracotta|blue|lavender|teal"` on `<html>`, defined in `src/design-system/ember-glass.css`.
-- **After editing `ember-glass.css`:** regenerate `ember-glass-shadow.js` (copy the CSS, replace `:root` with `:host`, remove `@property` rules). The on-page card uses that copy.
+- **Change the look:** the look is a set of attributes on `<html>`: `data-skin` (omit = Ember, or `stitch`), `data-accent` (`terracotta|blue|lavender|teal`), `data-theme` (omit = follow the system, or `light|dark`), plus `data-bg`, `data-bg-strength`, `data-bg-spot` and `--dot-size` for the Stitch pattern. `src/core/settings.js` reads them from `chrome.storage.local` and applies them with `SGAppearance.apply()`. Ember tokens and accents are in `ember-glass.css`; Stitch tokens and accents are in `skin-stitch.css`.
+- **Add an accent or a pattern:** an accent needs one block per skin (copy the blue one). A pattern needs one `[data-bg="x"]` rule in `skin-stitch.css`, its value in `SGAppearance.OK.bg`, and one `sg-tile` in `app.html`. Keep all colours as tokens; a new fixed colour gets its own token.
+- **After editing `ember-glass.css` or `skin-stitch.css`:** run `node tools/build-shadow.js` (Node 16+, no dependencies). It writes `ember-glass-shadow.js`, the copy the on-page card uses, and leaves out the page-only rules between the `@page-only` markers. `node tools/build-shadow.js --check` exits with an error if the file is stale.
 - **Debugging:** inspect the service worker from the extension card on `chrome://extensions`. Right-click inside the side panel and choose **Inspect** for the panel.
-- **Fonts:** bundled in `src/fonts/`, so the extension works offline and makes no font requests. Plus Jakarta Sans (English), Kantumruy Pro (Khmer), JetBrains Mono (numbers) and Noto Sans Khmer (Khmer fallback) come from the `@fontsource` packages (SIL Open Font License). Icons are a subset of Font Awesome Free 7.3.1 (icons CC BY 4.0, font SIL OFL) containing only the icons the code uses. `fonts.css` declares the fonts for every page; `fa.css` declares the icon classes for the side panel and app page (the on-page card defines its own few glyphs in `content.js`). **If you use a new icon**, add its class to `fa.css` and its glyph to the font subset (regenerate `fa-solid-subset.woff2` with `pyftsubset` from `fa-solid-900.woff2`, keeping the codepoints you need).
+- **Fonts:** bundled in `src/fonts/`, so the extension works offline and makes no font requests. Plus Jakarta Sans (English, Ember), DM Sans (English, Stitch), Kantumruy Pro (Khmer), JetBrains Mono (numbers) and Noto Sans Khmer (Khmer fallback) come from the `@fontsource` packages (SIL Open Font License). Icons are a subset of Font Awesome Free 7.3.1 (icons CC BY 4.0, font SIL OFL) containing only the icons the code uses. `fonts.css` declares the fonts for every page; `fa.css` declares the icon classes for the side panel and app page (the on-page card defines its own few glyphs in `content.js`). **If you use a new icon**, add its class to `fa.css` and its glyph to the font subset (regenerate `fa-solid-subset.woff2` with fontTools' `subset` from `fa-solid-900.woff2`, keeping the codepoints already in the current subset plus the new one; look the codepoint up in the Font Awesome `css/all.css`).
+
+## What's new in 1.10.0
+
+- Soft Glass design system: the new **Stitch** style next to **Ember**, with a full Appearance section in Settings (style, accent, mode, background pattern, size, strength, spotlight, Reset appearance).
+- The on-page card now follows dark mode. Before, it stayed light even when the system or the Mode setting was dark.
+- Accent borders and highlights stay visible in dark mode under every accent, including Stitch's Ink.
+- Colour literals replaced by tokens; `tools/build-shadow.js` replaces the hand-edited generated stylesheet.
+- New bundled font (DM Sans) and six new icons.
 
 ## Limitations
 

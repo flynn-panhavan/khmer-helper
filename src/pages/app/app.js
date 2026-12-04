@@ -17,7 +17,8 @@ function icon(name, extra) {
 function currentView() { return location.hash === '#settings' ? 'settings' : 'glossary'; }
 
 /* ---------- settings (full page) ---------- */
-const DEFAULTS = { autoOpen: true, mode: 'panel', onPage: 'icon', lang: 'both', showExample: true, showCtx: true, theme: 'auto', accent: 'terracotta', rate: '0.85' };
+const LOOK_KEYS = SGAppearance.KEYS;   // skin, accent, theme, bg, bgSize, bgStrength, bgSpot
+const DEFAULTS = Object.assign({ autoOpen: true, mode: 'panel', onPage: 'icon', lang: 'both', showExample: true, showCtx: true, rate: '0.85' }, SGAppearance.DEFAULTS);
 let settingsReady = false, silent = true, savedTimer = 0;
 const live = { lang: 'both', showExample: true, showCtx: true };   // values the preview draws with
 const ctl = {};            // setting key -> function that moves its control without saving
@@ -37,11 +38,18 @@ function bindGlide(id, key, value) {
   ctl[key] = (v) => { const t = buttons.find((b) => b.dataset.v === String(v)); if (t) t.click(); };
   ctl[key](value);
 }
-/* tiles / swatches: a radio group of buttons, one per value */
+/* tiles / swatches: a group of buttons, one per value. Buttons with role="radio" use aria-checked and a roving tabindex;
+   plain buttons (the background pattern tiles) use aria-pressed, as in the design system. */
 function bindChoice(id, key, value) {
   const root = $('#' + id);
   const btns = [...root.querySelectorAll('button')];
-  const paint = (v) => btns.forEach((b) => { const on = b.dataset.v === String(v); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+  const radio = btns[0].getAttribute('role') === 'radio';
+  const paint = (v) => btns.forEach((b) => {
+    const on = b.dataset.v === String(v);
+    b.classList.toggle('on', on);
+    b.setAttribute(radio ? 'aria-checked' : 'aria-pressed', String(on));
+    if (radio) b.tabIndex = on ? 0 : -1;
+  });
   btns.forEach((b) => b.addEventListener('click', () => {
     paint(b.dataset.v);
     if (!silent) { chrome.storage.local.set({ [key]: b.dataset.v }); saved(); }
@@ -49,20 +57,31 @@ function bindChoice(id, key, value) {
   root.addEventListener('keydown', (e) => {                       // arrow keys move between options
     if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
     e.preventDefault();
-    const i = btns.findIndex((b) => b.classList.contains('on'));
+    const at = btns.indexOf(document.activeElement);
+    const i = at >= 0 ? at : btns.findIndex((b) => b.classList.contains('on'));
     const n = btns[(i + (/Right|Down/.test(e.key) ? 1 : btns.length - 1)) % btns.length];
     n.click(); n.focus();
   });
   ctl[key] = paint;
   paint(value);
 }
-function bindSwitch(id, key, value) {
+function bindSwitch(id, key, value, text) {          // text: ['on', 'off'] when the saved value is a word, not a boolean
   const box = $('#' + id), state = document.querySelector('.set-state[data-for="' + id + '"]');
+  const isOn = (v) => text ? v !== text[1] : v !== false;
   const paint = () => { if (state) state.textContent = box.checked ? 'On' : 'Off'; if (key in live) { live[key] = box.checked; drawPreview(); } };
-  box.checked = value !== false;
+  box.checked = isOn(value);
   paint();
-  box.onchange = () => { paint(); if (!silent) { chrome.storage.local.set({ [key]: box.checked }); saved(); } };
-  ctl[key] = (v) => { box.checked = v !== false; paint(); };
+  box.onchange = () => { paint(); if (!silent) { chrome.storage.local.set({ [key]: text ? text[box.checked ? 0 : 1] : box.checked }); saved(); } };
+  ctl[key] = (v) => { box.checked = isOn(v); paint(); };
+}
+/* range input with a live value: the page follows the thumb at once, the value is saved when it is released */
+function bindSlider(id, key, value) {
+  const inp = $('#' + id), out = $('#' + id + 'Out');
+  const show = () => { out.textContent = inp.value + ' px'; };
+  inp.addEventListener('input', () => { show(); document.documentElement.style.setProperty('--dot-size', inp.value + 'px'); });
+  inp.addEventListener('change', () => { if (!silent) { chrome.storage.local.set({ [key]: Number(inp.value) }); saved(); } });
+  ctl[key] = (v) => { inp.value = v; show(); document.documentElement.style.setProperty('--dot-size', inp.value + 'px'); };
+  ctl[key](value);
 }
 
 /* the preview is a miniature of the real side panel, drawn with the real result layout (render.js) */
@@ -112,6 +131,7 @@ async function initSettings() {
   settingsReady = true;
   const st = document.createElement('style'); st.textContent = KHR.css; document.head.append(st);
   const set = Object.assign({}, DEFAULTS, await chrome.storage.local.get(Object.keys(DEFAULTS)));
+  Object.assign(set, SGAppearance.normalize(set));   // an old or edited value never reaches a control
   bindSwitch('autoOpen', 'autoOpen', set.autoOpen);
   bindSwitch('showExample', 'showExample', set.showExample);
   bindSwitch('showCtx', 'showCtx', set.showCtx);
@@ -133,13 +153,26 @@ async function initSettings() {
   $('#onPage').addEventListener('click', syncOnPage);
   syncOnPage();
   bindGlide('lang', 'lang', set.lang);
-  bindChoice('theme', 'theme', set.theme);
+  bindChoice('skin', 'skin', set.skin);
   bindChoice('accent', 'accent', set.accent);
+  bindChoice('theme', 'theme', set.theme);
+  bindChoice('bg', 'bg', set.bg);
+  bindSlider('bgSize', 'bgSize', set.bgSize);
+  bindGlide('bgStrength', 'bgStrength', set.bgStrength);
+  bindSwitch('bgSpot', 'bgSpot', set.bgSpot, ['on', 'off']);
   bindGlide('rate', 'rate', set.rate);
   $('#rate').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) window.KH_RATE = Number(b.dataset.v) || 0.85; });
   $('#rateTest').onclick = (e) => { KUI.speak(e.currentTarget, 'Welcome to Khmer Helper. Select any word to see its meaning.'); };
   silent = false;
   drawPreview();
+  $('#apReset').onclick = async () => {
+    silent = true;
+    const look = Object.fromEntries(LOOK_KEYS.map((k) => [k, DEFAULTS[k]]));
+    LOOK_KEYS.forEach((k) => ctl[k](look[k]));
+    await chrome.storage.local.set(look);
+    silent = false;
+    KUI.toast('Appearance reset');
+  };
   $('#setReset').onclick = async () => {
     silent = true;
     Object.keys(DEFAULTS).forEach((k) => ctl[k](DEFAULTS[k]));

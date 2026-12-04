@@ -1,15 +1,18 @@
-/* Shared settings: theme, accent and speech speed. Applies to every Khmer Helper page.
-   Stored in chrome.storage.local as { theme: auto|light|dark, accent, rate }. */
+/* Shared settings for every Khmer Helper page: look (skin, accent, theme, background), meaning options and speech speed.
+   Stored in chrome.storage.local. Needs design-system/appearance.js loaded first.
+   Look keys: skin ember|stitch, accent, theme auto|light|dark, bg, bgSize, bgStrength, bgSpot (see appearance.js). */
 window.KH_RATE = 0.85;
 window.KH_LANG = 'both';
 window.KH_SHOW_EXAMPLE = true;
 window.KH_SHOW_CTX = true;
 (function () {
   const root = document.documentElement;
-  const KEYS = ['theme', 'accent', 'rate', 'lang', 'showExample', 'showCtx'];
+  const KEYS = [...SGAppearance.KEYS, 'rate', 'lang', 'showExample', 'showCtx'];
   function apply(s) {
-    if (s.accent) root.dataset.accent = s.accent;
-    if (s.theme && s.theme !== 'auto') root.dataset.theme = s.theme; else delete root.dataset.theme;
+    const look = SGAppearance.apply(root, s);
+    /* Mirror for design-system/early.js, so the next page load paints the right look at once.
+       Extension pages only: this localStorage belongs to Khmer Helper, not to a website. */
+    try { localStorage.setItem('sg-appearance', JSON.stringify(look)); } catch (e) {}
     window.KH_LANG = s.lang || 'both';
     window.KH_SHOW_EXAMPLE = s.showExample !== false;
     window.KH_SHOW_CTX = s.showCtx !== false;

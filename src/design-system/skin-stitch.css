@@ -1,0 +1,199 @@
+/* ==========================================================================
+   SOFT GLASS  v2.0  skin-stitch.css   (load AFTER ember-glass.css)
+   Activate with <html data-skin="stitch">. Omit data-skin = Ember.
+   Cool grey canvas + pattern + cursor spotlight, white panels, pill shapes,
+   flat ink primary, neutral Google-style shadows. Same sg- classes.
+   Accent keys are unchanged: terracotta (= Ink here) | blue | lavender | teal
+
+   Differences from the reference skin-stitch.css (all on purpose, for a browser extension):
+   - --font lists only bundled fonts (DM Sans for Latin, Kantumruy Pro / Noto Sans Khmer for Khmer),
+     so nothing is requested from the network and Khmer never falls back to a system face.
+   - No forced body font-size: each page sets its own base size.
+   - The pattern layers sit BEHIND the content (z-index:-1) instead of lifting every <body> child,
+     because this app uses position:fixed / sticky children (toolbar, toast, selection bar).
+   - Everything that only makes sense on a page (pattern, spotlight, Appearance controls) sits between
+     "@page-only" markers, so tools/build-shadow.js leaves it out of the on-page card.
+   ========================================================================== */
+:root[data-skin="stitch"] {
+  --font: "Google Sans", "Google Sans Text", "DM Sans", "Kantumruy Pro", "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --bg:            light-dark(#f3f4f6, #131314);
+  --surface:       light-dark(#ffffff, #1e1f20);
+  --surface-2:     light-dark(#eceef1, #282a2c);
+  --surface-hover: light-dark(#f5f6f8, #2a2c2e);
+  --hover:         light-dark(rgba(60,64,67,.07), rgba(255,255,255,.08));
+  --text:          light-dark(#1f1f1f, #e3e3e3);
+  --text-2:        light-dark(#444746, #c4c7c5);
+  --muted:         light-dark(#5f6368, #9aa0a6);
+  --border:        light-dark(#e3e6ea, rgba(255,255,255,.08));
+  --border-strong: light-dark(#d3d7dc, #3c4043);
+  --glass:         light-dark(rgba(255,255,255,.82), rgba(30,31,32,.84));
+  --glass-border:  light-dark(rgba(60,64,67,.1), rgba(255,255,255,.08));
+  --scrim:         rgba(20,20,22,.45);
+
+  --ok:            light-dark(#1e8e3e, #81c995);
+  --ok-soft:       light-dark(#e6f4ea, rgba(129,201,149,.16));
+  --ok-border:     light-dark(#b7e1c1, rgba(129,201,149,.3));
+  --ok-fill:       light-dark(#1e8e3e, #81c995);
+  --warn:          light-dark(#e37400, #fdd663);
+  --warn-text:     light-dark(#b06000, #fdd663);
+  --warn-soft:     light-dark(#fef7e0, rgba(253,214,99,.14));
+  --warn-border:   light-dark(#fde293, rgba(253,214,99,.3));
+  --danger:        light-dark(#d93025, #f28b82);
+  --danger-soft:   light-dark(#fce8e6, rgba(242,139,130,.16));
+  --danger-border: light-dark(#f6c5c1, rgba(242,139,130,.3));
+  --danger-fill:   light-dark(#d93025, #c5221f);
+  --lock:          light-dark(#5f6368, #9aa0a6);
+  --lock-soft:     light-dark(#eceef1, rgba(154,160,166,.18));
+
+  /* dot grid */
+  --dot: light-dark(#d2d5da, #2c2e31);
+  --dot-hi: light-dark(#6a6f77, #8a9096);
+  --dot-size: 24px;
+  --spot: 230px;
+
+  /* shape: pills everywhere that is small and clickable */
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-btn: 999px;
+  --radius-xs: 999px;
+  --radius-md-menu: 16px;
+  --radius-dialog: 24px;
+
+  /* neutral elevation, no bevel, no gloss */
+  --shadow-sm: 0 1px 2px light-dark(rgba(60,64,67,.1), rgba(0,0,0,.4));
+  --shadow-md: 0 1px 2px light-dark(rgba(60,64,67,.1), rgba(0,0,0,.4)), 0 2px 8px 1px light-dark(rgba(60,64,67,.07), rgba(0,0,0,.3));
+  --shadow-lg: 0 4px 12px light-dark(rgba(60,64,67,.14), rgba(0,0,0,.5)), 0 12px 32px -4px light-dark(rgba(60,64,67,.16), rgba(0,0,0,.55));
+  --bevel: 0 0 0 0 transparent;
+  --gloss: transparent;
+  --on-ok: light-dark(#fff, #10261c);
+
+  /* Ink accent (default) */
+  --accent-rgb:    60, 64, 67;
+  --accent:        light-dark(#1f1f1f, #e3e3e3);
+  --accent-strong: light-dark(#000000, #ffffff);
+  --accent-hover:  light-dark(#3c4043, #ffffff);
+  --accent-soft:   light-dark(rgba(60,64,67,.08), rgba(255,255,255,.1));
+  --accent-text:   light-dark(#1f1f1f, #e3e3e3);
+  --on-accent:     light-dark(#ffffff, #131314);
+  --accent-fill:       var(--accent);
+  --accent-fill-end:   var(--accent);
+  --accent-fill-hover: var(--accent-hover);
+
+  --ring: 0 0 0 3px rgba(var(--accent-rgb), .22);
+  --btn-shadow: 0 1px 2px rgba(var(--accent-rgb), .3);
+  --logo-gradient: linear-gradient(var(--accent), var(--accent));
+  --accent-gradient: linear-gradient(var(--accent), var(--accent));
+  --accent-gradient-hover: linear-gradient(var(--accent-hover), var(--accent-hover));
+  --highlight-gradient: linear-gradient(90deg, rgba(var(--accent-rgb), .08), transparent);
+  --thumb-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+/* Stitch accents. Same keys as Ember. Higher specificity so they beat Ember's blocks. */
+:root[data-skin="stitch"][data-accent="blue"] {
+  --accent-rgb: 11, 87, 208;
+  --accent: light-dark(#0b57d0, #a8c7fa);  --accent-strong: light-dark(#0842a0, #8ab4f8);
+  --accent-hover: light-dark(#0842a0, #d3e3fd);
+  --accent-soft: light-dark(rgba(11,87,208,.1), rgba(168,199,250,.16));
+  --accent-text: light-dark(#0b57d0, #a8c7fa);  --on-accent: light-dark(#ffffff, #062e6f);
+}
+:root[data-skin="stitch"][data-accent="lavender"] {
+  --accent-rgb: 103, 80, 164;
+  --accent: light-dark(#6750a4, #d0bcff);  --accent-strong: light-dark(#4f378b, #b69df8);
+  --accent-hover: light-dark(#4f378b, #eaddff);
+  --accent-soft: light-dark(rgba(103,80,164,.1), rgba(208,188,255,.16));
+  --accent-text: light-dark(#6750a4, #d0bcff);  --on-accent: light-dark(#ffffff, #381e72);
+}
+:root[data-skin="stitch"][data-accent="teal"] {
+  --accent-rgb: 0, 105, 107;
+  --accent: light-dark(#00696b, #4fd8dc);  --accent-strong: light-dark(#004f51, #2cbfc3);
+  --accent-hover: light-dark(#004f51, #9ff0f2);
+  --accent-soft: light-dark(rgba(0,105,107,.1), rgba(79,216,220,.16));
+  --accent-text: light-dark(#00696b, #4fd8dc);  --on-accent: light-dark(#ffffff, #003738);
+}
+
+/* Structural differences (things tokens cannot express) */
+[data-skin="stitch"] .sg-h2 { font-weight: 600; letter-spacing: -0.01em; }
+[data-skin="stitch"] .sg-btn { font-weight: 600; }
+[data-skin="stitch"] .sg-btn:hover { background: var(--surface-hover); border-color: var(--muted); color: inherit; }
+[data-skin="stitch"] .sg-btn.primary:hover { background: var(--accent-gradient-hover); border-color: transparent; color: var(--on-accent); }
+[data-skin="stitch"] .sg-btn.ghost:hover { background: var(--hover); color: var(--text); }
+[data-skin="stitch"] .sg-btn.danger-ghost:hover { background: var(--danger-soft); color: var(--danger); }
+[data-skin="stitch"] .sg-btn.sm { height: 30px; padding: 0 12px; font-size: 12px; border-radius: 999px; }
+[data-skin="stitch"] .sg-icon-btn, [data-skin="stitch"] .sg-icon-chip { border-radius: 50%; }
+[data-skin="stitch"] .sg-avatar { border-radius: 50%; font-weight: 700; }
+[data-skin="stitch"] .sg-logo { width: 30px; height: 30px; border-radius: 10px; }
+[data-skin="stitch"] .sg-input { border-radius: 12px; }
+[data-skin="stitch"] .sg-card.is-hover:hover { transform: none; }
+[data-skin="stitch"] .sg-card.lvl-ok { border-left-width: 3px; }
+[data-skin="stitch"] .sg-badge, [data-skin="stitch"] .sg-group > header { text-transform: none; letter-spacing: 0; }
+[data-skin="stitch"] .sg-group > header { font-size: 11px; font-weight: 600; }
+[data-skin="stitch"] .sg-seg, [data-skin="stitch"] .sg-seg button,
+[data-skin="stitch"] .sg-glide, [data-skin="stitch"] .sg-glide::before, [data-skin="stitch"] .sg-glide button { border-radius: 999px; }
+[data-skin="stitch"] .sg-menu button { border-radius: 10px; }
+[data-skin="stitch"] .sg-dlbtn { font-weight: 600; box-shadow: 0 1px 2px rgba(var(--accent-rgb), .3); }
+[data-skin="stitch"] .sg-switch input:checked + i::after { background: var(--on-accent); }
+[data-skin="stitch"] .sg-dl-pct { color: var(--sg-stage-a); }
+
+/* @page-only start */
+/* Background pattern + cursor spotlight (needs spotlight.js).
+   The Appearance settings put these on <html>: data-bg (pattern), --dot-size (cell size in px),
+   data-bg-strength (soft | normal | bold) and data-bg-spot (on | off).
+   A pattern is a mask shape (--bg-shape, --bg-ar = tile height / width) painted with
+   --bg-ink, so colours stay tokens and every pattern follows light/dark. */
+:root[data-skin="stitch"] { --mx: 50%; --my: 38%; --bg-ink: var(--dot); --bg-ink-hi: var(--dot-hi); }
+:root[data-skin="stitch"][data-bg-strength="soft"] { --bg-ink: color-mix(in srgb, var(--dot) 55%, transparent); --bg-ink-hi: color-mix(in srgb, var(--dot-hi) 60%, transparent); }
+:root[data-skin="stitch"][data-bg-strength="bold"] { --bg-ink: color-mix(in srgb, var(--dot-hi) 40%, var(--dot)); }
+
+/* Patterns (add one rule to add a pattern; the tile picker needs one .sg-tile with the same data-bg) */
+[data-bg="dots"], :root[data-skin="stitch"]:not([data-bg]) { --bg-ar: 1; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='1.1'/%3E%3C/svg%3E"); }
+[data-bg="grid"] { --bg-ar: 1; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 .5H24M.5 0V24' fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+[data-bg="rects"] { --bg-ar: 1; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 .5H24M0 12.5H24M.5 0V12M12.5 12V24' fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+[data-bg="cubes"] { --bg-ar: 1.732; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.32 30'%3E%3Cpath d='M8.66 0L17.32 5V15L8.66 20L0 15V5ZM8.66 20V30M8.66 10L0 5M8.66 10L17.32 5M8.66 10V20M0 25L8.66 20M17.32 25L8.66 20M0 25V30M17.32 25V30M0 0V5M17.32 0V5' fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+[data-bg="hex"] { --bg-ar: 1.732; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.32 30'%3E%3Cpath d='M8.66 0L17.32 5V15L8.66 20L0 15V5ZM8.66 20V30' fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+[data-bg="crosses"] { --bg-ar: 1; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 8.5V15.5M8.5 12H15.5' fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+[data-bg="lines"] { --bg-ar: 1; --bg-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M-1 1L1 -1M0 24L24 0M23 25L25 23' fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+
+/* The pattern sits between the page background (on <html>) and the content, so <body> must not paint its own. */
+:root[data-skin="stitch"] body { background: transparent; }
+[data-skin="stitch"] body::before, [data-skin="stitch"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+[data-skin="stitch"] body::before {
+  background: var(--bg-ink);
+  mask-image: var(--bg-shape);
+  mask-size: var(--dot-size) calc(var(--dot-size) * var(--bg-ar));
+  mask-repeat: repeat;
+}
+[data-skin="stitch"] body::after {                      /* same pattern, darker, revealed around the cursor */
+  background: var(--bg-ink-hi);
+  mask-image: var(--bg-shape), radial-gradient(circle var(--spot) at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+  mask-size: var(--dot-size) calc(var(--dot-size) * var(--bg-ar)), 100% 100%;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
+}
+:root[data-skin="stitch"][data-bg="none"] body::before, :root[data-skin="stitch"][data-bg="none"] body::after,
+:root[data-skin="stitch"][data-bg-spot="off"] body::after { display: none; }
+@media print { [data-skin="stitch"] body::before, [data-skin="stitch"] body::after { display: none; } }
+
+/* Appearance settings: background controls (shown under Stitch only) */
+:root:not([data-skin="stitch"]) .sg-bg-only { display: none; }
+.sg-row.is-stack { flex-direction: column; align-items: stretch; }
+.sg-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.sg-tile { position: relative; display: grid; gap: 6px; padding: 6px 6px 8px; border: 1px solid var(--border-strong); border-radius: 14px;
+  background: var(--surface); color: var(--text-2); font: inherit; font-size: 11px; font-weight: 600; text-align: center; cursor: pointer;
+  transition: border-color var(--t-state), box-shadow var(--t-state), background var(--t-state); }
+.sg-tile:hover { background: var(--surface-hover); }
+.sg-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sg-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: var(--ring); color: var(--text); }
+.sg-tile-pv { position: relative; display: grid; place-items: center; height: 40px; border-radius: 10px; background: var(--surface-2); overflow: hidden; color: var(--muted); font-size: 13px; }
+.sg-tile-pv::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--dot-hi) 70%, transparent);
+  mask-image: var(--bg-shape); mask-size: 16px calc(16px * var(--bg-ar)); mask-repeat: repeat; }
+.sg-tile-pv[data-bg="none"]::before { display: none; }
+.sg-tile .sg-tile-on { position: absolute; top: 10px; right: 10px; width: 14px; height: 14px; border-radius: 50%; display: none; place-items: center;
+  background: var(--accent); color: var(--on-accent); font-size: 8px; }
+.sg-tile[aria-pressed="true"] .sg-tile-on { display: grid; }
+.sg-slider { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 220px; }
+.sg-slider input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.sg-slider output { min-width: 44px; text-align: right; font-size: 10.5px; color: var(--muted); }
+/* @page-only end */

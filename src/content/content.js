@@ -42,6 +42,7 @@
     } catch (e) {}
   }
 
+  const LOOK_KEYS = [...SGAppearance.KEYS, 'rate', 'lang', 'showExample', 'showCtx'];
   let rate = 0.85, lang = 'both', showExample = true, showCtx = true, look = {};
   function applyLook(r) {
     look = r || look;
@@ -50,8 +51,10 @@
     showExample = look.showExample !== false;
     showCtx = look.showCtx !== false;
     if (!host) return;
-    host.dataset.accent = look.accent || 'terracotta';
-    if (look.theme && look.theme !== 'auto') host.dataset.theme = look.theme; else delete host.dataset.theme;
+    SGAppearance.apply(host, look);   // skin, accent, theme (the card has no canvas, so the pattern settings do nothing here)
+    /* The host has an inline all:initial, which resets color-scheme and beats any :host rule, so light-dark() would always
+       pick light. Set it inline too: the chosen mode, or both (follow the website's system setting) for Auto. */
+    host.style.colorScheme = look.theme === 'dark' ? 'dark' : look.theme === 'light' ? 'light' : 'light dark';
   }
   let host = null, shadow = null, bubble = null, card = null;
   let state = { text: '', rect: null, ctx: '', data: null };
@@ -271,7 +274,7 @@
   /* settings (changed in the side panel): where to show translations, and whether to open the panel by itself */
   let mode = 'panel', onPage = 'icon', autoOpen = true, lastSent = '', lastSentAt = 0;
   try {
-    chrome.storage.local.get(['mode', 'onPage', 'autoOpen', 'theme', 'accent', 'rate', 'lang', 'showExample', 'showCtx']).then((r) => {
+    chrome.storage.local.get(['mode', 'onPage', 'autoOpen', ...LOOK_KEYS]).then((r) => {
       mode = r.mode || 'panel';
       onPage = r.onPage || 'icon';
       autoOpen = r.autoOpen !== false;
@@ -282,7 +285,7 @@
       if (ch.mode) mode = ch.mode.newValue || 'panel';
       if (ch.onPage) onPage = ch.onPage.newValue || 'icon';
       if (ch.autoOpen) autoOpen = ch.autoOpen.newValue !== false;
-      chrome.storage.local.get(['theme', 'accent', 'rate', 'lang', 'showExample', 'showCtx']).then(applyLook);
+      chrome.storage.local.get(LOOK_KEYS).then(applyLook);
     });
   } catch (e) {}
 

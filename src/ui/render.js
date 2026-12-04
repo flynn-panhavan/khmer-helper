@@ -191,7 +191,7 @@
 
   /* Khmer needs normal letter spacing and tall lines; the theme's tight tracking squashes it */
   const css = `
-  .hero{margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(var(--accent-rgb),.22)}
+  .hero{margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
   .hero-cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text)}
   .hero .km{margin:0;font-size:26px;line-height:1.55;letter-spacing:0;font-weight:700;color:var(--accent-text)}
   /* long selections (a sentence or paragraph): small, clamped source text so the translation stays in view */
@@ -222,7 +222,7 @@
   .kmore{margin-top:2px}
   .kpron{align-items:center}.kpron .kform-text{flex:1;font-size:16px;line-height:1.8}.kpron-btn{margin-left:auto}
   .kex-pair{display:flex;flex-direction:column;gap:6px}.kex-pair .ml-en .ml-text{font-size:13px;color:var(--text-2)}
-  .kex{margin-top:4px;padding-left:10px;border-left:3px solid rgba(var(--accent-rgb),.35);color:var(--text-2);font-size:13px;line-height:1.55}
+  .kex{margin-top:4px;padding-left:10px;border-left:3px solid color-mix(in srgb,var(--accent) 38%,transparent);color:var(--text-2);font-size:13px;line-height:1.55}
   .kmeans[data-lang="km"] .ml-en,.kmeans[data-lang="en"] .ml-km{display:none}
 `;
 

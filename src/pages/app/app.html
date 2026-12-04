@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en" data-accent="terracotta"><head><meta charset="utf-8">
+<script src="../../design-system/early.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khmer Helper</title>
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../fonts/fa.css">
 <link rel="stylesheet" href="../../design-system/ember-glass.css">
+<link rel="stylesheet" href="../../design-system/skin-stitch.css">
 <link rel="stylesheet" href="../../ui/khmer.css">
 <link rel="stylesheet" href="../../ui/kh-ui.css">
 <link rel="stylesheet" href="app.css"></head>
@@ -105,26 +107,68 @@
         </div>
       </section>
       <section class="set-group" aria-labelledby="sg-appearance">
-        <div class="set-gh"><h3 id="sg-appearance">Appearance</h3><p>Theme and colours used on every Khmer Helper screen.</p></div>
+        <div class="set-gh set-gh-row">
+          <div><h3 id="sg-appearance">Appearance</h3><p>How Khmer Helper looks on every screen, including the on-page card. Changes apply instantly.</p></div>
+          <button id="apReset" class="sg-btn ghost sm" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Reset appearance</button>
+        </div>
         <div class="sg-group">
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke"></i></span>
-          <div class="set-text"><div class="sg-label">Theme</div><div class="sg-desc">Follow your system or pick one.</div></div>
-          <div class="set-choice tiles" id="theme" role="radiogroup" aria-label="Theme">
-            <button type="button" class="tile" role="radio" data-v="auto"><span class="mock m-auto"><span class="lt"><i></i><i></i></span><span class="dk"><i></i><i></i></span></span><span class="tl">Auto</span></button>
-            <button type="button" class="tile" role="radio" data-v="light"><span class="mock m-light"><i></i><i></i></span><span class="tl">Light</span></button>
-            <button type="button" class="tile" role="radio" data-v="dark"><span class="mock m-dark"><i></i><i></i></span><span class="tl">Dark</span></button>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-swatchbook"></i></span>
+          <div class="set-text"><div class="sg-label">Style</div><div class="sg-desc">Ember is warm paper under frosted glass. Stitch is a cool grey canvas with pill shapes.</div></div>
+          <div class="set-choice tiles" id="skin" role="radiogroup" aria-label="Style">
+            <button type="button" class="tile" role="radio" data-v="ember"><span class="mock m-ember"><i></i><i></i><i></i></span><span class="tl">Ember</span></button>
+            <button type="button" class="tile" role="radio" data-v="stitch"><span class="mock m-stitch"><i></i><i></i><i></i></span><span class="tl">Stitch</span></button>
           </div>
         </div>
         <div class="sg-row set-row">
           <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-droplet"></i></span>
           <div class="set-text"><div class="sg-label">Accent colour</div><div class="sg-desc">Used for buttons, focus and highlights.</div></div>
           <div class="set-choice swatches" id="accent" role="radiogroup" aria-label="Accent colour">
-            <button type="button" class="swatch" role="radio" data-v="terracotta" title="Terracotta"><span class="dot" style="--c:#d97757"><i class="fa-solid fa-check"></i></span><span class="tl">Terracotta</span></button>
-            <button type="button" class="swatch" role="radio" data-v="blue" title="Blue"><span class="dot" style="--c:#4a7fd4"><i class="fa-solid fa-check"></i></span><span class="tl">Blue</span></button>
-            <button type="button" class="swatch" role="radio" data-v="lavender" title="Lavender"><span class="dot" style="--c:#7b6fd0"><i class="fa-solid fa-check"></i></span><span class="tl">Lavender</span></button>
-            <button type="button" class="swatch" role="radio" data-v="teal" title="Teal"><span class="dot" style="--c:#278f86"><i class="fa-solid fa-check"></i></span><span class="tl">Teal</span></button>
+            <button type="button" class="swatch" role="radio" data-v="terracotta"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl"><span class="for-ember">Terracotta</span><span class="for-stitch">Ink</span></span></button>
+            <button type="button" class="swatch" role="radio" data-v="blue"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl">Blue</span></button>
+            <button type="button" class="swatch" role="radio" data-v="lavender"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl">Lavender</span></button>
+            <button type="button" class="swatch" role="radio" data-v="teal"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl">Teal</span></button>
           </div>
+        </div>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke"></i></span>
+          <div class="set-text"><div class="sg-label">Mode</div><div class="sg-desc">Follow your system, or choose light or dark.</div></div>
+          <div class="set-choice tiles" id="theme" role="radiogroup" aria-label="Mode">
+            <button type="button" class="tile" role="radio" data-v="auto"><span class="mock m-auto"><span class="lt"><i></i><i></i></span><span class="dk"><i></i><i></i></span></span><span class="tl">Auto</span></button>
+            <button type="button" class="tile" role="radio" data-v="light"><span class="mock m-light"><i></i><i></i></span><span class="tl">Light</span></button>
+            <button type="button" class="tile" role="radio" data-v="dark"><span class="mock m-dark"><i></i><i></i></span><span class="tl">Dark</span></button>
+          </div>
+        </div>
+        <div class="sg-row set-row is-stack sg-bg-only">
+          <div class="set-top">
+            <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-border-all"></i></span>
+            <div class="set-text"><div class="sg-label" id="bg-label">Background pattern</div><div class="sg-desc">Drawn behind the panels on every screen. Stitch only.</div></div>
+          </div>
+          <div class="sg-tiles" id="bg" role="group" aria-labelledby="bg-label">
+            <button type="button" class="sg-tile" data-v="dots"><span class="sg-tile-pv" data-bg="dots" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Dots</span></button>
+            <button type="button" class="sg-tile" data-v="grid"><span class="sg-tile-pv" data-bg="grid" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Grid</span></button>
+            <button type="button" class="sg-tile" data-v="rects"><span class="sg-tile-pv" data-bg="rects" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Rectangles</span></button>
+            <button type="button" class="sg-tile" data-v="cubes"><span class="sg-tile-pv" data-bg="cubes" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Cubes</span></button>
+            <button type="button" class="sg-tile" data-v="hex"><span class="sg-tile-pv" data-bg="hex" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Hexagons</span></button>
+            <button type="button" class="sg-tile" data-v="crosses"><span class="sg-tile-pv" data-bg="crosses" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Crosses</span></button>
+            <button type="button" class="sg-tile" data-v="lines"><span class="sg-tile-pv" data-bg="lines" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Diagonal</span></button>
+            <button type="button" class="sg-tile" data-v="none"><span class="sg-tile-pv" data-bg="none" aria-hidden="true"><i class="fa-solid fa-ban"></i></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>None</span></button>
+          </div>
+        </div>
+        <div class="sg-row set-row sg-bg-only">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-maximize"></i></span>
+          <div class="set-text"><label class="sg-label" for="bgSize">Pattern size</label><div class="sg-desc">The width of one pattern cell.</div></div>
+          <span class="sg-slider set-ctl"><input type="range" id="bgSize" min="12" max="64" step="2" value="24"><output class="sg-mono" id="bgSizeOut" for="bgSize">24 px</output></span>
+        </div>
+        <div class="sg-row set-row sg-bg-only">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+          <div class="set-text"><div class="sg-label">Pattern strength</div><div class="sg-desc">How visible the pattern is. Soft keeps text easiest to read.</div></div>
+          <div class="sg-glide set-ctl" id="bgStrength" role="group" aria-label="Pattern strength"><button type="button" data-v="soft">Soft</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="bold">Bold</button></div>
+        </div>
+        <div class="sg-row set-row sg-bg-only">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+          <div class="set-text"><div class="sg-label">Cursor spotlight</div><div class="sg-desc">Reveal a darker pattern around the pointer.</div></div>
+          <label class="set-ctl"><span class="set-state" data-for="bgSpot">On</span><span class="sg-switch"><input type="checkbox" role="switch" id="bgSpot" aria-label="Cursor spotlight"><i></i></span></label>
         </div>
         </div>
       </section>
@@ -158,6 +202,8 @@
 <script src="../../design-system/ember-glass.js"></script>
 <script src="../../ui/kh-ui.js"></script>
 <script src="../../core/shared.js"></script>
+<script src="../../design-system/appearance.js"></script>
+<script src="../../design-system/spotlight.js"></script>
 <script src="../../core/settings.js"></script>
 <script src="../../core/glossary-file.js"></script>
 <script src="../../data/glossary.js"></script>
