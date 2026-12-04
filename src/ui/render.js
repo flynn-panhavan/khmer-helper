@@ -64,8 +64,7 @@
       if (pr.spell && o.speak) {
         const b = el('button', 'sg-icon-btn kpron-btn'); b.type = 'button';
         b.setAttribute('aria-label', 'Hear the letters ' + pr.spell); b.title = pr.spell;
-        const ic = document.createElement('i'); ic.className = 'fa-solid fa-volume-high'; ic.setAttribute('aria-hidden', 'true');
-        b.append(ic);
+        b.append(icon('volume-high'));
         b.onclick = () => o.speak(pr.spell, b);
         p.append(b);
       }
@@ -141,5 +140,24 @@
   .kmeans[data-lang="km"] .ml-km .ml-tag,.kmeans[data-lang="en"] .ml-en .ml-tag{display:none}
   .kmeans[data-lang="km"] .ml,.kmeans[data-lang="en"] .ml{grid-template-columns:1fr}`;
 
-  window.KHR = { build, css };
+  /* Inline SVG icons. The on-page card must not depend on the icon font: some sites (CSP font-src)
+     refuse fonts that come from the extension, and the icons then show as empty boxes. */
+  const F = { fill: 'currentColor' };
+  const S = (w) => ({ fill: 'none', stroke: 'currentColor', 'stroke-width': w, 'stroke-linecap': 'round' });
+  const SVG = {
+    'volume-high': [['path', { d: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z', ...F }], ['path', { d: 'M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11', ...S(2) }]],
+    'xmark': [['path', { d: 'M6 6l12 12M18 6L6 18', ...S(2.4) }]],
+    'circle-exclamation': [['circle', { cx: 12, cy: 12, r: 9.5, ...S(2) }], ['path', { d: 'M12 7v6', ...S(2.4) }], ['circle', { cx: 12, cy: 16.5, r: 1.4, ...F }]]
+  };
+  function icon(name, extra) {
+    if (!SVG[name]) { const i = el('i', 'fa-solid fa-' + name + (extra ? ' ' + extra : '')); i.setAttribute('aria-hidden', 'true'); return i; }
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const s = mk('svg', { viewBox: '0 0 24 24', width: '1em', height: '1em', 'aria-hidden': 'true', focusable: 'false' });
+    s.style.cssText = 'display:inline-block;vertical-align:-.125em;flex:none' + (extra && /fa-fw/.test(extra) ? ';margin:0 .125em' : '');
+    SVG[name].forEach(([tag, attrs]) => s.append(mk(tag, attrs)));
+    return s;
+  }
+
+  window.KHR = { build, css, icon };
 })();

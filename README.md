@@ -6,7 +6,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 
 | | |
 |---|---|
-| **Version** | 1.9.0 |
+| **Version** | 1.9.1 |
 | **Platform** | Chrome / Edge 114 or newer (Manifest V3, Side Panel API) |
 | **Accounts / API keys** | None needed |
 | **Price** | Free, no ads, no tracking |

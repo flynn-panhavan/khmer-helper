@@ -61,12 +61,7 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function icon(name, extra) {
-    const i = document.createElement('i');
-    i.className = 'fa-solid fa-' + name + (extra ? ' ' + extra : '');
-    i.setAttribute('aria-hidden', 'true');
-    return i;
-  }
+  function icon(name, extra) { return KHR.icon(name, extra); }   // inline SVG: no dependency on the page allowing our icon font
   function button(label, cls, onClick, aria) {
     const b = el('button', cls);
     b.type = 'button';
