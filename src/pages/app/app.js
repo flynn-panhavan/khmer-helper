@@ -90,7 +90,7 @@ function drawPreview() {
   head.append(el('div', 'pvf-word', 'firewall'), sp);
   card.append(head, el('div', 'pvf-ph', '/ˈfaɪə.wɔːl/'));
   const hero = el('div', 'hero');
-  hero.append(el('div', 'hero-cap', 'Khmer · ខ្មែរ'), el('div', 'km', 'ជញ្ជាំងភ្លើង'));
+  hero.append(el('div', 'km', 'ជញ្ជាំងភ្លើង'));
   card.append(hero);
   card.append(KHR.build({
     gl: { cat: 'Networking', en: 'A security system that filters traffic entering or leaving a network.' },

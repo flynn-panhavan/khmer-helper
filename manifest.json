@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Khmer Helper",
-  "version": "1.9.1",
+  "version": "1.9.4",
   "description": "Select any English word on a course page and see the Khmer translation, meaning and tech glossary instantly in a side panel.",
   "permissions": [
     "storage",

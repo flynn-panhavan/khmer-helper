@@ -10,15 +10,78 @@
     return e;
   }
 
-  /* one language line: a small KM / EN tag, the text, and "Read more" when it is long */
-  function line(lang, text) {
+  /* regex that finds the selected word (and simple forms of it: loaded -> load) inside a sentence */
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function wordRe(words) {
+    const forms = new Set();
+    (words || []).forEach((w) => {
+      w = String(w || '').toLowerCase().trim();
+      if (!w) return;
+      forms.add(w);
+      if (/^[a-z'’-]+$/.test(w)) {
+        [[/ies$/, 'y'], [/es$/, ''], [/s$/, ''], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e']].forEach(([r, x]) => {
+          if (r.test(w)) { const b = w.replace(r, x); if (b.length > 2) forms.add(b); }
+        });
+      }
+    });
+    if (!forms.size) return null;
+    return new RegExp('(?<![A-Za-z])(?:' + [...forms].sort((a, b) => b.length - a.length).map(esc).join('|') + ')[A-Za-z]*', 'gi');
+  }
+  /* text with the matches wrapped in <b class="kw"> (no innerHTML) */
+  function marked(text, re) {
+    const f = document.createDocumentFragment();
+    if (!re) { f.append(text); return f; }
+    let i = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      if (m.index > i) f.append(text.slice(i, m.index));
+      f.append(el('b', 'kw', m[0]));
+      i = m.index + m[0].length;
+    }
+    if (i < text.length) f.append(text.slice(i));
+    return f;
+  }
+  /* Which meaning fits the sentence the learner is reading?
+     "a loaded truck" -> adjective, "have loaded the truck" / "to load" -> verb. Only clear signals count;
+     otherwise the dictionary order is kept. The fitting meaning moves first and is marked. */
+  const DET = /^(a|an|the|this|that|these|those|my|your|his|her|its|our|their|some|any|each|every|another)$/;
+  const ADV = /^(very|so|too|quite|really|more|most|extremely|fully|highly)$/;
+  const HAVE = /^(has|have|had|having)$/;
+  const MODAL = /^(to|will|would|can|could|should|may|might|must|do|does|did)$/;
+  function guessPos(word, ctx) {
+    const re = wordRe([word]);
+    if (!re || !ctx) return '';
+    const m = re.exec(ctx);
+    if (!m) return '';
+    const p = /([A-Za-z']+)\s*$/.exec(ctx.slice(0, m.index));
+    if (!p) return '';
+    const prev = p[1].toLowerCase(), w = m[0].toLowerCase(), part = /(ed|ing)$/.test(w);
+    if (ADV.test(prev)) return 'adjective';
+    if (DET.test(prev)) return part ? 'adjective' : 'noun';
+    if (MODAL.test(prev)) return 'verb';
+    if (HAVE.test(prev) && /ed$/.test(w)) return 'verb';
+    return '';
+  }
+  function rank(meanings, word, ctx) {
+    const list = (meanings || []).map((m) => ({ ...m }));
+    const pos = list.length > 1 ? guessPos(word, ctx) : '';
+    const i = pos ? list.findIndex((m) => m.pos === pos) : -1;
+    if (i < 0) return list;
+    list[i].best = true;
+    return [list[i], ...list.filter((_, j) => j !== i)];
+  }
+  let exKmOpen = '';   // example whose Khmer line is open (kept when the card is redrawn)
+
+  /* one language line (Khmer or English) with "Read more" when it is long; re = highlight the word */
+  function line(lang, text, re) {
     const row = el('div', 'ml ml-' + lang);
-    row.append(el('span', 'ml-tag', lang === 'km' ? 'KM' : 'EN'));
     const col = el('div', 'ml-col');
-    const p = el('p', 'ml-text', text);
+    const p = el('p', 'ml-text');
+    p.append(marked(text, re));
     p.lang = lang;
     col.append(p);
-    if (text.length > (lang === 'km' ? 100 : 140)) {
+    if (text.length > (lang === 'km' ? 70 : 90)) {
       p.classList.add('clamp');
       const more = el('button', 'ml-more', 'Read more');
       more.type = 'button';
@@ -39,7 +102,7 @@
     if (it.tag || it.pos) {
       const top = el('div', 'mi-top');
       if (it.tag) top.append(el('span', it.plain ? 'sg-badge' : 'sg-badge accent', it.tag));
-      if (it.pos) top.append(el('span', 'sg-chip', it.pos));
+      if (it.pos) top.append(el('span', 'mi-pos', it.pos));
       row.append(top);
     }
     if (it.km) row.append(line('km', it.km));
@@ -73,12 +136,12 @@
     const items = [];
     if (o.gl) items.push({ tag: 'Tech glossary · ' + (o.gl.cat || 'Tech'), km: o.glKm, en: o.gl.en });
     // a word that is also in the tech glossary may mean something else in everyday English (port, host, window...)
-    for (const m of o.meanings || []) items.push({ pos: m.pos, km: m.km, en: m.def, tag: o.gl ? 'Everyday English' : '', plain: !!o.gl });
+    (o.meanings || []).forEach((m, i) => items.push({ pos: o.headPos && i === 0 ? '' : m.pos, km: m.km, en: m.def, tag: o.gl ? 'Everyday English' : (m.best ? 'Fits this page' : ''), plain: !!o.gl }));
 
     if (items.length) {
       wrap.append(el('div', 'kcap', 'Meaning · អត្ថន័យ'));
-      items.slice(0, 2).forEach((it) => wrap.append(item(it)));
-      const rest = items.slice(2);
+      items.slice(0, 1).forEach((it) => wrap.append(item(it)));   // one meaning first; the rest are one tap away
+      const rest = items.slice(1);
       if (rest.length) {
         const box = el('div', 'kmore-box');
         box.hidden = true;
@@ -95,10 +158,32 @@
       }
     }
     if (o.example && o.showExample !== false) {
-      const ex = el('div', 'kex kex-pair');
-      ex.append(line('en', o.example));
-      if (o.exampleKm) ex.append(line('km', o.exampleKm));
-      wrap.append(el('div', 'kcap', 'Example · ឧទាហរណ៍'), ex);
+      const re = wordRe(o.words);
+      // an example that does not contain the selected word teaches nothing: leave it out
+      const fits = !re || new RegExp(re.source, 'i').test(o.example);
+      if (fits) {
+        const ex = el('div', 'kex kex-pair');
+        const kmOnly = o.lang === 'km' && o.exampleKm;
+        if (!kmOnly) ex.append(line('en', o.example, re));
+        if (o.exampleKm && o.lang !== 'en') {
+          const kl = line('km', o.exampleKm);
+          if (!kmOnly) {
+            const open = exKmOpen === o.example;
+            kl.hidden = !open;
+            const t = el('button', 'ml-more kmtoggle', open ? 'Hide Khmer' : 'ខ្មែរ · Khmer');
+            t.type = 'button'; t.setAttribute('aria-expanded', String(open));
+            t.onclick = () => {
+              kl.hidden = !kl.hidden;
+              exKmOpen = kl.hidden ? '' : o.example;
+              t.textContent = kl.hidden ? 'ខ្មែរ · Khmer' : 'Hide Khmer';
+              t.setAttribute('aria-expanded', String(!kl.hidden));
+            };
+            ex.append(t);
+          }
+          ex.append(kl);
+        }
+        wrap.append(el('div', 'kcap', 'Example · ឧទាហរណ៍'), ex);
+      }
     }
     if (o.ctx && o.showCtx !== false) wrap.append(el('div', 'kcap', 'On this page'), el('div', 'kex', o.ctx));
     return wrap;
@@ -106,9 +191,9 @@
 
   /* Khmer needs normal letter spacing and tall lines; the theme's tight tracking squashes it */
   const css = `
-  .hero{margin-top:10px;padding:10px 14px 8px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(var(--accent-rgb),.22)}
+  .hero{margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(var(--accent-rgb),.22)}
   .hero-cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text)}
-  .hero .km{margin:2px 0 0;font-size:26px;line-height:1.65;letter-spacing:0;font-weight:700;color:var(--accent-text)}
+  .hero .km{margin:0;font-size:26px;line-height:1.55;letter-spacing:0;font-weight:700;color:var(--accent-text)}
   /* long selections (a sentence or paragraph): small, clamped source text so the translation stays in view */
   .long .word{font-size:13px;font-weight:500;line-height:1.55;letter-spacing:0;color:var(--muted);cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .long .word.open{display:block;-webkit-line-clamp:unset}
@@ -117,28 +202,29 @@
   .kform{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
   .kform-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
   .kform-text{font-size:15px;font-weight:700;line-height:1.4;letter-spacing:0;color:var(--text);overflow-wrap:anywhere}
-  .kcap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 2px}
-  .mi{display:flex;flex-direction:column;gap:8px;padding:12px 0}
+  .kcap{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin:18px 0 4px}
+  .mi{display:flex;flex-direction:column;gap:6px;padding:10px 0}
   .mi + .mi,.kmore-box .mi{border-top:1px solid var(--border)}
   .kmore-box .mi:first-child{border-top:1px solid var(--border)}
-  .mi-top{display:flex;gap:6px;flex-wrap:wrap}
-  .ml{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
-  .ml-tag{margin-top:7px;padding:4px 0;border-radius:6px;text-align:center;font:700 9.5px/1 var(--mono);letter-spacing:.06em;background:var(--surface-2);color:var(--muted)}
-  .ml-km .ml-tag{background:var(--accent-soft);color:var(--accent-text)}
-  .ml-en .ml-tag{margin-top:3px}
+  .mi-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .mi-pos{font-size:12px;font-style:italic;color:var(--text-2)}
+  .ml{display:block}
   .ml-text{margin:0;overflow-wrap:break-word;word-break:normal;line-break:auto}
-  .ml-km .ml-text{font-size:15.5px;line-height:1.95;letter-spacing:0;color:var(--text)}
-  .ml-en .ml-text{font-size:13.5px;line-height:1.6;letter-spacing:0;color:var(--text-2)}
-  .ml-text.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ml-km .ml-text{font-size:16px;line-height:1.65;letter-spacing:0;color:var(--text)}
+  .ml-en .ml-text{font-size:13px;line-height:1.5;letter-spacing:0;color:var(--text-2)}
+  .ml-km + .ml-en{margin-top:2px}
+  .ml[hidden]{display:none}
+  .kw{font-weight:800;color:var(--accent-text)}
+  .kmtoggle{align-self:flex-start}
+  .ml-text.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .ml-more{border:0;background:none;padding:2px 0;font:700 11.5px var(--font);color:var(--accent-text);cursor:pointer}
   .ml-more:hover{text-decoration:underline}
   .kmore{margin-top:2px}
   .kpron{align-items:center}.kpron .kform-text{flex:1;font-size:16px;line-height:1.8}.kpron-btn{margin-left:auto}
-  .kex-pair{display:flex;flex-direction:column;gap:6px}.kex-pair .ml-en .ml-text{font-size:13px}
+  .kex-pair{display:flex;flex-direction:column;gap:6px}.kex-pair .ml-en .ml-text{font-size:13px;color:var(--text-2)}
   .kex{margin-top:4px;padding-left:10px;border-left:3px solid rgba(var(--accent-rgb),.35);color:var(--text-2);font-size:13px;line-height:1.55}
   .kmeans[data-lang="km"] .ml-en,.kmeans[data-lang="en"] .ml-km{display:none}
-  .kmeans[data-lang="km"] .ml-km .ml-tag,.kmeans[data-lang="en"] .ml-en .ml-tag{display:none}
-  .kmeans[data-lang="km"] .ml,.kmeans[data-lang="en"] .ml{grid-template-columns:1fr}`;
+`;
 
   /* Inline SVG icons. The on-page card must not depend on the icon font: some sites (CSP font-src)
      refuse fonts that come from the extension, and the icons then show as empty boxes. */
@@ -159,5 +245,5 @@
     return s;
   }
 
-  window.KHR = { build, css, icon };
+  window.KHR = { build, css, icon, rank };
 })();

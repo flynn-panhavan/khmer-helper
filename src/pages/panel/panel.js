@@ -52,7 +52,7 @@ function show(sel) {
   const gl = hit ? hit.entry : null;
   cur = {
     text, ctx: cleanCtx(sel.ctx), course: sel.course || '', url: sel.url || '',
-    gl, pron: hit ? LH.pron(hit.key, gl) : null, form: hit ? hit.form : null, khmer: gl ? gl.km : '', glKm: (gl && gl.kmDef) || '', data: null,
+    gl, key: hit ? hit.key : '', pron: hit ? LH.pron(hit.key, gl) : null, form: hit ? hit.form : null, khmer: gl ? gl.km : '', glKm: (gl && gl.kmDef) || '', data: null,
     khmerDone: !!gl, loaded: false, fresh: true, kmShown: false
   };
   render();      // glossary words are on screen right now
@@ -134,18 +134,21 @@ function render() {
   if (long) { wd.title = 'Click to show all'; wd.onclick = () => wd.classList.toggle('open'); }
   head.append(wd, sp);
   card.append(head);
-  if (d && d.phonetic) card.append(el('div', 'ph', d.phonetic));
+  const mean = d ? KHR.rank(d.meanings, cur.text, cur.ctx) : [];
+  const pos0 = !cur.gl && mean[0] && mean[0].pos;
+  const sub = [d && d.phonetic, pos0].filter(Boolean);
+  if (sub.length) { const ph = el('div', 'ph'); ph.append(el('span', null, d.phonetic || '')); if (pos0) ph.append(el('span', 'ph-pos', (d.phonetic ? ' · ' : '') + pos0)); card.append(ph); }
 
   if (cur.khmer || !cur.khmerDone) {
     const hero = el('div', 'hero');
-    hero.append(el('div', 'hero-cap', 'Khmer · ខ្មែរ'));
+    hero.setAttribute('aria-label', 'Khmer');
     if (cur.khmer) { hero.append(el('div', 'km' + (cur.kmShown ? '' : ' ksw'), cur.khmer)); cur.kmShown = true; }
     else hero.append(el('div', 'skel sg-skel loading'));
     card.append(hero);
   }
   if (long) card.append(wordChips());
   const exEn = (d && d.example) || (cur.gl && cur.gl.ex) || '';
-  card.append(KHR.build({ gl: cur.gl && { ...cur.gl, pron: cur.pron }, form: cur.form, glKm: cur.glKm, meanings: d ? d.meanings : [], example: exEn, exampleKm: (d && d.exampleKm) || (cur.gl && cur.gl.ex === exEn && cur.gl.exKm) || '', speak: (t, b) => KUI.speak(b, t), ctx: cur.ctx, lang: window.KH_LANG, showExample: window.KH_SHOW_EXAMPLE, showCtx: window.KH_SHOW_CTX }));
+  card.append(KHR.build({ gl: cur.gl && { ...cur.gl, pron: cur.pron }, form: cur.form, glKm: cur.glKm, meanings: mean, example: exEn, words: [cur.text, cur.key, cur.form && cur.form.text], headPos: !!pos0, exampleKm: (d && d.exampleKm) || (cur.gl && cur.gl.ex === exEn && cur.gl.exKm) || '', speak: (t, b) => KUI.speak(b, t), ctx: cur.ctx, lang: window.KH_LANG, showExample: window.KH_SHOW_EXAMPLE, showCtx: window.KH_SHOW_CTX }));
   if (!d && !cur.loaded) {
     const ld = el('div', 'load'); ld.setAttribute('aria-label', 'Looking up meaning');
     ld.append(el('div', 'sg-skel loading'), el('div', 'sg-skel loading'));

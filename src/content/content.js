@@ -23,7 +23,8 @@
     box-shadow:var(--shadow-lg);font-size:14px;line-height:1.5;animation:sg-enter var(--t-enter) var(--ease)}
   .head{display:flex;align-items:center;gap:4px}
   .word{flex:1;font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.25;word-break:break-word}
-  .ph{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
+  .ph{font-family:var(--mono);font-size:11px;color:var(--text-2);margin-top:2px}
+  .ph-pos{font-family:var(--font);font-style:italic;font-size:12px}
   .err{margin-top:10px;display:flex;gap:6px;align-items:center;color:var(--danger)}
   .load{margin-top:12px;color:var(--muted)}`;
   const CSS = (window.__EMBER_GLASS_CSS || '') + LOCAL + KHR.css;
@@ -196,7 +197,7 @@
     send({ type: 'quick', text }).then((q) => {
       if (card !== mine || state.data || !q || !q.khmer) return;
       const hero = el('div', 'hero');
-      hero.append(el('div', 'hero-cap', 'Khmer · ខ្មែរ'), el('div', 'km', q.khmer));
+      hero.append(el('div', 'km', q.khmer));
       mine.replaceChildren(headRow(text), hero, el('div', 'load', 'Loading details…'));
       place(mine, rect, 340);
     });
@@ -248,13 +249,15 @@
 
   function renderCard(d) {
     card.replaceChildren(headRow(d.text));
-    if (d.phonetic) card.append(el('div', 'ph', d.phonetic));
+    const mean = KHR.rank(d.meanings, d.text, state.ctx);
+    const pos0 = !d.glossary && mean[0] && mean[0].pos;
+    if (d.phonetic || pos0) { const ph = el('div', 'ph'); ph.append(el('span', null, d.phonetic || '')); if (pos0) ph.append(el('span', 'ph-pos', (d.phonetic ? ' · ' : '') + pos0)); card.append(ph); }
     if (d.khmer) {
       const hero = el('div', 'hero');
-      hero.append(el('div', 'hero-cap', 'Khmer · ខ្មែរ'), el('div', 'km', d.khmer));
+      hero.append(el('div', 'km', d.khmer));
       card.append(hero);
     }
-    card.append(KHR.build({ gl: d.glossary, form: d.glossary && d.glossary.form, glKm: d.glossary && d.glossary.km, meanings: d.meanings, example: d.example, exampleKm: d.exampleKm, speak: (t) => speak(t), ctx: state.ctx, lang, showExample, showCtx }));
+    card.append(KHR.build({ gl: d.glossary, form: d.glossary && d.glossary.form, glKm: d.glossary && d.glossary.km, meanings: mean, example: d.example, exampleKm: d.exampleKm, words: [d.text, d.glossary && d.glossary.form && d.glossary.form.text], headPos: !!pos0, speak: (t) => speak(t), ctx: state.ctx, lang, showExample, showCtx }));
     if (!d.khmer && !d.meanings.length && !d.glossary) {
       card.append(errRow('No result. Check your internet connection, then select the text again.'));
       return;

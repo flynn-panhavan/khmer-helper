@@ -6,7 +6,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 
 | | |
 |---|---|
-| **Version** | 1.9.1 |
+| **Version** | 1.9.4 |
 | **Platform** | Chrome / Edge 114 or newer (Manifest V3, Side Panel API) |
 | **Accounts / API keys** | None needed |
 | **Price** | Free, no ads, no tracking |
@@ -37,7 +37,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 - **Tech glossary** with 2,724 terms in 20 categories, shown instead of machine translation.
 - **Abbreviations**: look up `DNS` or `Domain Name System` and see both forms. 608 terms have a full and/or short form.
 - **Dictionary data**: pronunciation text, part of speech, English meanings, and an example, each with a Khmer version of the meaning.
-- **Richer results (1.9.0)**: an example sentence in English and Khmer; a human-checked Khmer meaning (`kmDef`) used instead of machine translation; abbreviations show how to say the letters (DNS = D N S) with a Khmer reading and a button to hear it; words that are also in the glossary show an "Everyday English" meaning next to the tech one; selecting a sentence shows each word as a tap-to-look-up chip (the sentence becomes the context); context is now captured for phrases of up to 8 words.
+- **Richer results (1.9.0)**: an example sentence in English and Khmer; a human-checked Khmer meaning (`kmDef`) used instead of machine translation; abbreviations show how to say the letters (DNS = D N S) with a Khmer reading and a button to hear it; words that are also in the glossary show an "Everyday English" meaning next to the tech one; selecting a sentence shows each word as a tap-to-look-up chip (the sentence becomes the context); context is now captured for phrases of up to 8 words. The meaning that fits the sentence you are reading moves first and is marked "Fits this page" (for example *a loaded truck* = adjective, *to load* = verb); when the sentence gives no clear signal, the dictionary order is kept.
 - **Listen**: text-to-speech with adjustable speed.
 - **Glossary manager**: search, filter by category, add, edit, delete with undo, restore, select many, import / export as JSON, and **Save to glossary.js** to write your changes into the project file.
 - **Right-click translation** as a backup when the selection button does not appear.
