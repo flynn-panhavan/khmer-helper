@@ -14,6 +14,7 @@ const GLOSSARY = {
     km: "ការបន្លំ (ហ្វីសស៊ីង)",
     en: "Fake emails or messages that trick you into giving passwords or money.",
     cat: "Cybersecurity",
+    ex: "She clicked a link in a phishing email and typed her password.",
   },
   "social engineering": {
     km: "វិស្វកម្មសង្គម (ការបោកបញ្ឆោតមនុស្ស)",
@@ -24,12 +25,14 @@ const GLOSSARY = {
     km: "ជញ្ជាំងភ្លើង",
     en: "A security tool that blocks unwanted traffic going in or out of a network.",
     cat: "Cybersecurity",
+    ex: "The firewall blocked the unknown connection to our server.",
     short: "FW",
   },
   malware: {
     km: "កម្មវិធីព្យាបាទ",
     en: "Bad software made to harm a computer or steal data.",
     cat: "Cybersecurity",
+    ex: "The antivirus found malware on the old laptop.",
   },
   virus: {
     km: "មេរោគកុំព្យូទ័រ",
@@ -40,6 +43,7 @@ const GLOSSARY = {
     km: "កម្មវិធីទាមទារលុយលោះ",
     en: "Malware that locks your files until you pay money.",
     cat: "Cybersecurity",
+    ex: "The company could not open its files because of ransomware.",
   },
   spyware: {
     km: "កម្មវិធីចារកម្ម",
@@ -50,11 +54,13 @@ const GLOSSARY = {
     km: "ការអ៊ិនគ្រីប (ការបំប្លែងទិន្នន័យជាកូដសម្ងាត់)",
     en: "Changing data into secret code so only the right person can read it.",
     cat: "Cybersecurity",
+    ex: "Encryption keeps your messages private when they travel over the internet.",
   },
   password: {
     km: "ពាក្យសម្ងាត់",
     en: "A secret word or phrase you use to log in.",
     cat: "Cybersecurity",
+    ex: "Use a long password that you do not use anywhere else.",
   },
   authentication: {
     km: "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ",
@@ -80,6 +86,7 @@ const GLOSSARY = {
     km: "ភាពងាយរងគ្រោះ",
     en: "A weakness that an attacker can use.",
     cat: "Cybersecurity",
+    ex: "The scan found a serious vulnerability in the web server.",
     short: "vuln",
   },
   threat: {
@@ -116,6 +123,7 @@ const GLOSSARY = {
     km: "បំណះកម្មវិធី (ការអាប់ដេតសុវត្ថិភាព)",
     en: "A small update that fixes a problem or a security hole.",
     cat: "Cybersecurity",
+    ex: "Install the patch today to fix the security hole.",
   },
   incident: {
     km: "ឧប្បត្តិហេតុ",
@@ -131,21 +139,25 @@ const GLOSSARY = {
     km: "ម៉ាស៊ីនមេ",
     en: "A powerful computer that gives data or services to other computers.",
     cat: "Computer",
+    ex: "The website runs on a server in another country.",
   },
   router: {
     km: "រ៉ូតទ័រ",
     en: "A device that sends data between networks, for example your home internet.",
     cat: "Networking",
+    ex: "Restart the router if the Wi-Fi is not working.",
   },
   packet: {
     km: "កញ្ចប់ទិន្នន័យ (ប៉ាកែត)",
     en: "A small piece of data sent across a network.",
     cat: "Networking",
+    ex: "The message was split into small packets before it was sent.",
   },
   "ip address": {
     km: "អាសយដ្ឋាន IP",
     en: "A number that identifies a device on a network.",
     cat: "Networking",
+    ex: "Every device on the network needs its own IP address.",
   },
   data: {
     km: "ទិន្នន័យ",
@@ -156,6 +168,7 @@ const GLOSSARY = {
     km: "ការបម្រុងទុក",
     en: "A copy of your data kept safe in case the original is lost.",
     cat: "Computer",
+    ex: "Make a backup before you update the operating system.",
   },
   log: {
     km: "កំណត់ហេតុ",
@@ -181,11 +194,13 @@ const GLOSSARY = {
     km: "ស្វ៊ីច",
     en: "Device that connects many computers inside one local network.",
     cat: "Networking",
+    ex: "Each computer in the office is connected to the switch with a cable.",
   },
   dns: {
     km: "ប្រព័ន្ធឈ្មោះដែន (DNS)",
     en: "Turns names like google.com into IP addresses.",
     cat: "Networking",
+    ex: "If DNS fails, you cannot open websites by name.",
     full: "Domain Name System",
   },
   domain: {
@@ -202,6 +217,7 @@ const GLOSSARY = {
     km: "កម្រិតបញ្ជូនទិន្នន័យ",
     en: "How much data can move through a connection per second.",
     cat: "Networking",
+    ex: "Video calls need more bandwidth than text messages.",
     short: "BW",
   },
   latency: {
@@ -213,24 +229,28 @@ const GLOSSARY = {
     km: "បណ្តាញឯកជននិម្មិត (VPN)",
     en: "Encrypted tunnel for safer internet use.",
     cat: "Networking",
+    ex: "Connect to the VPN before you open the company website from home.",
     full: "Virtual Private Network",
   },
   lan: {
     km: "បណ្តាញមូលដ្ឋាន (LAN)",
     en: "A network in one building or home.",
     cat: "Networking",
+    ex: "All the computers in our classroom are on the same LAN.",
     full: "Local Area Network",
   },
   wan: {
     km: "បណ្តាញធំទូលាយ (WAN)",
     en: "A network covering a large area, like the internet.",
     cat: "Networking",
+    ex: "The company connects its two offices with a WAN.",
     full: "Wide Area Network",
   },
   port: {
     km: "ច្រក (Port)",
     en: "A numbered 'door' on a computer used by a network service (e.g. 80 for HTTP).",
     cat: "Networking",
+    ex: "A web server usually listens on port 443 for secure traffic.",
   },
   gateway: {
     km: "ច្រកចេញចូល",
@@ -242,24 +262,28 @@ const GLOSSARY = {
     km: "ពិធីការ HTTP",
     en: "Protocol used to load web pages.",
     cat: "Networking",
+    ex: "The page loads over HTTP, so the data is not encrypted.",
     full: "HyperText Transfer Protocol",
   },
   https: {
     km: "ពិធីការ HTTPS",
     en: "Secure version of HTTP, with encryption.",
     cat: "Networking",
+    ex: "Only enter your card number on a site that uses HTTPS.",
     full: "HyperText Transfer Protocol Secure",
   },
   tcp: {
     km: "ពិធីការ TCP",
     en: "Reliable protocol that makes sure data arrives in order.",
     cat: "Networking",
+    ex: "TCP checks that every piece of data arrives in the right order.",
     full: "Transmission Control Protocol",
   },
   udp: {
     km: "ពិធីការ UDP",
     en: "Fast protocol with no delivery guarantee (video calls, games).",
     cat: "Networking",
+    ex: "Video games often use UDP because it is fast.",
     full: "User Datagram Protocol",
   },
   decryption: {
@@ -276,6 +300,7 @@ const GLOSSARY = {
     km: "ការផ្ទៀងផ្ទាត់ច្រើនកត្តា (MFA)",
     en: "More than one proof of identity.",
     cat: "Cybersecurity",
+    ex: "Turn on MFA so a stolen password is not enough to log in.",
     full: "Multi-Factor Authentication",
   },
   "2fa": {
@@ -289,6 +314,7 @@ const GLOSSARY = {
     km: "ចំណុចខ្សោយថ្មី (Zero-day)",
     en: "A vulnerability with no fix yet, often already used by attackers.",
     cat: "Cybersecurity",
+    ex: "Attackers used a zero-day to enter the network before a fix existed.",
     short: "0-day",
   },
   ddos: {
@@ -311,6 +337,7 @@ const GLOSSARY = {
     km: "បណ្តាញកុំព្យូទ័រមេរោគ (Botnet)",
     en: "Many infected computers controlled by one attacker.",
     cat: "Cybersecurity",
+    ex: "The botnet sent millions of requests to the website.",
   },
   "cia triad": {
     km: "ត្រីកោណ CIA",
@@ -329,18 +356,21 @@ const GLOSSARY = {
     km: "មជ្ឈមណ្ឌលប្រតិបត្តិការសន្តិសុខ (SOC)",
     en: "Team that monitors and responds to security events.",
     cat: "SOC",
+    ex: "The SOC team watches the alerts all day and night.",
     full: "Security Operations Center",
   },
   siem: {
     km: "ប្រព័ន្ធ SIEM",
     en: "Tool that collects logs and raises alerts.",
     cat: "SOC",
+    ex: "The SIEM sent an alert when many logins failed in one minute.",
     full: "Security Information and Event Management",
   },
   "incident response": {
     km: "ការឆ្លើយតបឧប្បត្តិហេតុ",
     en: "Steps to detect, contain, and recover from a security incident.",
     cat: "SOC",
+    ex: "Good incident response stops an attack from spreading.",
     short: "IR",
   },
   alert: {
@@ -464,6 +494,7 @@ const GLOSSARY = {
     km: "ពពក (Cloud)",
     en: "Using servers on the internet instead of your own computer.",
     cat: "Computer",
+    ex: "We keep our files in the cloud, so we can open them anywhere.",
   },
   "virtual machine": {
     km: "ម៉ាស៊ីននិម្មិត",
@@ -480,6 +511,7 @@ const GLOSSARY = {
     km: "ចំណុចប្រទាក់កម្មវិធី (API)",
     en: "A way for programs to talk to each other.",
     cat: "Computer",
+    ex: "The weather app gets its data from an API.",
     full: "Application Programming Interface",
   },
   "command line": {
@@ -515,6 +547,7 @@ const GLOSSARY = {
     km: "ពិធីការ DHCP (ផ្តល់អាសយដ្ឋាន IP ដោយស្វ័យប្រវត្តិ)",
     en: "Gives IP addresses to devices on a network automatically.",
     cat: "Networking",
+    ex: "DHCP gives your phone an IP address when it joins the Wi-Fi.",
     full: "Dynamic Host Configuration Protocol",
   },
   nat: {
@@ -599,6 +632,7 @@ const GLOSSARY = {
     km: "ពិធីការ SSH (ចូលប្រើពីចម្ងាយដោយសុវត្ថិភាព)",
     en: "A safe way to log in to and control another computer over a network.",
     cat: "Networking",
+    ex: "Administrators use SSH to log in to a Linux server from far away.",
     full: "Secure Shell",
   },
   ftp: {
@@ -1476,6 +1510,7 @@ const GLOSSARY = {
     km: "ឃ្លាំងចងចាំបណ្តោះអាសន្ន (Cache)",
     en: "A place that keeps copies of data so it loads faster next time.",
     cat: "Web",
+    ex: "Clear your cache if the website shows old information.",
   },
   frontend: {
     km: "ផ្នែកខាងមុខ (Front-end)",
@@ -1598,6 +1633,7 @@ const GLOSSARY = {
     km: "ស៊ូដូ (sudo)",
     en: "A command that runs another command as the administrator.",
     cat: "Linux",
+    ex: "Type sudo before the command to run it as administrator.",
     full: "Superuser Do",
   },
   root: {
@@ -1620,6 +1656,7 @@ const GLOSSARY = {
     km: "ពាក្យបញ្ជា chmod",
     en: "A Linux command that changes the permissions of a file.",
     cat: "Linux",
+    ex: "Use chmod to let a user run the script.",
     full: "Change Mode",
   },
   grep: {
@@ -1793,6 +1830,7 @@ const GLOSSARY = {
     km: "ហាស (Hash)",
     en: "A fixed-length fingerprint made from data that cannot be turned back.",
     cat: "Cryptography",
+    ex: "The system stores a hash of your password, not the password itself.",
   },
   sha: {
     km: "ក្បួនហាស SHA",
@@ -1927,6 +1965,7 @@ const GLOSSARY = {
     km: "ពាក្យបញ្ជា ping",
     en: "Tests if another device can be reached and how fast it answers.",
     cat: "Networking",
+    ex: "Use ping to check if the server is online.",
   },
   traceroute: {
     km: "ពាក្យបញ្ជា traceroute",
@@ -1991,6 +2030,7 @@ const GLOSSARY = {
     km: "របាំងបណ្តាញរង (Subnet mask)",
     en: "A number that shows which part of an IP address is the network and which is the device.",
     cat: "Networking",
+    ex: "The subnet mask 255.255.255.0 shows which part of the address is the network.",
   },
   subnetting: {
     km: "ការបែងចែកបណ្តាញរង (Subnetting)",
@@ -2007,6 +2047,7 @@ const GLOSSARY = {
     km: "ច្រកចេញចូលលំនាំដើម (Default gateway)",
     en: "The router address a device uses to send data outside its own network.",
     cat: "Networking",
+    ex: "Your computer sends data to the default gateway to reach the internet.",
   },
   broadcast: {
     km: "ការផ្សព្វផ្សាយ (Broadcast)",
@@ -3576,6 +3617,7 @@ const GLOSSARY = {
     km: "ពាក្យបញ្ជា ls",
     en: "A command that lists the files and folders in a directory.",
     cat: "Linux",
+    ex: "Type ls to see the files in the current folder.",
   },
   cd: {
     km: "ពាក្យបញ្ជា cd",
@@ -4358,6 +4400,7 @@ const GLOSSARY = {
     km: "ម៉ាស៊ីនហូស្ត (Host)",
     en: "Any device on a network that has its own IP address.",
     cat: "Networking",
+    ex: "Each host on the network must have a different IP address.",
   },
   hub: {
     km: "ហាប់ (Hub)",
@@ -4368,6 +4411,7 @@ const GLOSSARY = {
     km: "ស្ពានបណ្តាញ (Bridge)",
     en: "A device that joins two network parts and passes data between them.",
     cat: "Networking",
+    ex: "A bridge joins two parts of a network so they can share data.",
   },
   repeater: {
     km: "ឧបករណ៍ពង្រីកសញ្ញា (Repeater)",
@@ -5416,11 +5460,6 @@ const GLOSSARY = {
     en: "Anything that could harm computers, networks or data.",
     cat: "Cybersecurity",
   },
-  "security incident": {
-    km: "ឧប្បត្តិហេតុសុវត្ថិភាព (Security Incident)",
-    en: "An event that harms or threatens the safety of data or systems.",
-    cat: "Cybersecurity",
-  },
   "cyber attack": {
     km: "ការវាយប្រហារតាមអ៊ីនធឺណិត (Cyber Attack)",
     en: "An attempt to damage, steal from or take control of computer systems.",
@@ -5454,16 +5493,6 @@ const GLOSSARY = {
   "software update": {
     km: "ការធ្វើបច្ចុប្បន្នភាពកម្មវិធី (Software Update)",
     en: "A new version of a program that adds features and fixes security holes.",
-    cat: "Cybersecurity",
-  },
-  "password manager": {
-    km: "កម្មវិធីគ្រប់គ្រងពាក្យសម្ងាត់ (Password Manager)",
-    en: "A tool that stores and fills strong passwords for you safely.",
-    cat: "Cybersecurity",
-  },
-  passphrase: {
-    km: "ឃ្លាសម្ងាត់ (Passphrase)",
-    en: "A long password made of several words, easy to remember but hard to guess.",
     cat: "Cybersecurity",
   },
   "password reuse": {
@@ -5611,19 +5640,9 @@ const GLOSSARY = {
     en: "A formal check of whether security rules and tools work as planned.",
     cat: "Cybersecurity",
   },
-  "security awareness training": {
-    km: "ការបណ្តុះបណ្តាលការយល់ដឹងអំពីសុវត្ថិភាព (Security Awareness Training)",
-    en: "Teaching staff to spot and avoid common cyber threats.",
-    cat: "Cybersecurity",
-  },
   "phishing simulation": {
     km: "ការធ្វើត្រាប់តាមការបន្លំ (Phishing Simulation)",
     en: "Sending fake phishing emails to staff to train them.",
-    cat: "Cybersecurity",
-  },
-  quarantine: {
-    km: "ការដាក់ដាច់ដោយឡែក (Quarantine)",
-    en: "Moving a suspicious file to a safe place so it cannot do harm.",
     cat: "Cybersecurity",
   },
   "stored xss": {
@@ -6144,11 +6163,6 @@ const GLOSSARY = {
     en: "Limiting how many requests one user can send in a short time.",
     cat: "Cybersecurity",
   },
-  "account lockout": {
-    km: "ការចាក់សោគណនី (Account Lockout)",
-    en: "Blocking an account for a while after too many wrong password tries.",
-    cat: "Cybersecurity",
-  },
   "password policy": {
     km: "គោលនយោបាយពាក្យសម្ងាត់ (Password Policy)",
     en: "Rules about how long and how strong passwords must be.",
@@ -6292,22 +6306,6 @@ const GLOSSARY = {
   "patch tuesday": {
     km: "ថ្ងៃអង្គារបំណះ (Patch Tuesday)",
     en: "The day each month when Microsoft releases its security updates.",
-    cat: "Cybersecurity",
-  },
-  "end of life": {
-    km: "ផុតអាយុកាល (End of Life)",
-    en: "The point when a product no longer gets updates or support from its maker.",
-    cat: "Cybersecurity",
-    short: "EOL",
-  },
-  "legacy system": {
-    km: "ប្រព័ន្ធចាស់ (Legacy System)",
-    en: "An old computer system still in use that may lack modern security.",
-    cat: "Cybersecurity",
-  },
-  "shadow it": {
-    km: "ប្រព័ន្ធបច្ចេកវិទ្យាព័ត៌មានស្រមោល (Shadow IT)",
-    en: "Technology that staff use without the approval of the IT department.",
     cat: "Cybersecurity",
   },
   "security by obscurity": {
@@ -6682,11 +6680,6 @@ const GLOSSARY = {
     en: "Protecting smart devices connected to the internet from attacks.",
     cat: "Cybersecurity",
   },
-  "firmware update": {
-    km: "ការធ្វើបច្ចុប្បន្នភាពកម្មវិធីបង្កប់ (Firmware Update)",
-    en: "Installing a newer version of a device's built-in software to fix bugs.",
-    cat: "Cybersecurity",
-  },
   ics: {
     km: "ប្រព័ន្ធត្រួតពិនិត្យឧស្សាហកម្ម (ICS)",
     en: "Computer systems that run factories, power plants and other physical processes.",
@@ -6720,11 +6713,6 @@ const GLOSSARY = {
     en: "Installing an app from outside the official app store.",
     cat: "Cybersecurity",
   },
-  "remote wipe": {
-    km: "ការលុបពីចម្ងាយ (Remote Wipe)",
-    en: "Erasing a lost or stolen device's data from far away.",
-    cat: "Cybersecurity",
-  },
   "physical security": {
     km: "សុវត្ថិភាពរូបវន្ត (Physical Security)",
     en: "Protecting buildings, rooms and equipment from theft and damage.",
@@ -6754,11 +6742,6 @@ const GLOSSARY = {
   "biometric authentication": {
     km: "ការផ្ទៀងផ្ទាត់ជីវមាត្រ (Biometric Authentication)",
     en: "Proving who you are with your fingerprint, face or eyes.",
-    cat: "Cybersecurity",
-  },
-  "fingerprint scanner": {
-    km: "ឧបករណ៍ស្កេនស្នាមម្រាមដៃ (Fingerprint Scanner)",
-    en: "A device that reads a person's fingerprint to confirm identity.",
     cat: "Cybersecurity",
   },
   "facial recognition": {
@@ -6881,19 +6864,9 @@ const GLOSSARY = {
     en: "Bringing systems back to normal work after an incident.",
     cat: "Cybersecurity",
   },
-  "post-incident review": {
-    km: "ការត្រួតពិនិត្យក្រោយឧប្បត្តិហេតុ (Post-Incident Review)",
-    en: "A meeting held after an incident to study what happened.",
-    cat: "Cybersecurity",
-  },
   "indicator of attack": {
     km: "សូចនាករនៃការវាយប្រហារ (Indicator of Attack)",
     en: "A sign that an attack is happening right now, based on attacker actions.",
-    cat: "Cybersecurity",
-  },
-  severity: {
-    km: "កម្រិតធ្ងន់ធ្ងរ (Severity)",
-    en: "How serious or damaging an incident or weakness is.",
     cat: "Cybersecurity",
   },
   "attack chain": {
@@ -7399,11 +7372,6 @@ const GLOSSARY = {
     en: "Protection placed at the edge of a network to block outside threats.",
     cat: "Cybersecurity",
   },
-  "open port": {
-    km: "ច្រកបើក (Open Port)",
-    en: "A port that accepts connections and may be a way in for attackers.",
-    cat: "Cybersecurity",
-  },
   "filtered port": {
     km: "ច្រកត្រូវបានច្រោះ (Filtered Port)",
     en: "A port where a firewall hides whether it is open or closed.",
@@ -7572,11 +7540,6 @@ const GLOSSARY = {
     en: "Regularly checking that each person still needs the access they have.",
     cat: "Cybersecurity",
   },
-  "user provisioning": {
-    km: "ការបង្កើតគណនីអ្នកប្រើ (User Provisioning)",
-    en: "Creating accounts and giving access to new users.",
-    cat: "Cybersecurity",
-  },
   deprovisioning: {
     km: "ការលុបគណនីអ្នកប្រើ (Deprovisioning)",
     en: "Removing accounts and access when a user leaves or changes roles.",
@@ -7621,16 +7584,6 @@ const GLOSSARY = {
   "behavioral biometrics": {
     km: "ជីវមាត្រអាកប្បកិរិយា (Behavioral Biometrics)",
     en: "Identifying users by how they type, move the mouse or hold a phone.",
-    cat: "Cybersecurity",
-  },
-  "change management": {
-    km: "ការគ្រប់គ្រងការផ្លាស់ប្តូរ (Change Management)",
-    en: "A process to plan, approve and record changes to IT systems.",
-    cat: "Cybersecurity",
-  },
-  "configuration management": {
-    km: "ការគ្រប់គ្រងការកំណត់រចនាសម្ព័ន្ធ (Configuration Management)",
-    en: "Keeping track of and controlling system settings so they stay correct.",
     cat: "Cybersecurity",
   },
   "attack surface management": {
@@ -7898,11 +7851,6 @@ const GLOSSARY = {
   degaussing: {
     km: "ការលុបអំណាចម៉ាញេទិក (Degaussing)",
     en: "Destroying data on a magnetic drive with a strong magnet.",
-    cat: "Cybersecurity",
-  },
-  "data sanitization": {
-    km: "ការសម្អាតទិន្នន័យចេញ (Data Sanitization)",
-    en: "Making sure old data is fully removed before a device is reused or thrown away.",
     cat: "Cybersecurity",
   },
   "data destruction": {
@@ -11811,11 +11759,6 @@ const GLOSSARY = {
   "destination port": {
     km: "ច្រកគោលដៅ (Destination port)",
     en: "The port number on the receiver that shows which service is being used.",
-    cat: "Networking",
-  },
-  "listening port": {
-    km: "ច្រកស្តាប់ (Listening port)",
-    en: "A port where a service waits for new incoming connections.",
     cat: "Networking",
   },
   "privileged ports": {

@@ -38,7 +38,7 @@
     const row = el('div', 'mi');
     if (it.tag || it.pos) {
       const top = el('div', 'mi-top');
-      if (it.tag) top.append(el('span', 'sg-badge accent', it.tag));
+      if (it.tag) top.append(el('span', it.plain ? 'sg-badge' : 'sg-badge accent', it.tag));
       if (it.pos) top.append(el('span', 'sg-chip', it.pos));
       row.append(top);
     }
@@ -55,9 +55,26 @@
       f.append(el('span', 'kform-tag', o.form.label), el('span', 'kform-text', o.form.text));
       wrap.append(f);
     }
+    /* how to say it: letter by letter for abbreviations (DNS = D N S), in Khmer letters when known */
+    const pr = o.gl && o.gl.pron;
+    if (pr && (pr.kh || pr.spell)) {
+      const p = el('div', 'kform kpron');
+      p.append(el('span', 'kform-tag', pr.spell ? 'Say the letters' : 'Say it'));
+      if (pr.kh) { const t = el('span', 'kform-text', pr.kh); t.lang = 'km'; p.append(t); }
+      if (pr.spell && o.speak) {
+        const b = el('button', 'sg-icon-btn kpron-btn'); b.type = 'button';
+        b.setAttribute('aria-label', 'Hear the letters ' + pr.spell); b.title = pr.spell;
+        const ic = document.createElement('i'); ic.className = 'fa-solid fa-volume-high'; ic.setAttribute('aria-hidden', 'true');
+        b.append(ic);
+        b.onclick = () => o.speak(pr.spell, b);
+        p.append(b);
+      }
+      wrap.append(p);
+    }
     const items = [];
     if (o.gl) items.push({ tag: 'Tech glossary · ' + (o.gl.cat || 'Tech'), km: o.glKm, en: o.gl.en });
-    for (const m of o.meanings || []) items.push({ pos: m.pos, km: m.km, en: m.def });
+    // a word that is also in the tech glossary may mean something else in everyday English (port, host, window...)
+    for (const m of o.meanings || []) items.push({ pos: m.pos, km: m.km, en: m.def, tag: o.gl ? 'Everyday English' : '', plain: !!o.gl });
 
     if (items.length) {
       wrap.append(el('div', 'kcap', 'Meaning · អត្ថន័យ'));
@@ -78,7 +95,12 @@
         wrap.append(box, t);
       }
     }
-    if (o.example && o.showExample !== false) wrap.append(el('div', 'kcap', 'Example'), el('div', 'kex', o.example));
+    if (o.example && o.showExample !== false) {
+      const ex = el('div', 'kex kex-pair');
+      ex.append(line('en', o.example));
+      if (o.exampleKm) ex.append(line('km', o.exampleKm));
+      wrap.append(el('div', 'kcap', 'Example · ឧទាហរណ៍'), ex);
+    }
     if (o.ctx && o.showCtx !== false) wrap.append(el('div', 'kcap', 'On this page'), el('div', 'kex', o.ctx));
     return wrap;
   }
@@ -112,6 +134,8 @@
   .ml-more{border:0;background:none;padding:2px 0;font:700 11.5px var(--font);color:var(--accent-text);cursor:pointer}
   .ml-more:hover{text-decoration:underline}
   .kmore{margin-top:2px}
+  .kpron{align-items:center}.kpron .kform-text{flex:1;font-size:16px;line-height:1.8}.kpron-btn{margin-left:auto}
+  .kex-pair{display:flex;flex-direction:column;gap:6px}.kex-pair .ml-en .ml-text{font-size:13px}
   .kex{margin-top:4px;padding-left:10px;border-left:3px solid rgba(var(--accent-rgb),.35);color:var(--text-2);font-size:13px;line-height:1.55}
   .kmeans[data-lang="km"] .ml-en,.kmeans[data-lang="en"] .ml-km{display:none}
   .kmeans[data-lang="km"] .ml-km .ml-tag,.kmeans[data-lang="en"] .ml-en .ml-tag{display:none}

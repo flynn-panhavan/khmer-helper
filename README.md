@@ -6,7 +6,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 
 | | |
 |---|---|
-| **Version** | 1.8.1 |
+| **Version** | 1.9.0 |
 | **Platform** | Chrome / Edge 114 or newer (Manifest V3, Side Panel API) |
 | **Accounts / API keys** | None needed |
 | **Price** | Free, no ads, no tracking |
@@ -37,6 +37,7 @@ Select an English word or short sentence on any page and a side panel shows the 
 - **Tech glossary** with 2,724 terms in 20 categories, shown instead of machine translation.
 - **Abbreviations**: look up `DNS` or `Domain Name System` and see both forms. 608 terms have a full and/or short form.
 - **Dictionary data**: pronunciation text, part of speech, English meanings, and an example, each with a Khmer version of the meaning.
+- **Richer results (1.9.0)**: an example sentence in English and Khmer; a human-checked Khmer meaning (`kmDef`) used instead of machine translation; abbreviations show how to say the letters (DNS = D N S) with a Khmer reading and a button to hear it; words that are also in the glossary show an "Everyday English" meaning next to the tech one; selecting a sentence shows each word as a tap-to-look-up chip (the sentence becomes the context); context is now captured for phrases of up to 8 words.
 - **Listen**: text-to-speech with adjustable speed.
 - **Glossary manager**: search, filter by category, add, edit, delete with undo, restore, select many, import / export as JSON, and **Save to glossary.js** to write your changes into the project file.
 - **Right-click translation** as a backup when the selection button does not appear.
@@ -225,8 +226,8 @@ khmer-helper/
 No build step or dependencies. Edit the files, then click reload on `chrome://extensions`.
 
 - **Add or fix built-in terms:** edit `src/data/glossary.js`. Format:
-  `"term": { km: "Khmer", en: "Simple English meaning", cat: "Category", full: "Full form", short: "Short form" }`
-  (`full` and `short` are optional).
+  `"term": { km: "Khmer", en: "Simple English meaning", cat: "Category", full: "Full form", short: "Short form", kmDef: "Khmer of the meaning", ex: "Example sentence", exKm: "Khmer of the example", say: "Khmer reading" }`
+  (`full`, `short`, `kmDef`, `ex`, `exKm`, `say` are optional; anything left empty is machine-translated or generated, except `say`). Abbreviations get a letter reading made automatically (D-N-S); acronyms said as words (NAT, RAM, LAN...) are listed in `LH.SAID_AS_WORD` in `src/core/shared.js`. Please have a Khmer speaker check the generated letter names.
 - **Change the translation services:** edit the `TRANSLATORS` list in `src/background/background.js`. They are tried in order.
 - **Change the accent colour set or theme:** use `data-accent="terracotta|blue|lavender|teal"` on `<html>`, defined in `src/design-system/ember-glass.css`.
 - **After editing `ember-glass.css`:** regenerate `ember-glass-shadow.js` (copy the CSS, replace `:root` with `:host`, remove `@property` rules). The on-page card uses that copy.

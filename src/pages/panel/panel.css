@@ -34,3 +34,6 @@ main{padding:8px 14px 12px;flex:1}
 #recent .sg-chip{padding:4px 11px}
 #recent .sg-chip:active{transform:scale(.97)}
 .sg-icon-btn.is-playing{color:var(--accent-text)}
+
+.kwords{margin-top:12px}.kwords .kcap{margin:0 0 6px}.kwords-row{display:flex;flex-wrap:wrap;gap:6px}
+.kwords .sg-chip{border:0;font:inherit;font-size:12px;cursor:pointer;transition:background .15s,color .15s}.kwords .sg-chip:hover{background:var(--accent-soft);color:var(--accent-text)}

@@ -177,16 +177,21 @@ async function lookup(rawText) {
   ]);
   // Khmer of each English meaning: use what is already cached; the rest comes from "details"
   const meanings = ((dict && dict.meanings) || []).map((m) => ({ ...m, km: peekKm(m.def) }));
-  const glKm = gl ? peekKm(gl.en) : '';
-  const pending = meanings.some((m) => !m.km) || !!(gl && gl.en && !glKm);
+  // a checked Khmer meaning (kmDef) beats machine translation
+  const glKm = gl ? (gl.kmDef || peekKm(gl.en)) : '';
+  // example: the glossary's own sentence first, else the dictionary's
+  const example = (gl && gl.ex) || (dict && dict.example) || '';
+  const exampleKm = (gl && gl.ex && gl.exKm) || peekKm(example);
+  const pending = meanings.some((m) => !m.km) || !!(gl && gl.en && !glKm) || !!(example && !exampleKm);
   return {
     text,
     isWord,
     phonetic: (dict && dict.phonetic) || '',
     meanings,
-    example: (dict && dict.example) || '',
+    example,
+    exampleKm,
     khmer: gl ? gl.km : km,
-    glossary: gl ? { en: gl.en, km: glKm, cat: gl.cat || 'Tech', form: found.form } : null,
+    glossary: gl ? { en: gl.en, km: glKm, cat: gl.cat || 'Tech', form: found.form, pron: LH.pron(found.key, gl) } : null,
     pending
   };
 }
@@ -200,11 +205,13 @@ async function details(rawText) {
   const found = glossaryFind(key);
   const gl = found && found.entry;
   const dict = isWord ? await dictLookup(key) : null;
-  const [glKm, ...kms] = await Promise.all([
-    gl ? translate(gl.en) : '',
+  const example = (gl && gl.ex) || (dict && dict.example) || '';
+  const [glKm, exampleKm, ...kms] = await Promise.all([
+    gl ? (gl.kmDef || translate(gl.en)) : '',
+    (gl && gl.ex && gl.exKm) ? gl.exKm : (example ? translate(example) : ''),
     ...((dict && dict.meanings) || []).map((m) => translate(m.def))
   ]);
-  return { glKm, meaningsKm: kms };
+  return { glKm, exampleKm, meaningsKm: kms };
 }
 
 /* ---------- fast path for the side panel: just the Khmer translation ---------- */

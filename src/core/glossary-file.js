@@ -83,7 +83,7 @@ const LHFile = (() => {
   /* read km / en / cat / full / short of one entry block */
   function fieldsOf(text, e) {
     const body = text.slice(e.valStart, e.valEnd), out = {};
-    const re = /(km|en|cat|full|short)\s*:\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g;
+    const re = /\b(km|en|cat|full|short|kmDef|ex|exKm|say)\s*:\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g;
     let m;
     while ((m = re.exec(body))) {
       const raw = m[2];
@@ -97,12 +97,11 @@ const LHFile = (() => {
   function format(key, v) {
     const L = ['  ' + keyText(key) + ': {', '    km: ' + JSON.stringify(v.km || '') + ',', '    en: ' + JSON.stringify(v.en || '') + ','];
     L.push('    cat: ' + JSON.stringify(v.cat || '') + ',');
-    if (v.full) L.push('    full: ' + JSON.stringify(v.full) + ',');
-    if (v.short) L.push('    short: ' + JSON.stringify(v.short) + ',');
+    for (const f of ['full', 'short', 'kmDef', 'ex', 'exKm', 'say']) if (v[f]) L.push('    ' + f + ': ' + JSON.stringify(v[f]) + ',');
     L.push('  },');
     return L.join('\n') + '\n';
   }
-  const same = (a, b) => ['km', 'en', 'cat', 'full', 'short'].every((f) => (a[f] || '') === (b[f] || ''));
+  const same = (a, b) => ['km', 'en', 'cat', 'full', 'short', 'kmDef', 'ex', 'exKm', 'say'].every((f) => (a[f] || '') === (b[f] || ''));
 
   /* Returns { text, added, replaced, removed } or throws (nothing is written then). */
   function patch(text, user, hidden, stamp) {

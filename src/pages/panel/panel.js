@@ -52,7 +52,7 @@ function show(sel) {
   const gl = hit ? hit.entry : null;
   cur = {
     text, ctx: cleanCtx(sel.ctx), course: sel.course || '', url: sel.url || '',
-    gl, form: hit ? hit.form : null, khmer: gl ? gl.km : '', glKm: '', data: null,
+    gl, pron: hit ? LH.pron(hit.key, gl) : null, form: hit ? hit.form : null, khmer: gl ? gl.km : '', glKm: (gl && gl.kmDef) || '', data: null,
     khmerDone: !!gl, loaded: false, fresh: true, kmShown: false
   };
   render();      // glossary words are on screen right now
@@ -81,10 +81,34 @@ function show(sel) {
         if (my !== reqId || !x || !x.ok) return;
         cur.data.meanings.forEach((m, i) => { if (x.meaningsKm[i]) m.km = x.meaningsKm[i]; });
         if (x.glKm) cur.glKm = x.glKm;
+        if (x.exampleKm) cur.data.exampleKm = x.exampleKm;
         render();
       });
     }
   });
+}
+
+/* ---------- sentence mode: every word of a selected sentence can be tapped and looked up ---------- */
+const STOP = new Set('the and for are but not you your our its was were has had have with this that these those from into than then them they their there what when where which who will would can could should may might been being also just very'.split(' '));
+function wordChips() {
+  const seen = new Set(), words = [];
+  for (const w of cur.text.match(/[A-Za-z][A-Za-z'’-]*/g) || []) {
+    const k = w.toLowerCase();
+    if (k.length < 3 || STOP.has(k) || seen.has(k)) continue;
+    seen.add(k); words.push(w);
+  }
+  const box = el('div', 'kwords');
+  if (!words.length) return box;
+  const sentence = cur.text.length <= 240 ? cur.text : '';
+  box.append(el('div', 'kcap', 'Tap a word · ចុចលើពាក្យ'));
+  const row = el('div', 'kwords-row');
+  words.slice(0, 30).forEach((w) => {
+    const c = el('button', 'sg-chip', w); c.type = 'button';
+    c.onclick = () => show({ text: w, ctx: sentence });
+    row.append(c);
+  });
+  box.append(row);
+  return box;
 }
 
 /* ---------- drawing ---------- */
@@ -119,7 +143,9 @@ function render() {
     else hero.append(el('div', 'skel sg-skel loading'));
     card.append(hero);
   }
-  card.append(KHR.build({ gl: cur.gl, form: cur.form, glKm: cur.glKm, meanings: d ? d.meanings : [], example: d && d.example, ctx: cur.ctx, lang: window.KH_LANG, showExample: window.KH_SHOW_EXAMPLE, showCtx: window.KH_SHOW_CTX }));
+  if (long) card.append(wordChips());
+  const exEn = (d && d.example) || (cur.gl && cur.gl.ex) || '';
+  card.append(KHR.build({ gl: cur.gl && { ...cur.gl, pron: cur.pron }, form: cur.form, glKm: cur.glKm, meanings: d ? d.meanings : [], example: exEn, exampleKm: (d && d.exampleKm) || (cur.gl && cur.gl.ex === exEn && cur.gl.exKm) || '', speak: (t, b) => KUI.speak(b, t), ctx: cur.ctx, lang: window.KH_LANG, showExample: window.KH_SHOW_EXAMPLE, showCtx: window.KH_SHOW_CTX }));
   if (!d && !cur.loaded) {
     const ld = el('div', 'load'); ld.setAttribute('aria-label', 'Looking up meaning');
     ld.append(el('div', 'sg-skel loading'), el('div', 'sg-skel loading'));
@@ -196,7 +222,7 @@ function handleSel(s) {
 }
 window.addEventListener('kh-settings', () => { if (cur) render(); });
 chrome.storage.onChanged.addListener((ch, area) => {
-  if (area === 'local' && (ch.glossaryUser || ch.glossaryHidden)) LH.refreshGlossary().then(() => { if (cur) { const h = glossaryHit(LH.norm(cur.text)); cur.gl = h ? h.entry : null; cur.form = h ? h.form : null; render(); } });
+  if (area === 'local' && (ch.glossaryUser || ch.glossaryHidden)) LH.refreshGlossary().then(() => { if (cur) { const h = glossaryHit(LH.norm(cur.text)); cur.gl = h ? h.entry : null; cur.pron = h ? LH.pron(h.key, h.entry) : null; cur.form = h ? h.form : null; render(); } });
   if (area === 'session' && ch.selection) handleSel(ch.selection.newValue);
 });
 

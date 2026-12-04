@@ -66,7 +66,7 @@ No markdown, no explanation, no code fences.
 ```
   /* ---- Cloud ---- */
   "kubernetes": { km: "គូប៊ឺណេទីស (Kubernetes)", en: "Software that runs and manages many containers across many servers.", cat: "Cloud", short: "K8s" },
-  "iaas": { km: "ហេដ្ឋារចនាសម្ព័ន្ធជាសេវា (IaaS)", en: "Renting servers, storage and networks from a cloud provider.", cat: "Cloud", full: "Infrastructure as a Service" },
+  "iaas": { km: "ហេដ្ឋារចនាសម្ព័ន្ធជាសេវា (IaaS)", en: "Renting servers, storage and networks from a cloud provider.", cat: "Cloud", full: "Infrastructure as a Service", ex: "We rent servers from a cloud provider with IaaS.", kmDef: "ការជួលម៉ាស៊ីនមេ ទំហំផ្ទុក និងបណ្តាញពីក្រុមហ៊ុនពពក។" },
 ```
 
 ## FIELD RULES
@@ -77,6 +77,11 @@ No markdown, no explanation, no code fences.
 - **cat**: the category from SETTINGS (same spelling and capital letters in every entry).
 - **full**: only if the KEY is an abbreviation. The full form with official capitalization, e.g. "Domain Name System".
 - **short**: only if the KEY is a long term with a common abbreviation, e.g. key "operating system" has short "OS". Never add "short" when the abbreviation is already its own key.
+
+- **ex** (add to every entry): ONE natural example sentence in simple English (A2 to B1, 6 to 14 words) that uses the term as a learner would meet it. Do not repeat the `en` meaning.
+- **kmDef** (add to every entry): the Khmer version of `en`, one short sentence, natural Khmer, not word-by-word. This replaces machine translation in the app.
+- **exKm** (optional): Khmer of `ex`. Leave it out if unsure; the app translates `ex` by itself.
+- **say** (optional): only for terms that are NOT read letter by letter and whose reading is not obvious, such as a command ("sudo" = "ស៊ូដូ"). Abbreviations read letter by letter (DNS) need no `say`; the app makes the letter names.
 
 ## ABBREVIATION RULES
 
@@ -101,7 +106,7 @@ No markdown, no explanation, no code fences.
 2. No duplicate keys, and none that already exist in glossary.js.
 3. UPDATE: CATEGORY exists in glossary.js. ADD: CATEGORY does not exist yet.
 4. Every line is valid JavaScript, keys are lowercase, strings use plain double quotes (escape inner quotes as \").
-5. Every abbreviation key has "full". Every "short" is not also a key.
+5. Every abbreviation key has "full". Every "short" is not also a key. Every entry has "ex" and "kmDef".
 6. "en" is factual and correct. Do not guess. Skip a term if you are not sure what it means.
 
 ## ▲▲▲ COPY UNTIL HERE ▲▲▲

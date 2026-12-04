@@ -221,6 +221,7 @@
           const d = res.data;
           d.meanings.forEach((m, i) => { if (x.meaningsKm[i]) m.km = x.meaningsKm[i]; });
           if (d.glossary && x.glKm) d.glossary.km = x.glKm;
+          if (x.exampleKm) d.exampleKm = x.exampleKm;
           renderCard(d);
           place(mine, rect, 340);
         });
@@ -258,7 +259,7 @@
       hero.append(el('div', 'hero-cap', 'Khmer · ខ្មែរ'), el('div', 'km', d.khmer));
       card.append(hero);
     }
-    card.append(KHR.build({ gl: d.glossary, form: d.glossary && d.glossary.form, glKm: d.glossary && d.glossary.km, meanings: d.meanings, example: d.example, ctx: state.ctx, lang, showExample, showCtx }));
+    card.append(KHR.build({ gl: d.glossary, form: d.glossary && d.glossary.form, glKm: d.glossary && d.glossary.km, meanings: d.meanings, example: d.example, exampleKm: d.exampleKm, speak: (t) => speak(t), ctx: state.ctx, lang, showExample, showCtx }));
     if (!d.khmer && !d.meanings.length && !d.glossary) {
       card.append(errRow('No result. Check your internet connection, then select the text again.'));
       return;
@@ -317,7 +318,7 @@
     } catch (e) {}
     if (!rect) rect = { left: lastPt.x, right: lastPt.x, top: lastPt.y - 10, bottom: lastPt.y + 10 };
     let ctx = '';
-    try { if (text.split(' ').length <= 3) ctx = sentenceAround(sel, text); } catch (e) {}
+    try { if (text.split(' ').length <= 8) ctx = sentenceAround(sel, text); } catch (e) {}
     state = { text, rect, ctx, data: null };
     if (mode === 'panel') {
       // fast path: hand the selection to the side panel

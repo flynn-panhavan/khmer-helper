@@ -201,6 +201,10 @@ const GLUI = (() => {
     const short = mk('input', 'sg-input'); short.id = 'gfShort'; short.value = v.short || ''; short.autocomplete = 'off'; short.placeholder = 'e.g. OS';
     const km = mk('input', 'sg-input'); km.id = 'gfKm'; km.lang = 'km'; km.value = v.km || ''; km.placeholder = 'Khmer translation';
     const en = mk('textarea', 'sg-input gta'); en.id = 'gfEn'; en.value = v.en || ''; en.placeholder = 'One short sentence in simple English';
+    const kmDef = mk('textarea', 'sg-input gta'); kmDef.id = 'gfKmDef'; kmDef.lang = 'km'; kmDef.value = v.kmDef || ''; kmDef.placeholder = 'Khmer explanation (optional)';
+    const ex = mk('textarea', 'sg-input gta'); ex.id = 'gfEx'; ex.value = v.ex || ''; ex.placeholder = 'One example sentence in English (optional)';
+    const exKm = mk('textarea', 'sg-input gta'); exKm.id = 'gfExKm'; exKm.lang = 'km'; exKm.value = v.exKm || ''; exKm.placeholder = 'Khmer of the example (optional)';
+    const say = mk('input', 'sg-input'); say.id = 'gfSay'; say.lang = 'km'; say.value = v.say || ''; say.autocomplete = 'off'; say.placeholder = 'e.g. ឌី-អិន-អេស';
     const cat = mk('input', 'sg-input'); cat.id = 'gfCat'; cat.value = v.cat || ''; cat.placeholder = 'Choose one below or type a new one'; cat.autocomplete = 'off';
     const pick = mk('div', 'gpick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Existing categories');
     const cats = [...new Set(Object.values(all).map((x) => x.cat).filter(Boolean))].sort();
@@ -217,6 +221,9 @@ const GLUI = (() => {
     const body = mk('div', 'gform');
     body.append(field('English term', 'gfTerm', term, isBuiltIn ? 'Built-in terms keep their name. Edit the meaning below.' : ''),
       field('Khmer', 'gfKm', km), field('Simple English meaning', 'gfEn', en),
+      field('Khmer explanation (optional)', 'gfKmDef', kmDef, 'A checked Khmer version of the English meaning. If empty, it is machine-translated.'),
+      field('Example sentence (optional)', 'gfEx', ex), field('Khmer of the example (optional)', 'gfExKm', exKm, 'If empty, the example is machine-translated.'),
+      field('How to say it in Khmer letters (optional)', 'gfSay', say, 'For abbreviations and commands. Empty = the letter names are made automatically.'),
       field('Full form (optional)', 'gfFull', full, 'If the term is an abbreviation. Example: DNS = Domain Name System.'),
       field('Short form (optional)', 'gfShort', short, 'If the term is long and has an abbreviation. Example: operating system = OS.'),
       catField, msg);
@@ -237,7 +244,7 @@ const GLUI = (() => {
       if (!k) return fail('Enter the Khmer translation.', km);
       if (!e) return fail('Enter a short English meaning.', en);
       if (t !== key && all[t] && all[t].status !== 'deleted') return fail('"' + t + '" is already in the glossary. Edit that term instead.', term);
-      await LH.saveGlossaryTerm(key, t, { km: k, en: e, cat: c || 'Other', full: full.value.trim(), short: short.value.trim() });
+      await LH.saveGlossaryTerm(key, t, { km: k, en: e, cat: c || 'Other', full: full.value.trim(), short: short.value.trim(), kmDef: kmDef.value.trim(), ex: ex.value.trim(), exKm: exKm.value.trim(), say: say.value.trim() });
       close();
       st.flash = t;
       await refresh();
@@ -270,7 +277,7 @@ const GLUI = (() => {
     await refresh();
     toast(keys.length === 1 ? 'Deleted "' + keys[0] + '"' : 'Deleted ' + keys.length + ' terms', async () => {
       for (const { k, v } of had) {
-        if (v.status === 'custom' || v.status === 'edited') await LH.saveGlossaryTerm(null, k, { km: v.km, en: v.en, cat: v.cat, full: v.full, short: v.short });
+        if (v.status === 'custom' || v.status === 'edited') await LH.saveGlossaryTerm(null, k, { km: v.km, en: v.en, cat: v.cat, full: v.full, short: v.short, kmDef: v.kmDef, ex: v.ex, exKm: v.exKm, say: v.say });
         else await LH.restoreGlossaryTerms([k]);
       }
       st.flash = keys[0];
