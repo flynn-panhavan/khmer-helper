@@ -16,6 +16,7 @@
 
 /* groups */
 #gList{padding-bottom:84px}
+.gmore{height:1px;pointer-events:none}
 .ggroup{margin-top:2px}
 .gletter{position:sticky;top:var(--bar-h,60px);z-index:5;margin:0;padding:12px 4px 8px;display:flex;align-items:center;gap:10px;font:800 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .gletter::after{content:"";flex:1;height:1px;background:var(--border)}

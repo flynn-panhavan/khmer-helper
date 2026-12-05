@@ -42,7 +42,7 @@
     } catch (e) {}
   }
 
-  const LOOK_KEYS = [...SGAppearance.KEYS, 'rate', 'lang', 'showExample', 'showCtx'];
+  const LOOK_KEYS = [...SGAppearance.KEYS, 'rate', 'lang', 'showExample', 'showCtx', 'textSize'];
   let rate = 0.85, lang = 'both', showExample = true, showCtx = true, look = {};
   function applyLook(r) {
     look = r || look;
@@ -51,6 +51,7 @@
     showExample = look.showExample !== false;
     showCtx = look.showCtx !== false;
     if (!host) return;
+    if (look.textSize && look.textSize !== 'normal') host.dataset.textSize = look.textSize; else delete host.dataset.textSize;
     SGAppearance.apply(host, look);   // skin, accent, theme (the card has no canvas, so the pattern settings do nothing here)
     /* The host has an inline all:initial, which resets color-scheme and beats any :host rule, so light-dark() would always
        pick light. Set it inline too: the chosen mode, or both (follow the website's system setting) for Auto. */
@@ -200,7 +201,7 @@
     send({ type: 'quick', text }).then((q) => {
       if (card !== mine || state.data || !q || !q.khmer) return;
       const hero = el('div', 'hero');
-      hero.append(el('div', 'km', q.khmer));
+      hero.append(KHR.km(q.khmer));
       mine.replaceChildren(headRow(text), hero, el('div', 'load', 'Loading details…'));
       place(mine, rect, 340);
     });
@@ -257,7 +258,7 @@
     if (d.phonetic || pos0) { const ph = el('div', 'ph'); ph.append(el('span', null, d.phonetic || '')); if (pos0) ph.append(el('span', 'ph-pos', (d.phonetic ? ' · ' : '') + pos0)); card.append(ph); }
     if (d.khmer) {
       const hero = el('div', 'hero');
-      hero.append(el('div', 'km', d.khmer));
+      hero.append(KHR.km(d.khmer));
       card.append(hero);
     }
     card.append(KHR.build({ gl: d.glossary, form: d.glossary && d.glossary.form, glKm: d.glossary && d.glossary.km, meanings: mean, example: d.example, exampleKm: d.exampleKm, words: [d.text, d.glossary && d.glossary.form && d.glossary.form.text], headPos: !!pos0, speak: (t) => speak(t), ctx: state.ctx, lang, showExample, showCtx }));

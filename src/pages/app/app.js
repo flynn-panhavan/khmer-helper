@@ -18,7 +18,7 @@ function currentView() { return location.hash === '#settings' ? 'settings' : 'gl
 
 /* ---------- settings (full page) ---------- */
 const LOOK_KEYS = SGAppearance.KEYS;   // skin, accent, theme, bg, bgSize, bgStrength, bgSpot
-const DEFAULTS = Object.assign({ autoOpen: true, mode: 'panel', onPage: 'icon', lang: 'both', showExample: true, showCtx: true, rate: '0.85' }, SGAppearance.DEFAULTS);
+const DEFAULTS = Object.assign({ autoOpen: true, mode: 'panel', onPage: 'icon', lang: 'both', showExample: true, showCtx: true, textSize: 'normal', rate: '0.85' }, SGAppearance.DEFAULTS);
 let settingsReady = false, silent = true, savedTimer = 0;
 const live = { lang: 'both', showExample: true, showCtx: true };   // values the preview draws with
 const ctl = {};            // setting key -> function that moves its control without saving
@@ -109,7 +109,7 @@ function drawPreview() {
   head.append(el('div', 'pvf-word', 'firewall'), sp);
   card.append(head, el('div', 'pvf-ph', '/ˈfaɪə.wɔːl/'));
   const hero = el('div', 'hero');
-  hero.append(el('div', 'km', 'ជញ្ជាំងភ្លើង'));
+  hero.append(KHR.km('ជញ្ជាំងភ្លើង'));
   card.append(hero);
   card.append(KHR.build({
     gl: { cat: 'Networking', en: 'A security system that filters traffic entering or leaving a network.' },
@@ -153,6 +153,8 @@ async function initSettings() {
   $('#onPage').addEventListener('click', syncOnPage);
   syncOnPage();
   bindGlide('lang', 'lang', set.lang);
+  bindGlide('textSize', 'textSize', set.textSize);
+  $('#textSize').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'normal') delete document.documentElement.dataset.textSize; else document.documentElement.dataset.textSize = b.dataset.v; });   // the preview follows at once
   bindChoice('skin', 'skin', set.skin);
   bindChoice('accent', 'accent', set.accent);
   bindChoice('theme', 'theme', set.theme);
@@ -165,6 +167,12 @@ async function initSettings() {
   $('#rateTest').onclick = (e) => { KUI.speak(e.currentTarget, 'Welcome to Khmer Helper. Select any word to see its meaning.'); };
   silent = false;
   drawPreview();
+  chrome.storage.onChanged.addListener((ch, area) => {      // changed elsewhere (the panel's quick mode switch): repaint the control, do not save again
+    if (area !== 'local') return;
+    silent = true;
+    LOOK_KEYS.forEach((k) => { if (ch[k] && ch[k].newValue !== undefined && ctl[k]) ctl[k](ch[k].newValue); });
+    silent = false;
+  });
   $('#apReset').onclick = async () => {
     silent = true;
     const look = Object.fromEntries(LOOK_KEYS.map((k) => [k, DEFAULTS[k]]));

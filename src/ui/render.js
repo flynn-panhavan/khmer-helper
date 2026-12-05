@@ -71,6 +71,7 @@
     list[i].best = true;
     return [list[i], ...list.filter((_, j) => j !== i)];
   }
+  let boxN = 0;       // unique ids for aria-controls (a card can be redrawn many times)
   let exKmOpen = '';   // example whose Khmer line is open (kept when the card is redrawn)
 
   /* one language line (Khmer or English) with "Read more" when it is long; re = highlight the word */
@@ -110,6 +111,15 @@
     return row;
   }
 
+  /* a section caption: English in the caption style, Khmer beside it with normal spacing (tracking and caps distort Khmer) */
+  function cap(en, km) {
+    const c = el('div', 'kcap', en);
+    if (km) { const k = el('span', 'kcap-km', km); k.lang = 'km'; c.append(' · ', k); }
+    return c;
+  }
+  /* the big Khmer translation: always marked lang=km (screen readers, font choice) */
+  function km(text, cls) { const d = el('div', 'km' + (cls || ''), text); d.lang = 'km'; return d; }
+
   function build(o) {
     const wrap = el('div', 'kmeans');
     wrap.dataset.lang = o.lang || 'both';
@@ -139,21 +149,23 @@
     (o.meanings || []).forEach((m, i) => items.push({ pos: o.headPos && i === 0 ? '' : m.pos, km: m.km, en: m.def, tag: o.gl ? 'Everyday English' : (m.best ? 'Fits this page' : ''), plain: !!o.gl }));
 
     if (items.length) {
-      wrap.append(el('div', 'kcap', 'Meaning · អត្ថន័យ'));
+      wrap.append(cap('Meaning', 'អត្ថន័យ'));
       items.slice(0, 1).forEach((it) => wrap.append(item(it)));   // one meaning first; the rest are one tap away
       const rest = items.slice(1);
       if (rest.length) {
         const box = el('div', 'kmore-box');
         box.hidden = true;
         rest.forEach((it) => box.append(item(it)));
-        const t = el('button', 'sg-btn ghost sm kmore', 'Show ' + rest.length + ' more ' + (rest.length === 1 ? 'meaning' : 'meanings'));
+        const t = el('button', 'sg-btn sm kmore');
         t.type = 'button';
-        t.setAttribute('aria-expanded', 'false');
-        t.onclick = () => {
-          box.hidden = !box.hidden;
-          t.textContent = box.hidden ? 'Show ' + rest.length + ' more ' + (rest.length === 1 ? 'meaning' : 'meanings') : 'Show fewer meanings';
+        box.id = 'kmore-' + (++boxN);
+        t.setAttribute('aria-controls', box.id);
+        const label = () => {
+          t.replaceChildren(icon(box.hidden ? 'chevron-down' : 'chevron-up'), document.createTextNode(box.hidden ? 'Show ' + rest.length + ' more ' + (rest.length === 1 ? 'meaning' : 'meanings') : 'Show fewer meanings'));
           t.setAttribute('aria-expanded', String(!box.hidden));
         };
+        label();
+        t.onclick = () => { box.hidden = !box.hidden; label(); };
         wrap.append(box, t);
       }
     }
@@ -182,7 +194,7 @@
           }
           ex.append(kl);
         }
-        wrap.append(el('div', 'kcap', 'Example · ឧទាហរណ៍'), ex);
+        wrap.append(cap('Example', 'ឧទាហរណ៍'), ex);
       }
     }
     if (o.ctx && o.showCtx !== false) wrap.append(el('div', 'kcap', 'On this page'), el('div', 'kex', o.ctx));
@@ -193,15 +205,15 @@
   const css = `
   .hero{margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
   .hero-cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text)}
-  .hero .km{margin:0;font-size:26px;line-height:1.55;letter-spacing:0;font-weight:700;color:var(--accent-text)}
+  .hero .km{margin:0;font-size:calc(26px * var(--kh-scale,1));line-height:1.6;letter-spacing:0;font-weight:700;color:var(--accent-text)}
   /* long selections (a sentence or paragraph): small, clamped source text so the translation stays in view */
   .long .word{font-size:13px;font-weight:500;line-height:1.55;letter-spacing:0;color:var(--muted);cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .long .word.open{display:block;-webkit-line-clamp:unset}
-  .long .hero .km{font-size:18px;line-height:1.75;font-weight:600}
+  .long .hero .km{font-size:calc(18px * var(--kh-scale,1));line-height:1.75;font-weight:600}
   .kmeans{margin-top:4px}
   .kform{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
   .kform-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-  .kform-text{font-size:15px;font-weight:700;line-height:1.4;letter-spacing:0;color:var(--text);overflow-wrap:anywhere}
+  .kform-text{font-size:calc(15px * var(--kh-scale,1));font-weight:700;line-height:1.4;letter-spacing:0;color:var(--text);overflow-wrap:anywhere}
   .kcap{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin:18px 0 4px}
   .mi{display:flex;flex-direction:column;gap:6px;padding:10px 0}
   .mi + .mi,.kmore-box .mi{border-top:1px solid var(--border)}
@@ -210,8 +222,8 @@
   .mi-pos{font-size:12px;font-style:italic;color:var(--text-2)}
   .ml{display:block}
   .ml-text{margin:0;overflow-wrap:break-word;word-break:normal;line-break:auto}
-  .ml-km .ml-text{font-size:16px;line-height:1.65;letter-spacing:0;color:var(--text)}
-  .ml-en .ml-text{font-size:13px;line-height:1.5;letter-spacing:0;color:var(--text-2)}
+  .ml-km .ml-text{font-size:calc(16px * var(--kh-scale,1));line-height:1.75;letter-spacing:0;color:var(--text)}
+  .ml-en .ml-text{font-size:calc(13px * var(--kh-scale,1));line-height:1.55;letter-spacing:0;color:var(--text-2)}
   .ml-km + .ml-en{margin-top:2px}
   .ml[hidden]{display:none}
   .kw{font-weight:800;color:var(--accent-text)}
@@ -219,10 +231,14 @@
   .ml-text.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .ml-more{border:0;background:none;padding:2px 0;font:700 11.5px var(--font);color:var(--accent-text);cursor:pointer}
   .ml-more:hover{text-decoration:underline}
-  .kmore{margin-top:2px}
-  .kpron{align-items:center}.kpron .kform-text{flex:1;font-size:16px;line-height:1.8}.kpron-btn{margin-left:auto}
-  .kex-pair{display:flex;flex-direction:column;gap:6px}.kex-pair .ml-en .ml-text{font-size:13px;color:var(--text-2)}
-  .kex{margin-top:4px;padding-left:10px;border-left:3px solid color-mix(in srgb,var(--accent) 38%,transparent);color:var(--text-2);font-size:13px;line-height:1.55}
+  .kmore{width:100%;margin-top:8px;justify-content:center;gap:6px;color:var(--accent-text);border-style:dashed}
+  .kmore svg{font-size:13px}
+  .kcap-km{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700}
+  :root[data-text-size="large"],:host([data-text-size="large"]){--kh-scale:1.15}
+  :root[data-text-size="larger"],:host([data-text-size="larger"]){--kh-scale:1.3}
+  .kpron{align-items:center}.kpron .kform-text{flex:1;font-size:calc(16px * var(--kh-scale,1));line-height:1.8}.kpron-btn{margin-left:auto}
+  .kex-pair{display:flex;flex-direction:column;gap:6px}.kex-pair .ml-en .ml-text{font-size:calc(13px * var(--kh-scale,1));color:var(--text-2)}
+  .kex{margin-top:4px;padding-left:10px;border-left:3px solid color-mix(in srgb,var(--accent) 38%,transparent);color:var(--text-2);font-size:calc(13px * var(--kh-scale,1));line-height:1.55}
   .kmeans[data-lang="km"] .ml-en,.kmeans[data-lang="en"] .ml-km{display:none}
 `;
 
@@ -233,6 +249,8 @@
   const SVG = {
     'volume-high': [['path', { d: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z', ...F }], ['path', { d: 'M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11', ...S(2) }]],
     'xmark': [['path', { d: 'M6 6l12 12M18 6L6 18', ...S(2.4) }]],
+    'chevron-down': [['path', { d: 'M6 9.5l6 6 6-6', ...S(2.4) }]],
+    'chevron-up': [['path', { d: 'M6 14.5l6-6 6 6', ...S(2.4) }]],
     'circle-exclamation': [['circle', { cx: 12, cy: 12, r: 9.5, ...S(2) }], ['path', { d: 'M12 7v6', ...S(2.4) }], ['circle', { cx: 12, cy: 16.5, r: 1.4, ...F }]]
   };
   function icon(name, extra) {
@@ -245,5 +263,5 @@
     return s;
   }
 
-  window.KHR = { build, css, icon, rank };
+  window.KHR = { build, css, icon, rank, km };
 })();

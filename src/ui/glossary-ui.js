@@ -59,12 +59,24 @@ const GLUI = (() => {
     if (status === 'mine') return v.status === 'custom' || v.status === 'edited';
     return v.status === 'deleted';
   }
+  /* The filtered, sorted list is cached: it only changes when the data, the status, the category or the search text change.
+     Search text is normalised once per term per data load (not once per keystroke), and sorting uses one shared collator. */
+  const collate = new Intl.Collator().compare;
+  let hay = new Map(), hayFor = null, cache = { all: null, status: '', cat: '', q: '', list: [] };
+  function haystack(k, v) {
+    let h = hay.get(k);
+    if (h === undefined) { h = [k, v.km, v.en, v.cat, v.full, v.short].filter(Boolean).map(LH.norm).join('\u0001'); hay.set(k, h); }
+    return h;
+  }
   function visible() {
     const q = LH.norm(st.q);
-    return Object.entries(all)
-      .filter(([k, v]) => matches(v, st.status) && (st.cat === 'all' || (v.cat || 'Other') === st.cat) &&
-        (!q || [k, v.km, v.en, v.cat, v.full, v.short].some((s) => s && LH.norm(s).includes(q))))
-      .sort((a, b) => a[0].localeCompare(b[0]));
+    if (cache.all === all && cache.status === st.status && cache.cat === st.cat && cache.q === q) return cache.list;
+    if (hayFor !== all) { hay = new Map(); hayFor = all; }
+    const list = Object.entries(all)
+      .filter(([k, v]) => matches(v, st.status) && (st.cat === 'all' || (v.cat || 'Other') === st.cat) && (!q || haystack(k, v).includes(q)))
+      .sort((a, b) => collate(a[0], b[0]));
+    cache = { all, status: st.status, cat: st.cat, q, list };
+    return list;
   }
 
   /* ---------- small helpers ---------- */
@@ -449,37 +461,70 @@ const GLUI = (() => {
     return e;
   }
 
-  function draw(animate) {
+  /* Rows are drawn in batches as you scroll (a sentinel under the list asks for the next batch), so a 2,700-term glossary
+     costs about as much as a 100-term one. Letter groups, sticky headers and the term count still describe the full list. */
+  const FIRST = 80, BATCH = 60;
+  let io = null, drawn = 0, lastFlash = { k: '', t: 0 };
+  function draw(animate, keepDepth) {
     drawCats(); drawStatus();
     const list = visible();
     const box = g('#gList');
+    if (io) { io.disconnect(); io = null; }
     rowEls = new Map();
     box.replaceChildren();
-    if (!list.length) { box.append(emptyState()); drawTools(); return; }
+    if (!list.length) { drawn = 0; box.append(emptyState()); drawTools(); return; }
     const q = st.q.trim();
     let i = 0, cur = '', card = null;
-    list.forEach(([k, v]) => {
-      const L = /[a-z]/i.test(k.trim()[0] || '') ? k.trim()[0].toUpperCase() : '#';
-      if (L !== cur) {
-        cur = L;
-        const grp = mk('section', 'ggroup');
-        const h = mk('h3', 'gletter', L); h.setAttribute('aria-label', L === '#' ? 'Terms starting with a number' : 'Terms starting with ' + L);
-        card = mk('div', 'sg-card gcardlist'); card.setAttribute('role', 'list');
-        grp.append(h, card); box.append(grp);
+    const sentinel = mk('div', 'gmore'); sentinel.setAttribute('aria-hidden', 'true');
+    const renderTo = (end) => {
+      for (; i < Math.min(end, list.length); i++) {
+        const [k, v] = list[i];
+        const L = /[a-z]/i.test(k.trim()[0] || '') ? k.trim()[0].toUpperCase() : '#';
+        if (L !== cur) {
+          cur = L;
+          const grp = mk('section', 'ggroup');
+          const h = mk('h3', 'gletter', L); h.setAttribute('aria-label', L === '#' ? 'Terms starting with a number' : 'Terms starting with ' + L);
+          card = mk('div', 'sg-card gcardlist'); card.setAttribute('role', 'list');
+          grp.append(h, card); box.append(grp);
+        }
+        const r = row(k, v, animate && i < 12 ? i : -1, q);
+        if (lastFlash.k === k) {            // saving redraws the list twice: carry the highlight over and resume it where it was
+          const gone = Date.now() - lastFlash.t;
+          if (gone < 1900) { r.classList.add('is-flash'); r.style.animationDelay = -gone + 'ms'; }
+        }
+        card.append(r); rowEls.set(k, r);
       }
-      const r = row(k, v, animate ? i : -1, q);
-      card.append(r); rowEls.set(k, r); i++;
-    });
+      drawn = i;
+      if (i < list.length) { box.append(sentinel); if (io) { io.unobserve(sentinel); io.observe(sentinel); } }   // re-observe: asks again if it is still on screen
+      else { sentinel.remove(); if (io) { io.disconnect(); io = null; } }
+    };
+    // a term to flash, or the depth we had before (after an edit or delete), must be drawn so it can be found and the page keeps its length
+    const flashAt = st.flash ? list.findIndex(([k]) => k === st.flash) : -1;
+    const first = Math.max(FIRST, flashAt >= 0 ? flashAt + BATCH : 0, keepDepth ? Math.min(drawn, list.length) : 0);
+    if (first < list.length && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) renderTo(i + BATCH); }, { rootMargin: '1600px 0px' });
+      renderTo(first);
+    } else renderTo(list.length);     // short list, or no IntersectionObserver: draw everything
     drawTools();
     if (st.flash) {
       const r = rowEls.get(st.flash);
       st.flash = null;
       if (r) {
+        lastFlash = { k: r.querySelector('.gterm').textContent, t: Date.now() };
         r.classList.add('is-flash');
         const b = r.getBoundingClientRect(), top = (g('.sg-bar')?.offsetHeight || 60) + 56;
         if (b.top < top || b.bottom > innerHeight - 90) r.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
       }
     }
+  }
+  /* selecting only changes the rows already on screen: no redraw, so the page does not jump */
+  function syncSelection() {
+    rowEls.forEach((r, k) => {
+      const on = st.sel.has(k);
+      r.classList.toggle('is-sel', on);
+      const c = r.querySelector('.gcheck input'); if (c) c.checked = on;
+    });
+    drawTools();
   }
 
   async function refresh() {
@@ -489,7 +534,7 @@ const GLUI = (() => {
       st.q = ''; g('#gSearch').value = ''; syncSearch(); st.cat = 'all';
       if (!matches(all[st.flash] || {}, st.status)) { const b = g('#gStatus [data-v="all"]'); if (b) b.click(); }
     }
-    draw(false);
+    draw(false, true);
   }
 
   function syncSearch() {
@@ -512,7 +557,8 @@ const GLUI = (() => {
   async function setup() {
     SGM.glide(g('#gStatus'), (i, b) => { st.status = b.dataset.v; st.cat = 'all'; st.sel.clear(); if (st.ready) draw(true); });
     const search = g('#gSearch');
-    search.addEventListener('input', (e) => { st.q = e.target.value; syncSearch(); draw(false); });
+    let typing = 0;                      // wait for a short pause in typing before redrawing
+    search.addEventListener('input', (e) => { st.q = e.target.value; syncSearch(); clearTimeout(typing); typing = setTimeout(() => draw(false), 90); });
     search.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { if (search.value) { search.value = ''; st.q = ''; syncSearch(); draw(false); } else search.blur(); }
     });
@@ -523,8 +569,8 @@ const GLUI = (() => {
       e.preventDefault(); search.focus(); search.select();
     });
     g('#gAdd').onclick = () => editor(null);
-    g('#gAll').onchange = (e) => { visible().forEach(([k]) => (e.target.checked ? st.sel.add(k) : st.sel.delete(k))); draw(false); };
-    g('#gBulkClear').onclick = () => { st.sel.clear(); draw(false); };
+    g('#gAll').onchange = (e) => { visible().forEach(([k]) => (e.target.checked ? st.sel.add(k) : st.sel.delete(k))); syncSelection(); };
+    g('#gBulkClear').onclick = () => { st.sel.clear(); syncSelection(); };
     g('#gBulk').onclick = () => {
       const keys = [...st.sel];
       if (st.status === 'deleted') { restore(keys); return; }

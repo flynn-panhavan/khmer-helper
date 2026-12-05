@@ -142,7 +142,7 @@ function render() {
   if (cur.khmer || !cur.khmerDone) {
     const hero = el('div', 'hero');
     hero.setAttribute('aria-label', 'Khmer');
-    if (cur.khmer) { hero.append(el('div', 'km' + (cur.kmShown ? '' : ' ksw'), cur.khmer)); cur.kmShown = true; }
+    if (cur.khmer) { hero.append(KHR.km(cur.khmer, cur.kmShown ? '' : ' ksw')); cur.kmShown = true; }
     else hero.append(el('div', 'skel sg-skel loading'));
     card.append(hero);
   }
@@ -211,6 +211,66 @@ async function openApp(hash) {
 
 /* ---------- header buttons: open full-page views ---------- */
 $('#gear').onclick = () => openApp('settings');
+
+/* Quick mode switch: Auto / Light / Dark. It is the same setting as Settings → Appearance → Mode (key "theme"),
+   so the two always agree, and every open page and card follows through settings.js. */
+(() => {
+  const wrap = $('#modeWrap'), btn = $('#modeBtn');
+  const MODES = [['auto', 'Auto', 'circle-half-stroke'], ['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']];
+  let menu = null;
+  const current = () => document.documentElement.dataset.theme || 'auto';   // Auto = no attribute
+  const paint = () => {
+    const m = MODES.find((x) => x[0] === current()) || MODES[0];
+    btn.replaceChildren(icon(m[2]));
+    btn.setAttribute('aria-label', 'Mode: ' + m[1] + '. Change mode');
+    btn.title = 'Mode: ' + m[1];
+  };
+  const items = () => [...menu.querySelectorAll('button')];
+  function close(refocus) {
+    if (!menu) return;
+    menu.remove(); menu = null;
+    btn.setAttribute('aria-expanded', 'false');
+    if (refocus) btn.focus();
+  }
+  function choose(v) {
+    if (v === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;   // instant; settings.js confirms from storage
+    chrome.storage.local.set({ theme: v });
+    paint();
+    close(true);
+  }
+  function open() {
+    menu = el('div', 'sg-menu modemenu');
+    menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Mode');
+    MODES.forEach(([v, label, ic]) => {
+      const b = el('button'); b.type = 'button';
+      b.setAttribute('role', 'menuitemradio');
+      b.setAttribute('aria-checked', String(v === current()));
+      b.append(icon(ic, 'fa-fw'), el('span', null, label), icon('check', 'tick'));
+      b.onclick = () => choose(v);
+      menu.append(b);
+    });
+    wrap.append(menu);
+    btn.setAttribute('aria-expanded', 'true');
+    (items().find((b) => b.getAttribute('aria-checked') === 'true') || items()[0]).focus();
+  }
+  btn.onclick = () => (menu ? close(true) : open());
+  btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !menu) { e.preventDefault(); open(); } });
+  wrap.addEventListener('keydown', (e) => {
+    if (!menu) return;
+    const list = items(), i = list.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    else if (e.key === 'Tab') close(false);
+    else if (/^Arrow(Down|Up)$/.test(e.key) || e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      const n = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length;
+      list[n].focus();
+    }
+  });
+  document.addEventListener('pointerdown', (e) => { if (menu && !wrap.contains(e.target)) close(false); }, true);
+  window.addEventListener('blur', () => close(false));
+  window.addEventListener('kh-settings', paint);    // the mode was changed somewhere else (Settings, another panel)
+  paint();
+})();
 $('#glossaryBtn').onclick = () => openApp('glossary');
 $('#form').addEventListener('submit', (e) => {
   e.preventDefault();

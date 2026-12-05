@@ -160,7 +160,7 @@ main:has(#view-settings:not([hidden])){max-width:1120px}
 .pvf-head{display:flex;align-items:center;gap:6px}
 .pvf-word{flex:1;font-size:21px;font-weight:800;letter-spacing:-.015em}
 .pvf-ph{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
-.pvf .hero .km{font-size:26px}
+.pvf .hero .km{font-size:calc(26px * var(--kh-scale,1))}
 .pvf-gl{margin-top:10px}
 .pvf-save{display:flex;width:100%;height:42px;margin-top:14px;font-size:13px}
 @media (max-width:980px){

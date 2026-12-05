@@ -35,6 +35,14 @@ main{padding:8px 14px 12px;flex:1}
 #recent .sg-chip{padding:4px 11px}
 #recent .sg-chip:active{transform:scale(.97)}
 .sg-icon-btn.is-playing{color:var(--accent-text)}
+/* quick mode menu in the header */
+.modewrap{position:relative;display:inline-flex}
+.modemenu{position:absolute;top:calc(100% + 8px);right:0;z-index:40;min-width:164px;background:var(--surface);border:1px solid var(--border-strong);font-size:13px}
+.modemenu button{color:var(--text)}
+.modemenu button[aria-checked="true"]{color:var(--accent-text);font-weight:600}
+.modemenu button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.modemenu .tick{margin-left:auto;font-size:11px;visibility:hidden}
+.modemenu button[aria-checked="true"] .tick{visibility:visible}
 
 .kwords{margin-top:12px}.kwords .kcap{margin:0 0 6px}.kwords-row{display:flex;flex-wrap:wrap;gap:6px}
 .kwords .sg-chip{border:0;font:inherit;font-size:12px;cursor:pointer;transition:background .15s,color .15s}.kwords .sg-chip:hover{background:var(--accent-soft);color:var(--accent-text)}
