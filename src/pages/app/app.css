@@ -1,34 +1,11 @@
-/* Khmer Helper tab: layout only. Tokens and components come from ember-glass.css (+ skin-stitch.css).
-   The only colours named here are the fixed ones below: previews of the other skins / modes and the accent swatches.
-   They are tokens so they can follow the skin. */
-:root{
-  /* style tiles: each skin drawn in the current mode */
-  --mk-e-bg:light-dark(#f6f3ee,#171614);--mk-e-bar:light-dark(#e8e2d6,#3d3a33);--mk-e-card:light-dark(#ffffff,#1c1b18);--mk-e-acc:#c4512c;
-  --mk-s-bg:light-dark(#f3f4f6,#131314);--mk-s-bar:light-dark(#e3e6ea,#3c4043);--mk-s-card:light-dark(#ffffff,#1e1f20);--mk-s-acc:light-dark(#1f1f1f,#e3e3e3);--mk-s-dot:light-dark(#c4c8ce,#3a3c3f);
-  /* mode tiles: light and dark, in the skin you are using now (Ember values here, Stitch below) */
-  --mk-l-bg:#f5f2ec;--mk-l-bar:#e2dccf;--mk-l-card:#ffffff;
-  --mk-d-bg:#1d1b18;--mk-d-bar:#35312b;--mk-d-card:#2a2723;
-  --mk-shadow:0 1px 2px light-dark(rgba(60,40,30,.14),rgba(0,0,0,.4));
-  /* accent swatches, Ember */
-  --sw-terracotta:#d97757;--sw-terracotta-on:var(--knob);
-  --sw-blue:#4a7fd4;--sw-blue-on:var(--knob);
-  --sw-lavender:#7b6fd0;--sw-lavender-on:var(--knob);
-  --sw-teal:#278f86;--sw-teal-on:var(--knob);
-}
-:root[data-skin="stitch"]{
-  --mk-l-bg:#f3f4f6;--mk-l-bar:#e3e6ea;--mk-l-card:#ffffff;
-  --mk-d-bg:#131314;--mk-d-bar:#3c4043;--mk-d-card:#1e1f20;
-  --mk-shadow:0 1px 2px light-dark(rgba(60,64,67,.18),rgba(0,0,0,.45));
-  /* accent swatches, Stitch (the first one is Ink) */
-  --sw-terracotta:light-dark(#1f1f1f,#e3e3e3);--sw-terracotta-on:light-dark(#ffffff,#131314);
-  --sw-blue:light-dark(#0b57d0,#a8c7fa);--sw-blue-on:light-dark(#ffffff,#062e6f);
-  --sw-lavender:light-dark(#6750a4,#d0bcff);--sw-lavender-on:light-dark(#ffffff,#381e72);
-  --sw-teal:light-dark(#00696b,#4fd8dc);--sw-teal-on:light-dark(#ffffff,#003738);
-}
+/* Khmer Helper tab: layout only. Tokens and components come from soft-glass/soft-glass.css; the few extra parts are in design-system/bridge.css.
+   No colours are named here: everything is a token. */
 body{font-size:14px;line-height:1.5}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sg-bar{padding:12px 24px}
-nav.sg-seg{position:relative}
+nav.sg-seg{position:relative;flex-wrap:nowrap;flex:none}
+.sg-bar .title{min-width:0;white-space:nowrap}
+@media (max-width:560px){.sg-bar{padding:10px 12px;gap:10px}.sg-bar .title{font-size:15px}nav.sg-seg a{padding:5px 9px}nav.sg-seg a .cnt{display:none}}
 nav.sg-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--surface);border-radius:8px;box-shadow:var(--thumb-shadow),var(--bevel);pointer-events:none;opacity:0}
 nav.sg-seg.ready::before{opacity:1;transition:transform .5s var(--ease),width .5s var(--ease)}
 nav.sg-seg a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;font-weight:600;color:var(--muted);text-decoration:none;transition:color .2s}
@@ -137,8 +114,9 @@ label.set-ctl{display:inline-flex;align-items:center;gap:12px;cursor:pointer}
   .set-row{flex-wrap:wrap}
   .sg-glide.set-ctl{width:100%}
 }
-#lang.sg-glide.set-ctl,#accent.sg-glide.set-ctl{width:380px}
-@media (max-width:700px){#lang.sg-glide.set-ctl,#accent.sg-glide.set-ctl{width:100%}}
+#lang.sg-glide.set-ctl{width:380px}
+#motion.sg-glide.set-ctl{width:220px}
+@media (max-width:700px){#lang.sg-glide.set-ctl,#motion.sg-glide.set-ctl{width:100%}}
 
 /* settings layout: options on the left, side panel preview on the right */
 main:has(#view-settings:not([hidden])){max-width:1120px}
@@ -172,53 +150,9 @@ main:has(#view-settings:not([hidden])){max-width:1120px}
 .pvf-body{flex:1;min-height:0;overflow-y:auto;pointer-events:auto;scrollbar-width:thin}
 @media (max-width:980px){.pvf{max-height:none}}
 
-/* theme tiles */
+/* accent swatches: the kit's .sg-swatch, laid out in the settings row */
 .set-choice{flex:none;display:flex;gap:10px}
-.tile,.swatch{border:0;background:none;font:inherit;color:var(--text-2);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;transition:color .2s}
-.tile .tl,.swatch .tl{font-size:12.5px;font-weight:600}
-.tile:hover,.swatch:hover{color:var(--text)}
-.tile:focus-visible,.swatch:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
-.tile.on,.swatch.on{color:var(--text)}
-.mock{position:relative;display:block;width:104px;height:66px;border-radius:10px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 0 0 0 transparent;transition:box-shadow .25s var(--ease),border-color .25s,transform .2s}
-.mock i{position:absolute;display:block;border-radius:4px}
-.mock i:nth-child(1){left:8px;right:8px;top:8px;height:8px}
-.mock i:nth-child(2){left:8px;right:26px;top:24px;bottom:8px}
-.m-light{background:var(--mk-l-bg)}.m-light i:nth-child(1){background:var(--mk-l-bar)}.m-light i:nth-child(2){background:var(--mk-l-card);box-shadow:var(--mk-shadow)}
-.m-dark{background:var(--mk-d-bg)}.m-dark i:nth-child(1){background:var(--mk-d-bar)}.m-dark i:nth-child(2){background:var(--mk-d-card);box-shadow:var(--mk-shadow)}
-.m-auto{background:var(--mk-l-bg)}
-.m-auto .lt,.m-auto .dk{position:absolute;inset:0}
-.m-auto .dk{background:var(--mk-d-bg);clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%)}
-.m-auto .lt i:nth-child(1){background:var(--mk-l-bar)}.m-auto .lt i:nth-child(2){background:var(--mk-l-card);box-shadow:var(--mk-shadow)}
-.m-auto .dk i:nth-child(1){background:var(--mk-d-bar)}.m-auto .dk i:nth-child(2){background:var(--mk-d-card)}
-/* style tiles: each draws its own skin (palette, radius, canvas), in the mode you are using now */
-.m-ember{background:var(--mk-e-bg)}
-.m-ember i:nth-child(1){background:var(--mk-e-bar);border-radius:4px}
-.m-ember i:nth-child(2){background:var(--mk-e-card);border-radius:5px;box-shadow:var(--mk-shadow)}
-.m-ember i:nth-child(3){left:auto;right:8px;top:24px;width:14px;height:9px;border-radius:3px;background:var(--mk-e-acc)}
-.m-stitch{background:radial-gradient(circle,var(--mk-s-dot) 1px,transparent 1.4px) 0 0/8px 8px,var(--mk-s-bg)}
-.m-stitch i:nth-child(1){background:var(--mk-s-bar);border-radius:999px}
-.m-stitch i:nth-child(2){background:var(--mk-s-card);border-radius:8px;box-shadow:var(--mk-shadow)}
-.m-stitch i:nth-child(3){left:auto;right:8px;top:24px;width:14px;height:9px;border-radius:999px;background:var(--mk-s-acc)}
-.tile:hover .mock{transform:translateY(-1px)}
-.tile.on .mock{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.tile.on .tl{color:var(--accent-text)}
-
-/* accent swatches (colours are tokens in :root above; Stitch swaps them, and the first one is called Ink there) */
-.swatches{gap:14px}
-.swatch{min-width:64px}
-.swatch[data-v="terracotta"]{--c:var(--sw-terracotta);--on:var(--sw-terracotta-on)}
-.swatch[data-v="blue"]{--c:var(--sw-blue);--on:var(--sw-blue-on)}
-.swatch[data-v="lavender"]{--c:var(--sw-lavender);--on:var(--sw-lavender-on)}
-.swatch[data-v="teal"]{--c:var(--sw-teal);--on:var(--sw-teal-on)}
-.swatch .dot{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 0 var(--chip-on-fill),var(--thumb-shadow);transition:transform .25s var(--ease),box-shadow .25s}
-.swatch .dot i{font-size:13px;color:var(--on);transform:scale(0);transition:transform .3s var(--ease)}
-.swatch:hover .dot{transform:scale(1.08)}
-.swatch.on .dot{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--c)}
-.swatch.on .dot i{transform:scale(1)}
-.swatch.on .tl{color:var(--accent-text)}
-.for-stitch{display:none}
-:root[data-skin="stitch"] .for-ember{display:none}
-:root[data-skin="stitch"] .for-stitch{display:inline}
+.sg-swatches.set-ctl{gap:12px;flex-wrap:nowrap}
 
 /* speech speed */
 .rate-ctl{display:flex;align-items:center;gap:12px}
@@ -229,32 +163,18 @@ main:has(#view-settings:not([hidden])){max-width:1120px}
 .rate-ctl .sg-glide button{font-size:13.5px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .rate-ctl .sg-glide small{font:500 10.5px var(--mono);opacity:.7}
 @media (max-width:1180px){
-  .set-row:has(.tiles),.set-row:has(.swatches),.set-row:has(.rate-ctl){flex-wrap:wrap}
-  .set-choice,.rate-ctl{flex-basis:100%;padding-left:50px}
+  .set-row:has(.sg-swatches),.set-row:has(.rate-ctl){flex-wrap:wrap}
+  .sg-swatches.set-ctl,.rate-ctl{flex-basis:100%;padding-left:50px}
   /* wrapped: controls fill the whole row */
-  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .tile{width:100%}
-  .mock{width:100%;height:76px}
-  .swatch{min-width:0;width:100%}
   .rate-ctl .sg-glide{flex:1;width:auto}
 }
-@media (max-width:700px){.set-choice,.rate-ctl{padding-left:0}.rate-ctl{flex-wrap:wrap}.rate-ctl .sg-glide{width:100%;flex:1 1 100%}.swatch .tl{font-size:11.5px}}
+@media (max-width:700px){.sg-swatches.set-ctl,.rate-ctl{padding-left:0}.rate-ctl{flex-wrap:wrap}.rate-ctl .sg-glide{width:100%;flex:1 1 100%}}
 .set-row[hidden]{display:none}
 
-/* appearance group: header with reset, stacked rows (pattern tiles), range slider */
+/* appearance group: header with reset */
 .set-gh-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .set-gh-row .sg-btn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.set-row.is-stack{gap:14px}
-.set-top{display:flex;align-items:center;gap:16px}
-.set-row.is-stack .sg-tiles{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));padding-left:50px}
-.set-row .sg-tile{font-size:12.5px;padding:7px 7px 9px}
-.set-row .sg-tile-pv{height:46px}
-.sg-slider.set-ctl{flex:none;width:250px;max-width:none}
-.sg-slider output{font-size:13px;min-width:52px}
 .set-text label.sg-label{display:block}
 @media (max-width:700px){
-  .set-row.is-stack .sg-tiles{padding-left:0}
-  .sg-slider.set-ctl{width:100%}
   .set-gh-row{flex-direction:column;align-items:flex-start}
 }

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-accent="terracotta"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <script src="../../design-system/early.js"></script><title>Khmer Helper</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../soft-glass/vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="../../soft-glass/vendor/fontawesome/css/solid.min.css">
 <link rel="stylesheet" href="../../fonts/fonts.css">
-<link rel="stylesheet" href="../../fonts/fa.css">
-<link rel="stylesheet" href="../../design-system/ember-glass.css">
-<link rel="stylesheet" href="../../design-system/skin-stitch.css">
-<link rel="stylesheet" href="../../ui/khmer.css">
+<link rel="stylesheet" href="../../soft-glass/soft-glass.css">
+<link rel="stylesheet" href="../../design-system/bridge.css">
 <link rel="stylesheet" href="../../ui/kh-ui.css">
 <link rel="stylesheet" href="panel.css">
 </head><body>
@@ -24,8 +24,10 @@
     <i class="sg-field-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
     <input class="sg-input" id="q" type="text" placeholder="Type an English word or phrase" autocomplete="off">
   </label>
-  <button class="sg-btn primary" type="submit">Look up</button>
+  <button class="sg-btn" type="submit">Look up</button>
 </form>
+
+<div id="pdfBar" class="sg-card pdfbar" hidden></div>
 
 <main id="result" aria-live="polite"></main>
 
@@ -34,11 +36,11 @@
   <div id="recent"></div>
 </div>
 
-<script src="../../design-system/ember-glass.js"></script>
+<script src="../../soft-glass/soft-glass.js"></script>
+<script src="../../design-system/glide.js"></script>
 <script src="../../ui/kh-ui.js"></script>
 <script src="../../core/shared.js"></script>
 <script src="../../design-system/appearance.js"></script>
-<script src="../../design-system/spotlight.js"></script>
 <script src="../../core/settings.js"></script>
 <script src="../../data/glossary.js"></script>
 <script src="../../ui/render.js"></script>

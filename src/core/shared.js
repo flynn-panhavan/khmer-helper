@@ -4,6 +4,17 @@ const LH = {
   norm: (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim()
 };
 
+/* ---------- PDF reader: Chrome's own PDF viewer hides the selection from extensions, so PDFs open in our reader ---------- */
+Object.assign(LH, {
+  isPdfUrl(u) {
+    try { const x = new URL(u); return /^(https?|file):$/.test(x.protocol) && /\.pdf$/i.test(x.pathname); } catch (e) { return false; }
+  },
+  readerUrl(u) {
+    const base = chrome.runtime.getURL('src/pages/reader/reader.html');
+    return u ? base + '?file=' + encodeURIComponent(u) : base;
+  }
+});
+
 /* ---------- Glossary: built-in terms (glossary.js) + your changes (chrome.storage.local) ----------
    glossaryUser   = { term: { km, en, cat } }   terms you added, or built-in terms you edited
    glossaryHidden = [ term, ... ]               built-in terms you deleted

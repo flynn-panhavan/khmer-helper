@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Members</title>
+<!-- keep this first: applies the saved appearance before the page paints -->
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<div class="sg-app">
+  <nav class="sg-side" aria-label="Main" data-sg-nav>
+    <a class="sg-brand" href="starter.html"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</a>
+    <a class="sg-nav-b" href="starter.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="sg-nav-b" href="#"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore</span></a>
+    <a class="sg-nav-b" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    <a class="sg-nav-b" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+    <a class="sg-side-foot" href="starter-profile.html" aria-label="Open your profile"><span class="sg-avatar sm" aria-hidden="true">AL</span><span class="sg-user-t"><strong>Alex Lee</strong><small>alex@example.com</small></span></a>
+  </nav>
+
+  <div class="sg-main">
+    <header class="sg-bar sg-glass sg-top">
+      <span class="sg-top-title">Members</span>
+      <span><span class="sg-pop"><button type="button" data-sg-menu="user-menu" aria-expanded="false" aria-label="Account menu"><span class="sg-avatar sm" aria-hidden="true">AL</span></button><div class="sg-menu sg-glass" id="user-menu" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-menu-item" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><div class="sg-menu-sep"></div><button type="button" class="sg-menu-item danger" data-sg-confirm="You will need to sign in again." data-sg-title="Sign out?" data-sg-tone="warn" data-sg-confirm-label="Sign out" data-sg-toast="Signed out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></div></span> <button class="sg-icon-btn" type="button" data-sg-theme-toggle aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button></span>
+    </header>
+
+    <main class="sg-page">
+<div class="sg-stack">
+<div class="sg-page-head"><div class="sg-page-title"><h1 class="sg-h1">Members</h1></div></div>
+<div class="sg-seg" role="group" aria-label="Show state"><button type="button" data-state="content" aria-pressed="true">Content</button><button type="button" data-state="loading" aria-pressed="false">Loading</button><button type="button" data-state="empty" aria-pressed="false">Empty</button><button type="button" data-state="error" aria-pressed="false">Error</button></div>
+<div class="sg-group" data-view="content"><div class="sg-row"><strong>Alex</strong><span class="sg-badge ok">Active</span></div><div class="sg-row"><strong>Bora</strong><span class="sg-badge ok">Active</span></div><div class="sg-row"><strong>Chan</strong><span class="sg-badge ok">Active</span></div></div>
+<div class="sg-group" data-view="loading" aria-busy="true" hidden><div class="sg-row"><span class="sg-skel" style="display:block;width:60%;height:14px"></span></div><div class="sg-row"><span class="sg-skel" style="display:block;width:45%;height:14px"></span></div><div class="sg-row"><span class="sg-skel" style="display:block;width:70%;height:14px"></span></div><div class="sg-row"><span role="status">Loading members…</span></div></div>
+<div class="sg-empty" data-view="empty" hidden><i class="fa-solid fa-users" aria-hidden="true"></i><b>No members yet</b><span>Add the first member to start.</span><button type="button" class="sg-btn primary" data-go="content">Add member</button></div>
+<div class="sg-empty" data-view="error" role="alert" hidden><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><b>Could not load members</b><span>Check your internet connection, then try again.</span><button type="button" class="sg-btn" data-go="loading">Try again</button></div>
+</div>
+</main>
+  </div>
+</div>
+<script>
+/* demo only: call show("loading"), then "content", "empty" or "error" from your own request */
+document.addEventListener("DOMContentLoaded", function () {
+  var timer;
+  function show(name) {
+    clearTimeout(timer);
+    document.querySelectorAll("[data-view]").forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    document.querySelectorAll("[data-state]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.state === name)); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-state], [data-go]");
+    if (!b) return;
+    var name = b.dataset.state || b.dataset.go;
+    show(name);
+    if (b.dataset.go) document.querySelector('[data-state="' + name + '"]').focus();
+    if (b.dataset.go === "loading") timer = setTimeout(function () { show("content"); }, 1200);
+  });
+});
+</script>
+</body>
+</html>

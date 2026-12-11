@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile</title>
+<!-- keep this first: applies the saved appearance before the page paints -->
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<div class="sg-app">
+  <nav class="sg-side" aria-label="Main" data-sg-nav>
+    <a class="sg-brand" href="starter.html"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</a>
+    <a class="sg-nav-b" href="starter.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="sg-nav-b" href="#"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore</span></a>
+    <a class="sg-nav-b" href="starter-profile.html" aria-current="page"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    <a class="sg-nav-b" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+    <a class="sg-side-foot" href="starter-profile.html" aria-label="Open your profile"><span class="sg-avatar sm" id="side-av" aria-hidden="true">AL</span><span class="sg-user-t"><strong id="side-name">Alex Lee</strong><small>alex@example.com</small></span></a>
+  </nav>
+
+  <div class="sg-main">
+    <header class="sg-bar sg-glass sg-top">
+      <span class="sg-top-title">Profile</span>
+      <span>
+        <span class="sg-pop"><button type="button" data-sg-menu="user-menu" aria-expanded="false" aria-label="Account menu"><span class="sg-avatar sm" id="top-av" aria-hidden="true">AL</span></button><div class="sg-menu sg-glass" id="user-menu" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-menu-item" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><div class="sg-menu-sep"></div><button type="button" class="sg-menu-item danger" data-sg-confirm="You will need to sign in again." data-sg-title="Sign out?" data-sg-tone="warn" data-sg-confirm-label="Sign out" data-sg-toast="Signed out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></div></span>
+        <button class="sg-icon-btn" type="button" data-sg-theme-toggle aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+      </span>
+    </header>
+
+    <main class="sg-page">
+      <div class="sg-stack">
+        <div class="sg-page-head">
+          <div>
+            <h1 class="sg-h1">Profile</h1>
+            <p class="sg-sub">Your details and goals. Security and data tools are in <a class="sg-link" href="starter-settings.html">Settings</a>.</p>
+          </div>
+        </div>
+
+        <!-- header card: avatar, identity, completeness -->
+        <section class="sg-card sg-hero sg-profile" aria-label="Profile summary">
+          <span class="sg-avatar xl" id="hero-av" aria-hidden="true">AL</span>
+          <div>
+            <h2 class="sg-profile-name" id="hero-name">Alex Lee</h2>
+            <p class="sg-profile-headline" id="hero-headline">Junior network engineer</p>
+            <div class="sg-profile-meta" id="hero-meta">
+              <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Phnom Penh, Cambodia</span>
+              <span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Member since December 2026</span>
+            </div>
+          </div>
+          <div class="sg-profile-meter">
+            <div class="sg-profile-meter-h"><span>Profile completeness</span><b id="pct">50%</b></div>
+            <div class="sg-meter" id="meter" style="--value:50%"><span></span></div>
+            <small class="sg-small" id="missing">Still to add: about you, photo, target role.</small>
+          </div>
+        </section>
+
+        <div class="sg-grid main-side">
+          <div class="sg-stack">
+            <section class="sg-panel" aria-labelledby="pinfo">
+              <div class="sg-panel-head"><h2 id="pinfo">Personal information</h2></div>
+              <div class="sg-panel-body">
+                <form id="profform" class="sg-stack" novalidate>
+                  <div class="sg-photo-row">
+                    <span class="sg-avatar lg" id="form-av" aria-hidden="true">AL</span>
+                    <div>
+                      <strong>Profile photo</strong>
+                      <div class="sg-small">JPG, PNG or WebP. It is cropped to a square.</div>
+                      <div class="sg-photo-actions">
+                        <button type="button" class="sg-btn sm" id="photo-pick"><i class="fa-solid fa-camera" aria-hidden="true"></i> Upload photo</button>
+                        <button type="button" class="sg-btn ghost sm" id="photo-del" hidden>Remove</button>
+                        <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Profile photo">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sg-form-grid cols-2">
+                    <div class="sg-field"><label for="f-name">Full name</label><input class="sg-input" id="f-name" name="name" maxlength="60" autocomplete="name" value="Alex Lee" required></div>
+                    <div class="sg-field"><label for="f-headline">Headline <span class="sg-optional">(optional)</span></label><input class="sg-input" id="f-headline" name="headline" maxlength="80" placeholder="e.g. Junior network engineer" value="Junior network engineer"></div>
+                    <div class="sg-field"><label for="f-role">Target role</label>
+                      <div class="sg-select"><select id="f-role" name="role">
+                        <option value="" data-icon="bullseye" selected>Not set</option>
+                        <option data-icon="bullseye">Network engineer</option>
+                        <option data-icon="bullseye">Security analyst</option>
+                        <option data-icon="bullseye">Other</option>
+                      </select></div></div>
+                    <div class="sg-field"><label for="f-date">Target date <span class="sg-optional">(optional)</span></label><input class="sg-input" id="f-date" type="date" name="date"></div>
+                    <div class="sg-field sg-span-all"><label for="f-loc">Location <span class="sg-optional">(optional)</span></label><input class="sg-input" id="f-loc" name="loc" maxlength="80" placeholder="City, Country" value="Phnom Penh, Cambodia"></div>
+                    <div class="sg-field sg-span-all"><label for="f-bio">About you <span class="sg-optional">(optional)</span></label>
+                      <textarea class="sg-input" id="f-bio" name="bio" rows="4" maxlength="280" placeholder="A short summary of your background and goals."></textarea>
+                      <div class="sg-count" id="bio-n" aria-live="polite">0 / 280</div></div>
+                    <div class="sg-form-actions"><button type="submit" class="sg-btn primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save changes</button></div>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+
+          <div class="sg-stack">
+            <section class="sg-panel" aria-labelledby="psnap">
+              <div class="sg-panel-head"><h2 id="psnap">Progress snapshot</h2></div>
+              <div class="sg-rows">
+                <div class="sg-row"><span class="sg-icon-chip sm"><i class="fa-solid fa-clock" aria-hidden="true"></i></span><span class="t">Study time</span><span class="sg-mono sg-row-val">42.5 h</span></div>
+                <div class="sg-row"><span class="sg-icon-chip sm"><i class="fa-solid fa-fire" aria-hidden="true"></i></span><span class="t">Current streak</span><span class="sg-mono sg-row-val">6 days</span></div>
+                <div class="sg-row"><span class="sg-icon-chip sm"><i class="fa-solid fa-certificate" aria-hidden="true"></i></span><span class="t">Certificates</span><span class="sg-mono sg-row-val">1 of 3</span></div>
+              </div>
+            </section>
+            <section class="sg-panel" aria-labelledby="pacct">
+              <div class="sg-panel-head"><h2 id="pacct">Account</h2></div>
+              <div class="sg-rows">
+                <div class="sg-row"><span class="sg-icon-chip sm"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span class="t"><strong>Email</strong><small class="sg-row-sub">alex@example.com</small></span><span class="sg-badge ok">Verified</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+/* demo wiring: replace the storage with your own (database, localStorage, API) */
+document.addEventListener("DOMContentLoaded", function () { /* soft-glass.js is deferred, so wait for it */
+  var $ = function (id) { return document.getElementById(id); }, photo = "";
+  function paint() {
+    var name = $("f-name").value.trim(), head = $("f-headline").value.trim(), role = $("f-role").value, loc = $("f-loc").value.trim(), bio = $("f-bio").value.trim();
+    ["side-av", "top-av", "hero-av", "form-av"].forEach(function (id) { SGS.avatar.render($(id), { name: name, photo: photo }); });
+    $("side-name").textContent = name || "Your name"; $("hero-name").textContent = name || "Your name";
+    var h = $("hero-headline"); h.textContent = head || "Add a professional headline"; h.classList.toggle("is-empty", !head);
+    $("photo-del").hidden = !photo; $("photo-pick").lastChild.textContent = photo ? " Change photo" : " Upload photo";
+    var fields = [["full name", name], ["headline", head], ["target role", role], ["location", loc], ["about you", bio], ["photo", photo]];
+    var miss = fields.filter(function (f) { return !f[1]; }).map(function (f) { return f[0]; }), pct = Math.round((fields.length - miss.length) / fields.length * 100);
+    $("pct").textContent = pct + "%"; $("meter").style.setProperty("--value", pct + "%"); $("meter").classList.toggle("ok", pct === 100);
+    $("missing").textContent = miss.length ? "Still to add: " + miss.join(", ") + "." : "Your profile is complete.";
+  }
+  $("photo-pick").addEventListener("click", function () { $("photo-file").click(); });
+  $("photo-file").addEventListener("change", function (e) {
+    var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    SGS.avatar.fromFile(f).then(function (url) { photo = url; paint(); SGS.toast({ type: "ok", title: "Photo updated", key: "photo" }); },
+      function () { SGS.toast({ type: "danger", title: "Could not use that photo", message: "Choose a JPG, PNG or WebP image under 8 MB." }); });
+  });
+  $("photo-del").addEventListener("click", function () { photo = ""; paint(); SGS.toast({ type: "info", title: "Photo removed", message: "Your initials are shown instead.", key: "photo" }); });
+  $("f-bio").addEventListener("input", function (e) { $("bio-n").textContent = e.target.value.length + " / 280"; });
+  $("profform").addEventListener("input", paint);
+  $("profform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!$("f-name").value.trim()) { SGS.toast({ type: "warn", title: "Name is required", message: "Enter the name shown on your profile.", key: "prof" }); $("f-name").focus(); return; }
+    SGS.toast({ type: "ok", title: "Profile saved", message: "Your details are up to date.", key: "prof" });
+  });
+  paint();
+});
+</script>
+</body>
+</html>

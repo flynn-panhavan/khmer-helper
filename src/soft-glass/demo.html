@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All parts</title>
+<!-- keep this first: applies the saved appearance before the page paints -->
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<div class="sg-app">
+  <nav class="sg-side" aria-label="Main" data-sg-nav>
+    <a class="sg-brand" href="starter.html"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</a>
+    <a class="sg-nav-b" href="starter.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="sg-nav-b" href="#"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore</span></a>
+    <a class="sg-nav-b" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    <a class="sg-nav-b" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+    <a class="sg-side-foot" href="starter-profile.html" aria-label="Open your profile"><span class="sg-avatar sm" aria-hidden="true">AL</span><span class="sg-user-t"><strong>Alex Lee</strong><small>alex@example.com</small></span></a>
+  </nav>
+
+  <div class="sg-main">
+    <header class="sg-bar sg-glass sg-top">
+      <span class="sg-top-title">All parts</span>
+      <span><span class="sg-pop"><button type="button" data-sg-menu="user-menu" aria-expanded="false" aria-label="Account menu"><span class="sg-avatar sm" aria-hidden="true">AL</span></button><div class="sg-menu sg-glass" id="user-menu" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-menu-item" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><div class="sg-menu-sep"></div><button type="button" class="sg-menu-item danger" data-sg-confirm="You will need to sign in again." data-sg-title="Sign out?" data-sg-tone="warn" data-sg-confirm-label="Sign out" data-sg-toast="Signed out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></div></span> <button class="sg-icon-btn" type="button" data-sg-theme-toggle aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button></span>
+    </header>
+
+    <main class="sg-page">
+<div class="sg-stack">
+<div class="sg-page-head"><div class="sg-page-title"><h1 class="sg-h1">All parts</h1></div></div>
+<section class="sg-group"><header>Pages</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><a class="sg-btn" href="starter.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a><a class="sg-btn" href="starter-auth.html"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</a><a class="sg-btn" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-btn" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><a class="sg-btn" href="starter-table.html"><i class="fa-solid fa-table" aria-hidden="true"></i> Table</a><a class="sg-btn" href="starter-states.html"><i class="fa-solid fa-spinner" aria-hidden="true"></i> States</a></div></section>
+<section class="sg-group"><header>Buttons</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><button type="button" class="sg-btn primary">Primary</button><button type="button" class="sg-btn">Normal</button><button type="button" class="sg-btn ghost">Ghost</button><button type="button" class="sg-btn" disabled>Disabled</button></div></section>
+<section class="sg-group"><header>Dropdown and action menu</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><div class="sg-select" style="flex:0 0 200px;max-width:200px"><select class="sg-input" aria-label="Choose a level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><span class="sg-pop"><button type="button" class="sg-btn" data-sg-menu="demo-menu" aria-expanded="false">Actions <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sg-menu sg-glass" id="demo-menu" style="left:0;right:auto" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><button type="button" class="sg-menu-item" data-sg-toast="Copied"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button></div></span></div></section>
+<section class="sg-group"><header>Messages and confirm box</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><button type="button" class="sg-btn" data-sg-toast="Saved">Show message</button><button type="button" class="sg-btn" data-sg-confirm="This removes the item." data-sg-title="Delete item?" data-sg-tone="danger" data-sg-confirm-label="Delete" data-sg-toast="Item deleted">Show confirm box</button></div></section>
+<section class="sg-group"><header>Forms</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><input class="sg-input" aria-label="Name" placeholder="Name" style="width:200px"><input class="sg-input is-bad" aria-label="Email" value="alex@" aria-invalid="true" aria-describedby="err" style="width:200px"><span class="sg-small" id="err">Enter a valid email.</span><label class="sg-switch"><input type="checkbox" aria-label="Notifications"><i></i></label></div></section>
+<section class="sg-group"><header>Labels</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><span class="sg-badge ok">Active</span><span class="sg-badge warn">Pending</span><span class="sg-badge danger">Failed</span><span class="sg-avatar" aria-hidden="true">AL</span></div></section>
+<section class="sg-group"><header>Loading</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><span class="sg-skel" style="display:block;width:100%;height:14px"></span></div></section>
+<section class="sg-group"><header>Accent colour</header>
+<div class="sg-row" style="flex-wrap:wrap;justify-content:flex-start"><button type="button" class="sg-swatch" data-sg-accent="teal" aria-label="Teal"></button><button type="button" class="sg-swatch" data-sg-accent="terracotta" aria-label="Terracotta"></button><button type="button" class="sg-swatch" data-sg-accent="blue" aria-label="Blue"></button><button type="button" class="sg-swatch" data-sg-accent="lavender" aria-label="Lavender"></button></div></section>
+</div>
+</main>
+  </div>
+</div>
+</body>
+</html>

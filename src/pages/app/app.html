@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-accent="terracotta"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <script src="../../design-system/early.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khmer Helper</title>
+<link rel="stylesheet" href="../../soft-glass/vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="../../soft-glass/vendor/fontawesome/css/solid.min.css">
 <link rel="stylesheet" href="../../fonts/fonts.css">
-<link rel="stylesheet" href="../../fonts/fa.css">
-<link rel="stylesheet" href="../../design-system/ember-glass.css">
-<link rel="stylesheet" href="../../design-system/skin-stitch.css">
-<link rel="stylesheet" href="../../ui/khmer.css">
+<link rel="stylesheet" href="../../soft-glass/soft-glass.css">
+<link rel="stylesheet" href="../../design-system/bridge.css">
 <link rel="stylesheet" href="../../ui/kh-ui.css">
 <link rel="stylesheet" href="app.css"></head>
 <body>
@@ -70,17 +70,22 @@
         <div class="set-gh"><h3 id="sg-general">General</h3><p>How translations are opened and where they appear.</p></div>
         <div class="sg-group">
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-window-maximize"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Open panel automatically</div><div class="sg-desc">Open the side panel as soon as you select text on a page.</div></div>
           <label class="set-ctl"><span class="set-state" data-for="autoOpen">On</span><span class="sg-switch"><input type="checkbox" id="autoOpen" aria-label="Open panel automatically"><i></i></span></label>
         </div>
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-table-columns"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+          <div class="set-text"><div class="sg-label">Open PDF links in the Khmer Helper reader</div><div class="sg-desc">Chrome's own PDF viewer hides selected text from extensions. The reader lets you select words in a PDF and see the Khmer meaning. Off: use right-click on a PDF, or the panel button.</div></div>
+          <label class="set-ctl"><span class="set-state" data-for="pdfAuto">Off</span><span class="sg-switch"><input type="checkbox" id="pdfAuto" aria-label="Open PDF links in the Khmer Helper reader"><i></i></span></label>
+        </div>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Show translations</div><div class="sg-desc">Choose where the result appears.</div></div>
           <div class="sg-glide set-ctl" id="mode" role="group" aria-label="mode"><button type="button" data-v="panel">Side panel</button><button type="button" data-v="card">On page</button></div>
         </div>
         <div class="sg-row set-row" id="onPageRow" hidden>
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-arrow-pointer"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">When I select a word or phrase</div><div class="sg-desc" id="onPageDesc">Show a small Kh button next to the selection. Click it to open the translation.</div></div>
           <div class="sg-glide set-ctl" id="onPage" role="group" aria-label="When I select a word or phrase"><button type="button" data-v="icon">Show icon</button><button type="button" data-v="popup">Pop-up</button><button type="button" data-v="off">Do nothing</button></div>
         </div>
@@ -90,22 +95,22 @@
         <div class="set-gh"><h3 id="sg-result">Result content</h3><p>Choose what each translation result includes.</p></div>
         <div class="sg-group">
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-language"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-language" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Meaning language</div><div class="sg-desc">Show Khmer, English or both under each meaning.</div></div>
           <div class="sg-glide set-ctl" id="lang" role="group" aria-label="lang"><button type="button" data-v="both">Khmer + English</button><button type="button" data-v="km">Khmer</button><button type="button" data-v="en">English</button></div>
         </div>
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-text-height"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-text-height" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Text size</div><div class="sg-desc">Make the Khmer and English text in results larger. It applies in the side panel and on the page card.</div></div>
           <div class="sg-glide set-ctl" id="textSize" role="group" aria-label="Text size"><button type="button" data-v="normal">Normal</button><button type="button" data-v="large">Large</button><button type="button" data-v="larger">Larger</button></div>
         </div>
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Example</div><div class="sg-desc">Show an example sentence for the word, when one is available.</div></div>
           <label class="set-ctl"><span class="set-state" data-for="showExample">On</span><span class="sg-switch"><input type="checkbox" id="showExample" aria-label="Show example"><i></i></span></label>
         </div>
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">On this page</div><div class="sg-desc">Show the sentence the word was selected from.</div></div>
           <label class="set-ctl"><span class="set-state" data-for="showCtx">On</span><span class="sg-switch"><input type="checkbox" id="showCtx" aria-label="Show On this page"><i></i></span></label>
         </div>
@@ -118,62 +123,24 @@
         </div>
         <div class="sg-group">
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-swatchbook"></i></span>
-          <div class="set-text"><div class="sg-label">Style</div><div class="sg-desc">Ember is warm paper under frosted glass. Stitch is a cool grey canvas with pill shapes.</div></div>
-          <div class="set-choice tiles" id="skin" role="radiogroup" aria-label="Style">
-            <button type="button" class="tile" role="radio" data-v="ember"><span class="mock m-ember"><i></i><i></i><i></i></span><span class="tl">Ember</span></button>
-            <button type="button" class="tile" role="radio" data-v="stitch"><span class="mock m-stitch"><i></i><i></i><i></i></span><span class="tl">Stitch</span></button>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+          <div class="set-text"><div class="sg-label" id="accent-label">Accent colour</div><div class="sg-desc">Used for buttons, focus and highlights.</div></div>
+          <div class="sg-swatches set-ctl" id="accent" role="group" aria-labelledby="accent-label">
+            <button type="button" class="sg-swatch" data-v="teal" data-sg-accent="teal" aria-label="Teal" title="Teal"></button>
+            <button type="button" class="sg-swatch" data-v="terracotta" data-sg-accent="terracotta" aria-label="Terracotta" title="Terracotta"></button>
+            <button type="button" class="sg-swatch" data-v="blue" data-sg-accent="blue" aria-label="Blue" title="Blue"></button>
+            <button type="button" class="sg-swatch" data-v="lavender" data-sg-accent="lavender" aria-label="Lavender" title="Lavender"></button>
           </div>
         </div>
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-droplet"></i></span>
-          <div class="set-text"><div class="sg-label">Accent colour</div><div class="sg-desc">Used for buttons, focus and highlights.</div></div>
-          <div class="set-choice swatches" id="accent" role="radiogroup" aria-label="Accent colour">
-            <button type="button" class="swatch" role="radio" data-v="terracotta"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl"><span class="for-ember">Terracotta</span><span class="for-stitch">Ink</span></span></button>
-            <button type="button" class="swatch" role="radio" data-v="blue"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl">Blue</span></button>
-            <button type="button" class="swatch" role="radio" data-v="lavender"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl">Lavender</span></button>
-            <button type="button" class="swatch" role="radio" data-v="teal"><span class="dot"><i class="fa-solid fa-check"></i></span><span class="tl">Teal</span></button>
-          </div>
-        </div>
-        <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Mode</div><div class="sg-desc">Follow your system, or choose light or dark.</div></div>
-          <div class="set-choice tiles" id="theme" role="radiogroup" aria-label="Mode">
-            <button type="button" class="tile" role="radio" data-v="auto"><span class="mock m-auto"><span class="lt"><i></i><i></i></span><span class="dk"><i></i><i></i></span></span><span class="tl">Auto</span></button>
-            <button type="button" class="tile" role="radio" data-v="light"><span class="mock m-light"><i></i><i></i></span><span class="tl">Light</span></button>
-            <button type="button" class="tile" role="radio" data-v="dark"><span class="mock m-dark"><i></i><i></i></span><span class="tl">Dark</span></button>
-          </div>
+          <div class="sg-glide set-ctl" id="theme" role="group" aria-label="Mode"><button type="button" data-v="auto"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> Auto</button><button type="button" data-v="light"><i class="fa-solid fa-sun" aria-hidden="true"></i> Light</button><button type="button" data-v="dark"><i class="fa-solid fa-moon" aria-hidden="true"></i> Dark</button></div>
         </div>
-        <div class="sg-row set-row is-stack sg-bg-only">
-          <div class="set-top">
-            <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-border-all"></i></span>
-            <div class="set-text"><div class="sg-label" id="bg-label">Background pattern</div><div class="sg-desc">Drawn behind the panels on every screen. Stitch only.</div></div>
-          </div>
-          <div class="sg-tiles" id="bg" role="group" aria-labelledby="bg-label">
-            <button type="button" class="sg-tile" data-v="dots"><span class="sg-tile-pv" data-bg="dots" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Dots</span></button>
-            <button type="button" class="sg-tile" data-v="grid"><span class="sg-tile-pv" data-bg="grid" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Grid</span></button>
-            <button type="button" class="sg-tile" data-v="rects"><span class="sg-tile-pv" data-bg="rects" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Rectangles</span></button>
-            <button type="button" class="sg-tile" data-v="cubes"><span class="sg-tile-pv" data-bg="cubes" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Cubes</span></button>
-            <button type="button" class="sg-tile" data-v="hex"><span class="sg-tile-pv" data-bg="hex" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Hexagons</span></button>
-            <button type="button" class="sg-tile" data-v="crosses"><span class="sg-tile-pv" data-bg="crosses" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Crosses</span></button>
-            <button type="button" class="sg-tile" data-v="lines"><span class="sg-tile-pv" data-bg="lines" aria-hidden="true"></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>Diagonal</span></button>
-            <button type="button" class="sg-tile" data-v="none"><span class="sg-tile-pv" data-bg="none" aria-hidden="true"><i class="fa-solid fa-ban"></i></span><i class="sg-tile-on fa-solid fa-check" aria-hidden="true"></i><span>None</span></button>
-          </div>
-        </div>
-        <div class="sg-row set-row sg-bg-only">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-maximize"></i></span>
-          <div class="set-text"><label class="sg-label" for="bgSize">Pattern size</label><div class="sg-desc">The width of one pattern cell.</div></div>
-          <span class="sg-slider set-ctl"><input type="range" id="bgSize" min="12" max="64" step="2" value="24"><output class="sg-mono" id="bgSizeOut" for="bgSize">24 px</output></span>
-        </div>
-        <div class="sg-row set-row sg-bg-only">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
-          <div class="set-text"><div class="sg-label">Pattern strength</div><div class="sg-desc">How visible the pattern is. Soft keeps text easiest to read.</div></div>
-          <div class="sg-glide set-ctl" id="bgStrength" role="group" aria-label="Pattern strength"><button type="button" data-v="soft">Soft</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="bold">Bold</button></div>
-        </div>
-        <div class="sg-row set-row sg-bg-only">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
-          <div class="set-text"><div class="sg-label">Cursor spotlight</div><div class="sg-desc">Reveal a darker pattern around the pointer.</div></div>
-          <label class="set-ctl"><span class="set-state" data-for="bgSpot">On</span><span class="sg-switch"><input type="checkbox" role="switch" id="bgSpot" aria-label="Cursor spotlight"><i></i></span></label>
+        <div class="sg-row set-row">
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+          <div class="set-text"><div class="sg-label">Animation</div><div class="sg-desc">Full has springy motion. Calm removes the bounce and shake.</div></div>
+          <div class="sg-glide set-ctl" id="motion" role="group" aria-label="Animation"><button type="button" data-v="full">Full</button><button type="button" data-v="calm">Calm</button></div>
         </div>
         </div>
       </section>
@@ -181,7 +148,7 @@
         <div class="set-gh"><h3 id="sg-pronunciation">Pronunciation</h3><p>Text-to-speech for English words.</p></div>
         <div class="sg-group">
         <div class="sg-row set-row">
-          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
+          <span class="sg-icon-chip" aria-hidden="true"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
           <div class="set-text"><div class="sg-label">Speech speed</div><div class="sg-desc">How fast English words are read aloud.</div></div>
           <div class="set-ctl rate-ctl">
             <button type="button" class="sg-btn sm" id="rateTest" aria-label="Hear a sample at this speed"><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Hear sample</button>
@@ -200,15 +167,15 @@
 </main>
 <div class="gbulk sg-glass" id="gBulkBar" role="region" aria-label="Selected terms" inert>
   <span class="gbulk-n"><b class="sg-mono" id="gBulkN">0</b> selected</span>
-  <button id="gBulk" class="sg-btn sm" type="button"></button>
+  <button id="gBulk" class="sg-btn sm" type="button"><i class="fa-solid fa-trash fa-fw" aria-hidden="true"></i>Delete</button>
   <button id="gBulkClear" class="sg-btn ghost sm" type="button">Clear</button>
 </div>
 <div id="overlay"></div>
-<script src="../../design-system/ember-glass.js"></script>
+<script src="../../soft-glass/soft-glass.js"></script>
+<script src="../../design-system/glide.js"></script>
 <script src="../../ui/kh-ui.js"></script>
 <script src="../../core/shared.js"></script>
 <script src="../../design-system/appearance.js"></script>
-<script src="../../design-system/spotlight.js"></script>
 <script src="../../core/settings.js"></script>
 <script src="../../core/glossary-file.js"></script>
 <script src="../../data/glossary.js"></script>

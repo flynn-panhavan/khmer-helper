@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings</title>
+<!-- keep this first: applies the saved appearance before the page paints -->
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<div class="sg-app">
+  <nav class="sg-side" aria-label="Main" data-sg-nav>
+    <a class="sg-brand" href="starter.html"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</a>
+    <a class="sg-nav-b" href="starter.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="sg-nav-b" href="#"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore</span></a>
+    <a class="sg-nav-b" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    <a class="sg-nav-b" href="starter-settings.html" aria-current="page"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+    <a class="sg-side-foot" href="starter-profile.html" aria-label="Open your profile"><span class="sg-avatar sm" aria-hidden="true">AL</span><span class="sg-user-t"><strong>Alex Lee</strong><small>alex@example.com</small></span></a>
+  </nav>
+
+  <div class="sg-main">
+    <header class="sg-bar sg-glass sg-top">
+      <span class="sg-top-title">Settings</span>
+      <span><span class="sg-pop"><button type="button" data-sg-menu="user-menu" aria-expanded="false" aria-label="Account menu"><span class="sg-avatar sm" aria-hidden="true">AL</span></button><div class="sg-menu sg-glass" id="user-menu" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-menu-item" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><div class="sg-menu-sep"></div><button type="button" class="sg-menu-item danger" data-sg-confirm="You will need to sign in again." data-sg-title="Sign out?" data-sg-tone="warn" data-sg-confirm-label="Sign out" data-sg-toast="Signed out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></div></span> <button class="sg-icon-btn" type="button" data-sg-theme-toggle aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button></span>
+    </header>
+
+    <main class="sg-page">
+      <div class="sg-stack sg-stagger">
+        <div class="sg-page-head" style="--n:0">
+          <div>
+            <h1 class="sg-h1">Settings</h1>
+            <p class="sg-sub">Control how the app looks, keep your account secure and manage your data. Your name and photo are on the <a class="sg-link" href="starter-profile.html">Profile</a> page.</p>
+          </div>
+        </div>
+
+        <section class="sg-group is-caps" style="--n:1" aria-labelledby="appearance">
+          <header id="appearance"><i class="fa-solid fa-palette" aria-hidden="true"></i> Appearance</header>
+          <div class="sg-row">
+            <div><strong>Theme</strong><div class="sg-small">System follows your device.</div></div>
+            <div class="sg-seg" role="group" aria-label="Theme">
+              <button type="button" data-sg-theme="system"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> System</button>
+              <button type="button" data-sg-theme="light"><i class="fa-solid fa-sun" aria-hidden="true"></i> Light</button>
+              <button type="button" data-sg-theme="dark"><i class="fa-solid fa-moon" aria-hidden="true"></i> Dark</button>
+            </div>
+          </div>
+          <div class="sg-row">
+            <div><strong>Accent colour</strong><div class="sg-small">Used for buttons and highlights.</div></div>
+            <div class="sg-swatches" role="group" aria-label="Accent colour">
+              <button type="button" class="sg-swatch" data-sg-accent="teal" aria-label="Teal"></button>
+              <button type="button" class="sg-swatch" data-sg-accent="terracotta" aria-label="Terracotta"></button>
+              <button type="button" class="sg-swatch" data-sg-accent="blue" aria-label="Blue"></button>
+              <button type="button" class="sg-swatch" data-sg-accent="lavender" aria-label="Lavender"></button>
+            </div>
+          </div>
+          <div class="sg-row">
+            <div><strong>Motion</strong><div class="sg-small">Calm removes bounces and pulses.</div></div>
+            <div class="sg-seg" role="group" aria-label="Motion">
+              <button type="button" data-sg-motion="full">Full</button>
+              <button type="button" data-sg-motion="calm">Calm</button>
+            </div>
+          </div>
+          <div class="sg-row">
+            <div><strong>Khmer help</strong><div class="sg-small">Show Khmer text under English. <span class="sg-kh">បង្ហាញអក្សរខ្មែរ</span></div></div>
+            <label class="sg-switch"><input type="checkbox" data-sg-kh-toggle aria-label="Khmer help"><i></i></label>
+          </div>
+        </section>
+
+        <section class="sg-group is-caps" style="--n:2" aria-labelledby="lang">
+          <header id="lang"><i class="fa-solid fa-globe" aria-hidden="true"></i> Language</header>
+          <div class="sg-row">
+            <label for="ui-lang"><strong>Interface language</strong></label>
+            <div class="sg-select" style="width:min(240px,100%)">
+              <select id="ui-lang" name="ui-lang">
+                <option value="en" data-icon="globe" selected>English</option>
+                <option value="km" data-icon="globe" data-desc="ភាសាខ្មែរ">Khmer</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="sg-group is-caps" style="--n:3" aria-labelledby="security">
+          <header id="security"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Security</header>
+          <div class="sg-row">
+            <div><strong>Password</strong><div class="sg-small">We email you a link to choose a new one.</div></div>
+            <button class="sg-btn sm" type="button"
+              data-sg-confirm="We'll email you a reset link. You'll stay signed in on this device." data-sg-title="Reset your password?" data-sg-tone="warn"
+              data-sg-confirm-label="Send reset link" data-sg-toast-title="Reset link sent" data-sg-toast="Check your inbox to finish.">
+              <i class="fa-solid fa-key" aria-hidden="true"></i> Reset password</button>
+          </div>
+          <div class="sg-row">
+            <div><strong>Sign out</strong><div class="sg-small">Ends your session on this device. Your data stays in your account.</div></div>
+            <button class="sg-btn danger-ghost sm" type="button"
+              data-sg-confirm="You will need to sign in again to see your data." data-sg-title="Sign out?" data-sg-tone="warn"
+              data-sg-confirm-label="Sign out" data-sg-toast-title="Signed out" data-sg-toast="See you soon.">
+              <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button>
+          </div>
+        </section>
+
+        <section class="sg-group is-caps" style="--n:4" aria-labelledby="data">
+          <header id="data"><i class="fa-solid fa-database" aria-hidden="true"></i> Data and privacy</header>
+          <div class="sg-row">
+            <div><strong>Storage</strong><div class="sg-small">Saved to your account and synced across your devices.</div></div>
+            <span class="sg-badge ok">Synced</span>
+          </div>
+          <div class="sg-row">
+            <div><strong>Download a backup</strong><div class="sg-small">Save your data as a file you keep.</div></div>
+            <button class="sg-btn sm" type="button" data-sg-toast-title="Backup downloaded" data-sg-toast="Keep the file somewhere safe."><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button>
+          </div>
+        </section>
+
+        <section class="sg-group is-danger is-caps" style="--n:5" aria-labelledby="danger">
+          <header id="danger"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Danger zone</header>
+          <div class="sg-row">
+            <div><strong>Clear activity log</strong><div class="sg-small">Removes every entry from the log.</div></div>
+            <button class="sg-btn sm danger-outline" type="button" id="clear-log"
+              data-sg-confirm="Every entry in the activity log will be removed." data-sg-title="Clear the activity log?" data-sg-tone="danger"
+              data-sg-details="This can't be undone.|Exports you already saved are not affected." data-sg-confirm-label="Clear log"
+              data-sg-toast-title="Log cleared" data-sg-toast="All entries were removed.">
+              <i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear log</button>
+          </div>
+          <div class="sg-row">
+            <div><strong>Reset appearance</strong><div class="sg-small">Back to system theme, teal accent and full motion.</div></div>
+            <button class="sg-btn sm danger-outline" type="button" id="reset-look"
+              data-sg-confirm="Theme, accent colour, motion and Khmer help return to their defaults." data-sg-title="Reset appearance?" data-sg-tone="warn"
+              data-sg-confirm-label="Reset" data-sg-toast-title="Appearance reset" data-sg-toast="Defaults restored.">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+          </div>
+          <div class="sg-row">
+            <div><strong>Delete account</strong><div class="sg-small">Permanently removes your account and data.</div></div>
+            <button class="sg-btn sm danger-outline" type="button" id="delete-account">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete account</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+/* demo wiring: the confirm dialogs and toasts above are declarative (data-sg-*); these two use the script API */
+document.getElementById("reset-look").addEventListener("click", function () { SGS.appearance.reset(); }); // runs only after OK
+document.getElementById("ui-lang").addEventListener("change", function (e) {
+  SGS.toast({ type: "info", title: "Language changed", message: "Interface language is now " + e.target.options[e.target.selectedIndex].text + ".", key: "lang" });
+});
+document.getElementById("delete-account").addEventListener("click", function (e) {
+  SGS.act({
+    button: e.currentTarget,
+    confirm: { title: "Delete your account?", message: "Your profile, progress and settings will be erased for good.", tone: "danger",
+      details: ["This can't be undone.", "You will be signed out everywhere."], typeToConfirm: "DELETE", confirmText: "Delete account" },
+    run: function () { return new Promise(function (ok) { setTimeout(ok, 900); }); }, // replace with your real request
+    success: { title: "Account deleted", message: "Your data has been removed." },
+    error: function (err) { return { title: "Couldn't delete the account", message: err.message }; },
+    cancelled: "Nothing was deleted."
+  });
+});
+</script>
+</body>
+</html>

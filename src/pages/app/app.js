@@ -17,8 +17,8 @@ function icon(name, extra) {
 function currentView() { return location.hash === '#settings' ? 'settings' : 'glossary'; }
 
 /* ---------- settings (full page) ---------- */
-const LOOK_KEYS = SGAppearance.KEYS;   // skin, accent, theme, bg, bgSize, bgStrength, bgSpot
-const DEFAULTS = Object.assign({ autoOpen: true, mode: 'panel', onPage: 'icon', lang: 'both', showExample: true, showCtx: true, textSize: 'normal', rate: '0.85' }, SGAppearance.DEFAULTS);
+const LOOK_KEYS = SGAppearance.KEYS;   // accent, theme, motion
+const DEFAULTS = Object.assign({ autoOpen: true, pdfAuto: false, mode: 'panel', onPage: 'icon', lang: 'both', showExample: true, showCtx: true, textSize: 'normal', rate: '0.85' }, SGAppearance.DEFAULTS);
 let settingsReady = false, silent = true, savedTimer = 0;
 const live = { lang: 'both', showExample: true, showCtx: true };   // values the preview draws with
 const ctl = {};            // setting key -> function that moves its control without saving
@@ -38,8 +38,7 @@ function bindGlide(id, key, value) {
   ctl[key] = (v) => { const t = buttons.find((b) => b.dataset.v === String(v)); if (t) t.click(); };
   ctl[key](value);
 }
-/* tiles / swatches: a group of buttons, one per value. Buttons with role="radio" use aria-checked and a roving tabindex;
-   plain buttons (the background pattern tiles) use aria-pressed, as in the design system. */
+/* swatches: a group of buttons, one per value. They use aria-pressed, as in the kit (soft-glass.js also sets it from [data-sg-accent]). */
 function bindChoice(id, key, value) {
   const root = $('#' + id);
   const btns = [...root.querySelectorAll('button')];
@@ -74,16 +73,6 @@ function bindSwitch(id, key, value, text) {          // text: ['on', 'off'] when
   box.onchange = () => { paint(); if (!silent) { chrome.storage.local.set({ [key]: text ? text[box.checked ? 0 : 1] : box.checked }); saved(); } };
   ctl[key] = (v) => { box.checked = isOn(v); paint(); };
 }
-/* range input with a live value: the page follows the thumb at once, the value is saved when it is released */
-function bindSlider(id, key, value) {
-  const inp = $('#' + id), out = $('#' + id + 'Out');
-  const show = () => { out.textContent = inp.value + ' px'; };
-  inp.addEventListener('input', () => { show(); document.documentElement.style.setProperty('--dot-size', inp.value + 'px'); });
-  inp.addEventListener('change', () => { if (!silent) { chrome.storage.local.set({ [key]: Number(inp.value) }); saved(); } });
-  ctl[key] = (v) => { inp.value = v; show(); document.documentElement.style.setProperty('--dot-size', inp.value + 'px'); };
-  ctl[key](value);
-}
-
 /* the preview is a miniature of the real side panel, drawn with the real result layout (render.js) */
 function drawPreview() {
   const box = $('#previewBox');
@@ -100,7 +89,7 @@ function drawPreview() {
 
   const search = el('div', 'pvf-search');
   const field = el('div', 'sg-input pvf-input'); field.append(icon('magnifying-glass'), el('span', null, 'Type an English word or phrase'));
-  search.append(field, el('span', 'sg-btn primary pvf-look', 'Look up'));
+  search.append(field, el('span', 'sg-btn pvf-look', 'Look up'));
 
   const body = el('div', 'pvf-body');
   const card = el('div', 'sg-card pvf-card');
@@ -133,6 +122,7 @@ async function initSettings() {
   const set = Object.assign({}, DEFAULTS, await chrome.storage.local.get(Object.keys(DEFAULTS)));
   Object.assign(set, SGAppearance.normalize(set));   // an old or edited value never reaches a control
   bindSwitch('autoOpen', 'autoOpen', set.autoOpen);
+  bindSwitch('pdfAuto', 'pdfAuto', set.pdfAuto);
   bindSwitch('showExample', 'showExample', set.showExample);
   bindSwitch('showCtx', 'showCtx', set.showCtx);
   bindGlide('mode', 'mode', set.mode);
@@ -155,13 +145,10 @@ async function initSettings() {
   bindGlide('lang', 'lang', set.lang);
   bindGlide('textSize', 'textSize', set.textSize);
   $('#textSize').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'normal') delete document.documentElement.dataset.textSize; else document.documentElement.dataset.textSize = b.dataset.v; });   // the preview follows at once
-  bindChoice('skin', 'skin', set.skin);
   bindChoice('accent', 'accent', set.accent);
-  bindChoice('theme', 'theme', set.theme);
-  bindChoice('bg', 'bg', set.bg);
-  bindSlider('bgSize', 'bgSize', set.bgSize);
-  bindGlide('bgStrength', 'bgStrength', set.bgStrength);
-  bindSwitch('bgSpot', 'bgSpot', set.bgSpot, ['on', 'off']);
+  bindGlide('theme', 'theme', set.theme);
+  bindGlide('motion', 'motion', set.motion);
+  chrome.storage.local.remove(['skin', 'bg', 'bgSize', 'bgStrength', 'bgSpot']);   // look settings of the old Ember / Stitch styles
   bindGlide('rate', 'rate', set.rate);
   $('#rate').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) window.KH_RATE = Number(b.dataset.v) || 0.85; });
   $('#rateTest').onclick = (e) => { KUI.speak(e.currentTarget, 'Welcome to Khmer Helper. Select any word to see its meaning.'); };

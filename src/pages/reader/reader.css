@@ -1,0 +1,46 @@
+/* Khmer Helper PDF reader: layout only. Colours, type, shadows come from soft-glass.css tokens. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;font-size:14px;line-height:1.5;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.title{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:4px}
+.pgbox{display:flex;align-items:center;gap:6px;margin-right:6px}
+.pgbox input{width:58px;height:34px;padding:0 8px;text-align:center}
+.pgcount{color:var(--muted);font-size:12px;white-space:nowrap}
+.zoomval{min-width:54px;height:34px;border:0;border-radius:var(--radius-xs);background:transparent;color:var(--text);font:700 12px var(--font);cursor:pointer}
+.zoomval:hover{background:var(--accent-soft);color:var(--accent-text)}
+.findbar{display:flex;align-items:center;gap:6px;padding:8px 14px}
+.findbar[hidden]{display:none}
+.findinfo{font-size:12px;color:var(--muted);white-space:nowrap}
+#viewer{flex:1;min-height:0;overflow:auto;position:relative;outline:0;background:var(--bg)}
+.start{min-height:100%;display:grid;place-items:center;padding:24px}
+.startcard{max-width:520px;width:100%;text-align:center;padding:32px 24px}
+.startcard h2{margin:12px 0 6px;font-size:18px}
+.startcard p{margin:0 0 14px;color:var(--text-2)}
+.startcard .or{margin:16px 0 8px;font-size:12px;color:var(--muted)}
+.startbtns{display:flex;justify-content:center;gap:8px}
+.urlform{display:flex;gap:8px}
+.startmsg{margin-top:12px;padding:10px 12px;border-radius:var(--radius-xs);background:var(--danger-soft,rgba(200,60,40,.1));color:var(--danger);text-align:left;font-size:13px}
+.startmsg[hidden]{display:none}
+.startcard.over{outline:2px dashed var(--accent);outline-offset:-8px}
+.pages{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0 48px;min-width:max-content}
+.pages[hidden],.start[hidden]{display:none}
+.page{position:relative;background:#fff;box-shadow:var(--shadow-lg);flex:none;overflow:hidden}
+.page canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.page .textLayer{opacity:1}
+.page .textLayer :is(span,br){cursor:text}
+.page .textLayer ::selection{background:rgba(0,110,255,.28)}
+.page .textLayer .hit{background:rgba(255,213,0,.45);color:transparent;border-radius:2px}
+.page .textLayer .hit.cur{background:rgba(255,140,0,.6)}
+.page .ph-msg{position:absolute;inset:0;display:grid;place-items:center;color:#9aa;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:var(--radius-xs);background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow-lg);font-size:13px}
+.toast[hidden]{display:none}
+@media (max-width:640px){.tools #findBtn,.pgcount{display:none}}
+
+/* OCR (scanned pages) */
+.ocrbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:49;padding:8px 14px;border-radius:var(--radius-xs);font-size:12.5px;box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px)}
+.ocrbar[hidden]{display:none}
+.page .ocrLayer{position:absolute;inset:0;line-height:1;overflow:hidden}
+.page .ocrLayer span{position:absolute;white-space:pre;color:transparent;transform-origin:0 0;cursor:text}
+.page .ocrLayer ::selection{background:rgba(0,110,255,.28)}
+.page .ocrLayer{z-index:3}

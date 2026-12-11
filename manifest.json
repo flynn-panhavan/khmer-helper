@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Khmer Helper",
-  "version": "1.12.0",
+  "version": "1.14.1",
   "description": "Select any English word on a course page and see the Khmer translation, meaning and tech glossary instantly in a side panel.",
   "permissions": [
     "storage",
@@ -11,7 +11,8 @@
   "host_permissions": [
     "https://translate.googleapis.com/*",
     "https://api.mymemory.translated.net/*",
-    "https://api.dictionaryapi.dev/*"
+    "https://api.dictionaryapi.dev/*",
+    "<all_urls>"
   ],
   "background": {
     "service_worker": "src/background/background.js"
@@ -35,7 +36,7 @@
         "<all_urls>"
       ],
       "js": [
-        "src/design-system/ember-glass-shadow.js",
+        "src/design-system/soft-glass.shadow.js",
         "src/design-system/appearance.js",
         "src/ui/render.js",
         "src/content/content.js"
@@ -54,12 +55,17 @@
     {
       "resources": [
         "src/fonts/fonts.css",
-        "src/fonts/*.woff2"
+        "src/fonts/card-fonts.css",
+        "src/fonts/*.woff2",
+        "src/soft-glass/fonts/*.woff2"
       ],
       "matches": [
         "<all_urls>"
       ],
       "use_dynamic_url": true
     }
-  ]
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
 }

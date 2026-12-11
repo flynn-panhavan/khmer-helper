@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in</title>
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<!-- Sign-in screen: gradient brand panel (hidden on phones) + form card. For a landing page, use .sg-land-hero (see THEME.md). -->
+<div class="sg-auth">
+  <section class="sg-brand-panel" aria-label="About the app">
+    <span class="sg-orb o1" aria-hidden="true"></span><span class="sg-orb o2" aria-hidden="true"></span>
+    <div class="sg-brand-name"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</div>
+    <div class="sg-pitch">
+      <h2>Speak with confidence.</h2>
+      <p>Short, clear lessons that fit your day.</p>
+      <ul>
+        <li><i class="fa-solid fa-book-open" aria-hidden="true"></i> Short lessons with practice</li>
+        <li><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Sound on every word</li>
+        <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Progress saved on every device</li>
+      </ul>
+    </div>
+    <div class="sg-float-card sg-float" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;align-items:center;gap:12px"><span class="sg-icon-chip"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><small>Today's lesson</small><b>Greetings and introductions</b></div></div>
+      <div class="sg-meter" style="--value:67%"><span></span></div>
+    </div>
+  </section>
+
+  <main class="sg-auth-main">
+    <div class="sg-auth-wrap">
+<div class="sg-tabs" data-i="0" role="tablist">
+<button type="button" role="tab" id="au-in" aria-selected="true">Sign in</button>
+<button type="button" role="tab" id="au-up" aria-selected="false">Create account</button>
+</div>
+<form class="sg-auth-card" id="au-form" novalidate>
+<h1 class="sg-h1 sm" id="au-title">Welcome back</h1>
+<div class="sg-field" id="w-nm" hidden><label class="sg-label" for="nm">Full name</label><input id="nm" class="sg-input" type="text" autocomplete="name" aria-describedby="e-nm"><div class="sg-field-msg bad" id="e-nm" hidden></div></div>
+<div class="sg-field" id="w-em"><label class="sg-label" for="em">Email</label><input id="em" class="sg-input" type="email" autocomplete="email" aria-describedby="e-em"><div class="sg-field-msg bad" id="e-em" hidden></div></div>
+<div class="sg-field" id="w-pw"><label class="sg-label" for="pw">Password</label><input id="pw" class="sg-input" type="password" autocomplete="current-password" aria-describedby="e-pw"><div class="sg-field-msg bad" id="e-pw" hidden></div></div>
+<div class="sg-field" id="w-pw2" hidden><label class="sg-label" for="pw2">Confirm password</label><input id="pw2" class="sg-input" type="password" autocomplete="new-password" aria-describedby="e-pw2"><div class="sg-field-msg bad" id="e-pw2" hidden></div></div>
+<label class="sg-small"><input type="checkbox" id="au-show"> Show password</label>
+<button type="button" class="sg-btn ghost sm" id="au-forgot">Forgot password?</button>
+<button class="sg-btn primary lg block" type="submit" id="au-submit">Sign in</button>
+<div class="sg-or">or</div>
+<a class="sg-btn lg block" href="starter.html">Continue as guest</a>
+</form>
+</div>
+  </main>
+</div>
+<script>
+/* demo only: replace the success messages with your own sign-in and sign-up requests */
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = function (id) { return document.getElementById(id); }, up = false;
+  function error(id, text) { var e = $("e-" + id); e.textContent = text; e.hidden = !text; $(id).classList.toggle("is-bad", !!text); $(id).setAttribute("aria-invalid", String(!!text)); }
+  function mode(next) {
+    up = next;
+    $("w-nm").hidden = $("w-pw2").hidden = !up; $("au-forgot").hidden = up;
+    $("au-title").textContent = up ? "Create your account" : "Welcome back";
+    $("au-submit").textContent = up ? "Create account" : "Sign in";
+    $("pw").autocomplete = up ? "new-password" : "current-password";
+    ["nm", "em", "pw", "pw2"].forEach(function (id) { error(id, ""); });
+    [["au-in", !up], ["au-up", up]].forEach(function (t) { $(t[0]).setAttribute("aria-pressed", String(t[1])); $(t[0]).setAttribute("aria-selected", String(t[1])); });
+  }
+  $("au-in").addEventListener("click", function () { mode(false); });
+  $("au-up").addEventListener("click", function () { mode(true); });
+  $("au-show").addEventListener("change", function (e) { $("pw").type = $("pw2").type = e.target.checked ? "text" : "password"; });
+  $("au-forgot").addEventListener("click", function () {
+    if (!$("em").checkValidity() || !$("em").value) { error("em", "Enter your email first."); $("em").focus(); return; }
+    error("em", ""); SGS.toast({ type: "info", title: "Reset link sent", message: "Check your inbox." });
+  });
+  $("au-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var checks = {
+      nm: up && !$("nm").value.trim() ? "Enter your name." : "",
+      em: !$("em").value || !$("em").checkValidity() ? "Enter a valid email." : "",
+      pw: !$("pw").value ? "Enter your password." : up && $("pw").value.length < 8 ? "Use at least 8 characters." : "",
+      pw2: up && $("pw2").value !== $("pw").value ? "Passwords do not match." : ""
+    }, first = "";
+    Object.keys(checks).forEach(function (id) { error(id, checks[id]); if (checks[id] && !first) first = id; });
+    if (first) { $(first).focus(); return; }
+    SGS.toast({ type: "ok", title: up ? "Account created" : "Signed in" });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Members</title>
+<!-- keep this first: applies the saved appearance before the page paints -->
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<div class="sg-app">
+  <nav class="sg-side" aria-label="Main" data-sg-nav>
+    <a class="sg-brand" href="starter.html"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</a>
+    <a class="sg-nav-b" href="starter.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="sg-nav-b" href="#"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore</span></a>
+    <a class="sg-nav-b" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    <a class="sg-nav-b" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+    <a class="sg-side-foot" href="starter-profile.html" aria-label="Open your profile"><span class="sg-avatar sm" aria-hidden="true">AL</span><span class="sg-user-t"><strong>Alex Lee</strong><small>alex@example.com</small></span></a>
+  </nav>
+
+  <div class="sg-main">
+    <header class="sg-bar sg-glass sg-top">
+      <span class="sg-top-title">Members</span>
+      <span><span class="sg-pop"><button type="button" data-sg-menu="user-menu" aria-expanded="false" aria-label="Account menu"><span class="sg-avatar sm" aria-hidden="true">AL</span></button><div class="sg-menu sg-glass" id="user-menu" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-menu-item" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><div class="sg-menu-sep"></div><button type="button" class="sg-menu-item danger" data-sg-confirm="You will need to sign in again." data-sg-title="Sign out?" data-sg-tone="warn" data-sg-confirm-label="Sign out" data-sg-toast="Signed out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></div></span> <button class="sg-icon-btn" type="button" data-sg-theme-toggle aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button></span>
+    </header>
+
+    <main class="sg-page">
+<div class="sg-stack">
+<div class="sg-page-head"><div class="sg-page-title"><h1 class="sg-h1">Members</h1></div></div>
+<div class="sg-toolbar">
+<input class="sg-input grow" type="search" id="q" placeholder="Search by name" aria-label="Search by name">
+<div class="sg-select" style="width:180px"><select class="sg-input" id="st" aria-label="Filter by status"><option value="all">All statuses</option><option>Active</option><option>Pending</option><option>Closed</option></select></div>
+</div>
+<div class="sg-table-wrap" id="wrap"><table class="sg-table"><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="num">Items</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="sg-empty" id="empty" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b>No results</b><span>Try another word or status.</span><button type="button" class="sg-btn sm" id="clear">Clear filters</button></div>
+<div class="sg-toolbar"><span class="sg-toolbar-count" id="count" role="status"></span><nav class="sg-pager" id="pager" aria-label="Pages"></nav></div>
+</div>
+</main>
+  </div>
+</div>
+<script>
+/* demo data: replace "data" with your own rows */
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = function (id) { return document.getElementById(id); }, page = 1, size = 5;
+  var names = ["Alex", "Bora", "Chan", "Dara", "Elena", "Femi", "Gita", "Hana", "Ivan", "Jing", "Kosal", "Lina", "Mony"], states = ["Active", "Pending", "Closed"], tone = { Active: "ok", Pending: "warn", Closed: "" };
+  var data = names.map(function (n, i) { return { name: n, status: states[i % 3], items: (i * 7) % 23 + 1 }; });
+  function cell(row, text, cls) { var td = row.insertCell(); if (cls) td.className = cls; td.textContent = text; return td; }
+  function draw() {
+    var q = $("q").value.trim().toLowerCase(), st = $("st").value;
+    var found = data.filter(function (d) { return d.name.toLowerCase().indexOf(q) > -1 && (st === "all" || d.status === st); });
+    var pages = Math.max(1, Math.ceil(found.length / size)); page = Math.min(page, pages);
+    var from = (page - 1) * size, shown = found.slice(from, from + size);
+    $("rows").textContent = "";
+    shown.forEach(function (d) {
+      var tr = $("rows").insertRow(); cell(tr, d.name);
+      var badge = document.createElement("span"); badge.className = "sg-badge " + tone[d.status]; badge.textContent = d.status; cell(tr, "").appendChild(badge);
+      cell(tr, d.items, "num");
+    });
+    $("wrap").hidden = !found.length; $("empty").hidden = !!found.length;
+    $("count").textContent = found.length ? (from + 1) + "–" + (from + shown.length) + " of " + found.length : "0 results";
+    $("pager").textContent = "";
+    for (var i = 1; i <= pages && found.length; i++) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = i; b.dataset.page = i; b.setAttribute("aria-label", "Page " + i);
+      if (i === page) b.setAttribute("aria-current", "page"); $("pager").appendChild(b);
+    }
+  }
+  $("q").addEventListener("input", function () { page = 1; draw(); });
+  $("st").addEventListener("change", function () { page = 1; draw(); });
+  $("pager").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; page = +b.dataset.page; draw(); $("pager").querySelector('[aria-current]').focus(); });
+  $("clear").addEventListener("click", function () { $("q").value = ""; $("st").value = "all"; page = 1; draw(); $("q").focus(); });
+  draw();
+});
+</script>
+</body>
+</html>

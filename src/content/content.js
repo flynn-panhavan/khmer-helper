@@ -6,15 +6,11 @@
   if (window.__khmerHelperLoaded) return;
   window.__khmerHelperLoaded = true;
 
-  /* Ember Glass tokens + components come from ember-glass-shadow.js (a shadow root does not inherit
-     class styles). Only the layout of this card and the Font Awesome glyphs are defined here. */
+  /* Soft Glass tokens + components come from soft-glass.shadow.js (a shadow root does not inherit
+     class styles). Only the layout of this card is defined here. Icons are inline SVG (KHR.icon). */
   const LOCAL = `
   :host{all:initial;--font:"Plus Jakarta Sans","Kantumruy Pro","Noto Sans Khmer","Khmer UI","Leelawadee UI","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   .bubble,.card{font-family:var(--font)}
-  .fa-solid{font-family:"Font Awesome 7 Free";font-weight:900;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
-  .fa-fw{width:1.25em;text-align:center}
-  .fa-volume-high::before{content:"\\f028"}.fa-xmark::before{content:"\\f00d"}
-  .fa-circle-exclamation::before{content:"\\f06a"}
   .bubble{position:fixed;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:var(--radius-xs);
     background:var(--logo-gradient);color:var(--on-accent);font:800 13px var(--font);cursor:pointer;user-select:none;
     box-shadow:var(--shadow-lg);animation:sg-enter var(--t-enter) var(--ease);transition:transform .15s}
@@ -27,18 +23,21 @@
   .ph-pos{font-family:var(--font);font-style:italic;font-size:12px}
   .err{margin-top:10px;display:flex;gap:6px;align-items:center;color:var(--danger)}
   .load{margin-top:12px;color:var(--muted)}`;
-  const CSS = (window.__EMBER_GLASS_CSS || '') + LOCAL + KHR.css;
+  const CSS = (window.__SOFT_GLASS_CSS || '') + LOCAL + KHR.css;
 
-  /* The UI fonts and icons are bundled in src/fonts. The @font-face rules must be declared in the page
-     itself (not in the shadow root), so a stylesheet from the extension is linked into the page once. */
+  /* The UI fonts are bundled in the extension (src/fonts, src/soft-glass/fonts). The @font-face rules must be declared in
+     the page itself (not in the shadow root), so two stylesheets from the extension are linked into the page once:
+     fonts.css (Khmer) and card-fonts.css (Plus Jakarta Sans, JetBrains Mono, Noto Sans Khmer). */
   function loadFonts() {
     if (document.getElementById('khmer-helper-fonts')) return;
     try {
-      const l = document.createElement('link');
-      l.id = 'khmer-helper-fonts';
-      l.rel = 'stylesheet';
-      l.href = chrome.runtime.getURL('src/fonts/fonts.css');
-      (document.head || document.documentElement).append(l);
+      ['fonts', 'card-fonts'].forEach((name) => {
+        const l = document.createElement('link');
+        if (name === 'fonts') l.id = 'khmer-helper-fonts';
+        l.rel = 'stylesheet';
+        l.href = chrome.runtime.getURL('src/fonts/' + name + '.css');
+        (document.head || document.documentElement).append(l);
+      });
     } catch (e) {}
   }
 
@@ -52,7 +51,7 @@
     showCtx = look.showCtx !== false;
     if (!host) return;
     if (look.textSize && look.textSize !== 'normal') host.dataset.textSize = look.textSize; else delete host.dataset.textSize;
-    SGAppearance.apply(host, look);   // skin, accent, theme (the card has no canvas, so the pattern settings do nothing here)
+    SGAppearance.apply(host, look);   // accent, mode, motion
     /* The host has an inline all:initial, which resets color-scheme and beats any :host rule, so light-dark() would always
        pick light. Set it inline too: the chosen mode, or both (follow the website's system setting) for Auto. */
     host.style.colorScheme = look.theme === 'dark' ? 'dark' : look.theme === 'light' ? 'light' : 'light dark';

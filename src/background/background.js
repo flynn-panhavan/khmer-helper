@@ -269,6 +269,19 @@ function makeMenu() {
       title: 'Translate "%s" with Khmer Helper',
       contexts: ['selection']
     });
+    // PDFs: Chrome's viewer gives extensions no selection, so offer our own reader
+    chrome.contextMenus.create({
+      id: 'khmer-helper-pdf-link',
+      title: 'Open this PDF in Khmer Helper reader',
+      contexts: ['link'],
+      targetUrlPatterns: ['*://*/*.pdf', '*://*/*.pdf?*', '*://*/*.pdf#*', 'file:///*.pdf']
+    });
+    chrome.contextMenus.create({
+      id: 'khmer-helper-pdf-page',
+      title: 'Open this PDF in Khmer Helper reader',
+      contexts: ['page'],
+      documentUrlPatterns: ['*://*/*.pdf', '*://*/*.pdf?*', '*://*/*.pdf#*', 'file:///*.pdf']
+    });
   });
 }
 let modeCache = 'panel';
@@ -276,6 +289,8 @@ chrome.storage.local.get('mode').then((r) => { modeCache = r.mode || 'panel'; })
 chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.mode) modeCache = ch.mode.newValue || 'panel'; });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === 'khmer-helper-pdf-link' && info.linkUrl) { chrome.tabs.create({ url: LH.readerUrl(info.linkUrl) }); return; }
+  if (info.menuItemId === 'khmer-helper-pdf-page' && tab) { chrome.tabs.update(tab.id, { url: LH.readerUrl(info.pageUrl || tab.url) }); return; }
   if (info.menuItemId !== 'khmer-helper-translate' || !tab) return;
   if (modeCache === 'panel') {
     handleSelected({ text: String(info.selectionText || '').trim(), autoOpen: true, url: info.pageUrl || '', course: tab.title || '' }, { tab });
@@ -284,6 +299,15 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   chrome.tabs.sendMessage(tab.id, { type: 'showFromMenu', text: info.selectionText || '' },
     typeof info.frameId === 'number' ? { frameId: info.frameId } : undefined,
     () => void chrome.runtime.lastError);
+});
+
+/* optional: open every link that ends in .pdf in the reader at once (Settings -> PDF files) */
+let pdfAuto = false;
+chrome.storage.local.get('pdfAuto').then((r) => { pdfAuto = !!r.pdfAuto; });
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.pdfAuto) pdfAuto = !!ch.pdfAuto.newValue; });
+chrome.tabs.onUpdated.addListener((id, change, tab) => {
+  if (!pdfAuto || !change.url) return;
+  if (LH.isPdfUrl(change.url)) chrome.tabs.update(id, { url: LH.readerUrl(change.url) });
 });
 
 function init() {

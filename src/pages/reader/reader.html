@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="../../design-system/early.js"></script><title>Khmer Helper PDF reader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../soft-glass/vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="../../soft-glass/vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../soft-glass/soft-glass.css">
+<link rel="stylesheet" href="../../design-system/bridge.css">
+<link rel="stylesheet" href="../../vendor/pdfjs/pdf_viewer.css">
+<link rel="stylesheet" href="reader.css">
+</head><body>
+<header class="sg-glass sg-bar" id="bar">
+  <span class="sg-logo" aria-hidden="true">Kh</span>
+  <h1 class="sg-h2 title" id="title">PDF reader</h1>
+  <div class="tools" id="tools" hidden>
+    <label class="pgbox"><span class="sr">Page</span><input class="sg-input" id="pageNo" type="number" min="1" value="1" inputmode="numeric"><span id="pageCount" class="pgcount">/ 1</span></label>
+    <button class="sg-icon-btn" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out (Ctrl -)"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></button>
+    <button class="zoomval" id="zoomVal" type="button" title="Fit to width" aria-label="Zoom level. Click to fit to width">100%</button>
+    <button class="sg-icon-btn" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in (Ctrl +)"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+    <button class="sg-icon-btn" id="findBtn" type="button" aria-label="Find in PDF" title="Find (Ctrl F)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+  </div>
+  <button class="sg-icon-btn" id="openFile" type="button" aria-label="Open another PDF" title="Open another PDF"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></button>
+  <button class="sg-icon-btn" id="panelBtn" type="button" aria-label="Open the translation panel" title="Open the translation panel"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</header>
+
+<form id="findBar" class="findbar sg-glass" hidden>
+  <label class="sg-field" style="flex:1"><span class="sr">Find in PDF</span>
+    <i class="sg-field-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input class="sg-input" id="findQ" type="text" placeholder="Find in this PDF" autocomplete="off"></label>
+  <span id="findInfo" class="findinfo" aria-live="polite"></span>
+  <button class="sg-icon-btn" id="findPrev" type="button" aria-label="Previous match"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+  <button class="sg-icon-btn" id="findNext" type="submit" aria-label="Next match"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+  <button class="sg-icon-btn" id="findClose" type="button" aria-label="Close find"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+</form>
+
+<main id="viewer" tabindex="-1">
+  <section id="start" class="start">
+    <div class="sg-card startcard" id="drop">
+      <span class="sg-icon-chip"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+      <h2>Open a PDF</h2>
+      <p>Select English text in the PDF and the Khmer meaning shows in the side panel.<br>ជ្រើសរើសអត្ថបទអង់គ្លេសក្នុង PDF ដើម្បីមើលអត្ថន័យជាភាសាខ្មែរ។</p>
+      <div class="startbtns">
+        <button class="sg-btn primary" id="chooseBtn" type="button"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose a PDF file</button>
+      </div>
+      <p class="or">or drop a file here, or paste a link</p>
+      <form id="urlForm" class="urlform">
+        <label class="sg-field" style="flex:1"><span class="sr">PDF link</span>
+          <i class="sg-field-icon fa-solid fa-link" aria-hidden="true"></i>
+          <input class="sg-input" id="urlQ" type="url" placeholder="https://example.com/lesson.pdf" autocomplete="off"></label>
+        <button class="sg-btn" type="submit">Open</button>
+      </form>
+      <div id="startMsg" class="startmsg" role="alert" hidden></div>
+    </div>
+  </section>
+  <div id="pages" class="pages" hidden></div>
+</main>
+<div id="ocrBar" class="ocrbar sg-glass" hidden role="status" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<input id="file" type="file" accept="application/pdf,.pdf" hidden>
+
+<script src="../../soft-glass/soft-glass.js"></script>
+<script src="../../design-system/appearance.js"></script>
+<script src="../../core/settings.js"></script>
+<script src="../../vendor/pdfjs/pdf.min.js"></script>
+<script src="../../vendor/tesseract/tesseract.min.js"></script>
+<script src="reader.js"></script>
+</body></html>

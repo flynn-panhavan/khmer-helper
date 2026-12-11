@@ -1,4 +1,4 @@
-/* Khmer Helper side panel: layout only. Colours, type, shadows come from ember-glass.css tokens. */
+/* Khmer Helper side panel: layout only. Colours, type, shadows come from soft-glass.css tokens. */
 body{min-height:100vh;display:flex;flex-direction:column;font-size:14px;line-height:1.5}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -46,3 +46,9 @@ main{padding:8px 14px 12px;flex:1}
 
 .kwords{margin-top:12px}.kwords .kcap{margin:0 0 6px}.kwords-row{display:flex;flex-wrap:wrap;gap:6px}
 .kwords .sg-chip{border:0;font:inherit;font-size:12px;cursor:pointer;transition:background .15s,color .15s}.kwords .sg-chip:hover{background:var(--accent-soft);color:var(--accent-text)}
+
+/* PDF tab notice */
+.pdfbar{margin:8px 14px 0;display:flex;flex-direction:column;gap:10px}
+.pdfbar[hidden]{display:none}
+.pdft{font-size:12.5px;color:var(--text-2)}
+.pdfopen{margin-top:14px}

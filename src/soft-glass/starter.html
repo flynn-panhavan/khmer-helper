@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App name</title>
+<!-- keep this first: applies the saved appearance before the page paints -->
+<script>try{var p=JSON.parse(localStorage.getItem("soft-glass.appearance"))||{},d=document.documentElement;if(p.theme==="light"||p.theme==="dark")d.dataset.theme=p.theme;if(p.accent)d.dataset.accent=p.accent;if(p.motion)d.dataset.motion=p.motion;if(p.kh===false)d.classList.add("hide-kh")}catch(e){}</script>
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+<link rel="stylesheet" href="soft-glass.css">
+<script src="soft-glass.js" defer></script>
+</head>
+<body>
+<div class="sg-app">
+  <!-- sidebar on desktop, bottom tab bar on phones -->
+  <nav class="sg-side" aria-label="Main" data-sg-nav>
+    <a class="sg-brand" href="#"><span class="sg-logo"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span> App name</a>
+    <a class="sg-nav-b" href="#" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a class="sg-nav-b" href="#"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore</span></a>
+    <a class="sg-nav-b" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    <a class="sg-nav-b" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+    <a class="sg-side-foot" href="starter-profile.html" aria-label="Open your profile"><span class="sg-avatar sm" aria-hidden="true">AL</span><span class="sg-user-t"><strong>Alex Lee</strong><small>alex@example.com</small></span></a>
+  </nav>
+
+  <div class="sg-main">
+    <header class="sg-bar sg-glass sg-top">
+      <span class="sg-top-title">Home</span>
+      <span>
+        <span class="sg-pop"><button type="button" data-sg-menu="user-menu" aria-expanded="false" aria-label="Account menu"><span class="sg-avatar sm" aria-hidden="true">AL</span></button><div class="sg-menu sg-glass" id="user-menu" hidden><a class="sg-menu-item" href="starter-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile</a><a class="sg-menu-item" href="starter-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a><div class="sg-menu-sep"></div><button type="button" class="sg-menu-item danger" data-sg-confirm="You will need to sign in again." data-sg-title="Sign out?" data-sg-tone="warn" data-sg-confirm-label="Sign out" data-sg-toast="Signed out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></div></span>
+        <button class="sg-icon-btn" type="button" data-sg-theme-toggle aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+      </span>
+    </header>
+
+    <main class="sg-page">
+      <div class="sg-stack sg-stagger">
+        <div class="sg-page-head" style="--n:0">
+          <div>
+            <span class="sg-eyebrow"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Level A1</span>
+            <h1 class="sg-h1">Welcome back</h1>
+            <p class="sg-sub">Ready for today's lesson? <span class="sg-kh">សូមស្វាគមន៍ត្រឡប់មកវិញ</span></p>
+          </div>
+          <a class="sg-btn primary" href="#"><i class="fa-solid fa-play" aria-hidden="true"></i> Start lesson</a>
+        </div>
+
+        <div class="sg-stats" style="--n:1">
+          <div class="sg-stat"><span class="sg-icon-chip"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+            <div class="sg-stat-body"><span class="sg-stat-label">Progress</span><span class="sg-stat-value">42%</span><span class="sg-stat-foot">13 of 30 pages</span></div>
+            <div class="sg-meter" style="--value:42%"><span></span></div></div>
+          <div class="sg-stat hot"><span class="sg-icon-chip"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+            <div class="sg-stat-body"><span class="sg-stat-label">Day streak</span><span class="sg-stat-value">5</span><span class="sg-stat-foot">Best: 9 days</span></div>
+            <div class="sg-meter" style="--value:55%"><span></span></div></div>
+          <div class="sg-stat"><span class="sg-icon-chip"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+            <div class="sg-stat-body"><span class="sg-stat-label">Finished</span><span class="sg-stat-value">3</span><span class="sg-stat-foot">of 12 units</span></div>
+            <div class="sg-meter" style="--value:25%"><span></span></div></div>
+        </div>
+
+        <div class="sg-grid main-side" style="--n:2">
+          <section class="sg-panel" aria-labelledby="cont">
+            <div class="sg-panel-head"><h2 id="cont">Continue learning</h2><a class="sg-link" href="#">All units <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>
+            <div class="sg-list">
+              <a class="sg-item cur" href="#"><span class="sg-item-n">4</span><span class="sg-item-body"><span class="sg-item-title">Greetings and introductions</span><span class="sg-item-sub">Page 13 of 30 · about 40 min left</span></span><span class="sg-badge accent">In progress</span></a>
+              <a class="sg-item done" href="#"><span class="sg-item-n"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span class="sg-item-body"><span class="sg-item-title">The alphabet</span><span class="sg-item-sub">Finished</span></span><span class="sg-badge ok">Done</span></a>
+            </div>
+          </section>
+
+          <aside class="sg-panel" aria-labelledby="goal">
+            <div class="sg-panel-head"><h2 id="goal">Daily goal</h2><span class="sg-icon-chip"><i class="fa-solid fa-clock" aria-hidden="true"></i></span></div>
+            <div class="sg-panel-body">
+              <div style="display:flex;align-items:center;gap:16px">
+                <div class="sg-ring" style="--sz:72px"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.9"/><circle class="v" cx="18" cy="18" r="15.9" pathLength="100" stroke-dasharray="40 100" transform="rotate(-90 18 18)"/></svg><b>40%</b></div>
+                <div><div class="sg-stat-value">6 <span class="sg-small">/ 15 min</span></div><span class="sg-small">9 minutes to go today</span></div>
+              </div>
+              <div class="sg-week" role="img" aria-label="This week: studied on 4 of 7 days">
+                <div class="sg-day"><i style="--h:80%"></i>M</div><div class="sg-day"><i style="--h:60%"></i>T</div><div class="sg-day"><i style="--h:100%"></i>W</div><div class="sg-day"><i style="--h:40%"></i>T</div>
+                <div class="sg-day today"><i style="--h:40%"></i>F</div><div class="sg-day"><i></i>S</div><div class="sg-day"><i></i>S</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

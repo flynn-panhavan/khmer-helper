@@ -118,7 +118,10 @@ function render() {
   if (!cur) {
     const e = el('div', 'sg-card is-dim gempty');
     const chip = el('span', 'sg-icon-chip'); chip.append(icon('highlighter'));
-    e.append(chip, el('h2', null, 'Select English text on a page'), el('p', null, 'The Khmer meaning shows here. You can also type a word above.'));
+    const pdfBtn = el('button', 'sg-btn pdfopen'); pdfBtn.type = 'button';
+    pdfBtn.append(icon('file-pdf', 'fa-fw'), document.createTextNode('Open a PDF'));
+    pdfBtn.onclick = () => chrome.tabs.create({ url: LH.readerUrl() });
+    e.append(chip, el('h2', null, 'Select English text on a page'), el('p', null, 'The Khmer meaning shows here. You can also type a word above.'), pdfBtn);
     box.append(e);
     return;
   }
@@ -242,7 +245,7 @@ $('#gear').onclick = () => openApp('settings');
     menu = el('div', 'sg-menu modemenu');
     menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Mode');
     MODES.forEach(([v, label, ic]) => {
-      const b = el('button'); b.type = 'button';
+      const b = el('button', 'sg-menu-item'); b.type = 'button';
       b.setAttribute('role', 'menuitemradio');
       b.setAttribute('aria-checked', String(v === current()));
       b.append(icon(ic, 'fa-fw'), el('span', null, label), icon('check', 'tick'));
@@ -298,3 +301,22 @@ chrome.storage.onChanged.addListener((ch, area) => {
     if (s.selection) handleSel(s.selection); else render();
   } catch (e) { render(); }
 })();
+
+
+/* ---------- PDF tabs: Chrome's own viewer hides the selection from extensions, so offer the reader ---------- */
+async function checkPdfTab() {
+  const bar = $('#pdfBar');
+  let url = '';
+  try { const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); url = (t && t.url) || ''; } catch (e) {}
+  if (!LH.isPdfUrl(url)) { bar.hidden = true; return; }
+  const b = el('button', 'sg-btn primary'); b.type = 'button';
+  b.append(icon('file-pdf', 'fa-fw'), document.createTextNode('Open in Khmer Helper reader'));
+  b.onclick = async () => { const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); if (t) chrome.tabs.update(t.id, { url: LH.readerUrl(url) }); };
+  bar.replaceChildren(el('div', 'pdft', 'This is a PDF. Chrome\'s PDF viewer does not let Khmer Helper see selected text. Open it in the reader to select words and see the Khmer meaning. ក្នុង PDF របស់ Chrome មិនអាចជ្រើសពាក្យបានទេ សូមបើកក្នុង Reader។'), b);
+  bar.hidden = false;
+}
+try {
+  chrome.tabs.onActivated.addListener(checkPdfTab);
+  chrome.tabs.onUpdated.addListener((id, ch) => { if (ch.url || ch.status === 'complete') checkPdfTab(); });
+} catch (e) {}
+checkPdfTab();
